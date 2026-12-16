@@ -9,7 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'CN_HOME_FROM_PRICE' ) ) {
-	define( 'CN_HOME_FROM_PRICE', 600 );
+	define( 'CN_HOME_FROM_PRICE', 450 );
 }
 
 const CN_PHONE = '+972-53-352-5195';
