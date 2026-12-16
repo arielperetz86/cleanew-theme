@@ -3,6 +3,7 @@
  * v2 home. Every ACF field of the current home page is kept, in the new layout.
  */
 defined( 'ABSPATH' ) || exit;
+if ( cn_v2_staging() && isset( $_GET['cndbg'] ) ) { ini_set( 'display_errors', '1' ); error_reporting( E_ALL ); while ( ob_get_level() ) { ob_end_flush(); } }
 require CN_DIR . '/v2/header.php';
 $cn_uri = get_template_directory_uri();
 ?>
