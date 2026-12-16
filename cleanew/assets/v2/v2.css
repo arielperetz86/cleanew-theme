@@ -1042,3 +1042,23 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .hact--tel,.hact--tel:hover,.hact--tel b,.hact--tel small{color:#fff!important}
 .hact--wa,.hact--wa:hover,.hact--wa b,.hact--wa small{color:#0f2c4c!important}
 @media (max-width:700px){.hero--home .hero__claim b{font-size:20px}.hact{padding:12px 8px}}
+/* checklist: fits one phone screen, clearer tap hint (Ariel 16.12 23:48) */
+.chk__eyebrow{display:inline-flex;align-items:center;gap:6px;color:#0f2c4c;background:#e9f0f7;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.chk__sub{font-weight:700;color:#0f2c4c}.chk__tap{display:inline-block;margin-left:4px;animation:chkTap 1.4s ease-in-out infinite}
+@keyframes chkTap{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.chk:not(.is-used) .chk__list:not([hidden]) li:first-child .chk__box{animation:chkPulse 1.6s ease-out infinite}
+@keyframes chkPulse{0%{box-shadow:0 0 0 0 rgba(46,211,160,.6)}100%{box-shadow:0 0 0 10px rgba(46,211,160,0)}}
+@media (prefers-reduced-motion:reduce){.chk__tap,.chk .chk__box{animation:none!important}}
+@media (max-width:700px){
+.chk{padding:14px}
+.chk__top{gap:10px;margin-bottom:10px}.chk__ring{flex-basis:64px;height:64px}.chk__ring b{font-size:18px}.chk__ring span{font-size:10px}
+.chk__h{font-size:17px;margin:2px 0}.chk__sub{font-size:13px}
+.chk__tabs{display:flex;overflow-x:auto;gap:6px;margin-bottom:8px;scrollbar-width:none}
+.chk__tab{flex:0 0 auto;flex-direction:row;gap:6px;padding:6px 12px;border-radius:999px;font-size:13px;white-space:nowrap}
+.chk__list{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.chk__list label{padding:8px;font-size:13px;gap:6px;border-radius:10px;line-height:1.2}
+.chk__box{flex-basis:18px;height:18px;border-radius:5px}
+.chk__list input:checked+.chk__box:after{width:4px;height:9px;border-width:0 2px 2px 0}
+.chk__foot p{font-size:13px;margin-bottom:8px}
+.chk .ctas--chk{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chk .ctas--chk .btn{min-height:44px;padding:8px;font-size:13px}
+}

@@ -276,5 +276,5 @@ document.querySelectorAll('[data-chk]').forEach(function(c){
   c.querySelectorAll('[data-chk-list]').forEach(function(l){var i=l.getAttribute('data-chk-list'),bx=l.querySelectorAll('input'),k=0;bx.forEach(function(b){if(b.checked)k++});var e=c.querySelector('[data-chk-c="'+i+'"]');e.textContent=k+'/'+bx.length;e.parentNode.classList.toggle('is-done',k===bx.length)});
   msg.textContent=p===100?'כל הכבוד! ואם בא לכם לנוח בפעם הבאה, אנחנו כאן.':p>=50?'כבר באמצע הדרך. את מה שנשאר אנחנו מסיימים בשבילכם.':'נשארו הרבה משימות. רוצים שנעשה את זה בשבילכם?';
  }
- boxes.forEach(function(b){b.addEventListener('change',upd)});
+ boxes.forEach(function(b){b.addEventListener('change',function(){c.classList.add('is-used');upd()})});
 });
