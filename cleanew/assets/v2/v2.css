@@ -1108,3 +1108,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .areas-band .btn--light{background:#0f2c4c;color:#fff}
 .areas-band__col{background:#fff;border-color:#dfe8f1;box-shadow:0 8px 20px rgba(15,44,76,.06)}.areas-band__col b{color:#0f2c4c}
 .areas-band__col a{background:#eef3f8;color:#0f2c4c}.areas-band__col a:hover{background:#0f2c4c;color:#fff}
+/* blog heading centered (Ariel 17.12 00:02) */
+.sec__head{text-align:center}.sec__head .sec__title,.sec__head .sec__title *{text-align:center;margin-inline:auto}
+.posts{max-width:1180px;margin-inline:auto;justify-content:center}
