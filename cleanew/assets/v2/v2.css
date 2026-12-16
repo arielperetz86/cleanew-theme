@@ -1147,3 +1147,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .layout__side .side-form{position:sticky;top:96px;z-index:3}
 .layout__side .news{position:relative;z-index:1}
 }
+/* sticky fix: overflow hidden on body/.sbox makes them scroll containers and kills sticky; clip does not */
+html body{overflow-x:clip!important;overflow-y:visible!important}
+.layout__side .sbox{overflow:visible!important}
