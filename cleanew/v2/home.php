@@ -159,7 +159,7 @@ $cn_uri = get_template_directory_uri();
 </section>
 <?php $cn_ft = get_field( 'top_form_code' ); ?>
 <?php if ( $cn_ft ) : ?>
-<section class="sec sec--soft" id="form">
+<section class="sec sec--lead" id="form">
 	<div class="wrap lead">
 		<div class="lead__txt"><span class="eyebrow">רוצים שנחזור אליכם?</span><h2 class="h2"><?php echo wp_kses_post( get_field( 'top_form_title' ) ); ?></h2><p>השאירו שם וטלפון, ואסף יחזור אליכם עם הצעת מחיר.</p></div>
 		<div class="card lead__form"><?php echo $cn_ft; // phpcs:ignore ?></div>
