@@ -1038,3 +1038,7 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .eyebrow--line::after{display:none}
 .sec--navy .eyebrow,.eyebrow--light,.sec--lead .lead__txt .eyebrow,.stats .eyebrow{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
 .calc--side .eyebrow{margin:0;font-size:12px;padding:3px 10px}
+.hact__ico{flex:none;width:44px;height:44px}
+.hact--tel,.hact--tel:hover,.hact--tel b,.hact--tel small{color:#fff!important}
+.hact--wa,.hact--wa:hover,.hact--wa b,.hact--wa small{color:#0f2c4c!important}
+@media (max-width:700px){.hero--home .hero__claim b{font-size:20px}.hact{padding:12px 8px}}
