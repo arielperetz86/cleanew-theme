@@ -34,6 +34,10 @@ $cn_uri = get_template_directory_uri();
 				$cn_link  = get_sub_field( 'service_link' );
 				$cn_title = get_sub_field( 'service_title' );
 				$cn_icon  = get_sub_field( 'service_icon' );
+				// Ariel 16.12 23:52: "אזורי שירות" is not a service card; it gets its own band below.
+				if ( false !== mb_strpos( wp_strip_all_tags( (string) $cn_title ), 'אזורי' ) ) {
+					continue;
+				}
 				$cn_pid   = $cn_link ? url_to_postid( $cn_link ) : 0;
 				if ( ! $cn_pid && $cn_link ) {
 					$cn_path = trim( rawurldecode( (string) wp_parse_url( $cn_link, PHP_URL_PATH ) ), '/' );
@@ -73,6 +77,8 @@ $cn_uri = get_template_directory_uri();
 		</div>
 	</div>
 </section>
+
+<?php echo cn_v2_home_areas(); // phpcs:ignore ?>
 
 <?php cn_v2_stats(); ?>
 

@@ -1162,3 +1162,30 @@ function cn_v2_city_map( $id, $name ) {
 	$o .= '</div></div>';
 	return $o;
 }
+
+/**
+ * Home "service areas" band (Ariel 16.12 23:52: not as a service card; own place and form).
+ * Regions as columns, each city a link to its page (real city pages only).
+ */
+function cn_v2_home_areas() {
+	$cities = cn_v2_cities();
+	if ( ! $cities ) {
+		return '';
+	}
+	$by = array();
+	foreach ( $cities as $c ) {
+		$by[ $c['region'] ][] = $c;
+	}
+	$o = '<section class="sec areas-band" aria-label="אזורי שירות"><div class="wrap"><div class="areas-band__head"><div><span class="eyebrow eyebrow--light">אזורי שירות</span><h2 class="h2">מגיעים אליכם, מחיפה ועד באר שבע</h2><p>צוותים קבועים ב-' . count( $cities ) . ' ערים ויישובים. בחרו עיר כדי לראות את השכונות ואת העבודות שלנו בה.</p></div><a class="btn btn--light" href="' . esc_url( get_permalink( CN_AREAS_PAGE ) ) . '"><span>לכל אזורי השירות</span>' . cn_v2_svg( 'go' ) . '</a></div><div class="areas-band__cols">';
+	foreach ( cn_v2_regions() as $k => $label ) {
+		if ( empty( $by[ $k ] ) ) {
+			continue;
+		}
+		$o .= '<div class="areas-band__col"><b>' . cn_v2_svg( 'pin' ) . esc_html( $label ) . '</b><ul>';
+		foreach ( $by[ $k ] as $c ) {
+			$o .= '<li><a href="' . esc_url( $c['url'] ) . '">' . esc_html( $c['name'] ) . '</a></li>';
+		}
+		$o .= '</ul></div>';
+	}
+	return $o . '</div></div></section>';
+}
