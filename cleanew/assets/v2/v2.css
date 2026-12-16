@@ -1081,3 +1081,10 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .cmap__hoods{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .cmap__hoods li{background:#0f2c4c;color:#fff;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}
 @media (max-width:900px){.cmap{min-height:320px}.cmap__hoods li{font-size:12px;padding:3px 9px}}
+/* eyebrows v3 (Ariel 16.12 23:51: pill+dot looked AI): plain editorial label with a short bar */
+.eyebrow,.eyebrow--line,.calc--side .eyebrow{display:inline-flex;align-items:center;gap:10px;background:none;border:0;border-radius:0;padding:0;box-shadow:none;color:#3b5573;font-size:15px;font-weight:700;letter-spacing:0;margin-bottom:10px}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:0;background:#0f2c4c;box-shadow:none}
+.sec--navy .eyebrow,.eyebrow--light,.sec--lead .lead__txt .eyebrow,.stats .eyebrow{background:none;border:0;color:#c9d6e3}
+.sec--navy .eyebrow::before,.eyebrow--light::before,.sec--lead .lead__txt .eyebrow::before,.stats .eyebrow::before{background:#fff}
+.calc--side .eyebrow{font-size:12px;padding:0}.calc--side .eyebrow::before{width:16px}
+.chk__eyebrow{background:none;padding:0;color:#3b5573}
