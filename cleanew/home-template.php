@@ -32,7 +32,7 @@ Template Name: Home Page
             <?php $service_link_url = get_sub_field('service_link'); ?>
             <div class="service-item">
                 <div class="service-icon">
-                    <a href="<?php echo $service_link_url; ?>"><img src="<?php echo $service_icon_url; ?>" alt=""></a>
+                    <a href="<?php echo esc_url( $service_link_url ); ?>"><img src="<?php echo esc_url( $service_icon_url ); ?>" alt="<?php echo esc_attr( wp_strip_all_tags( $service_title_txt ) ); ?>"></a>
                 </div>
                 <div id="servicosmall"><a href="<?php echo $service_link_url; ?>"><?php echo $service_title_txt; ?></a></div>
             </div>
