@@ -119,7 +119,7 @@ function cn_toc_filter( $content ) {
 	$pos = preg_match( '/<h[1-6][\s>]/i', $out, $fm, PREG_OFFSET_CAPTURE ) ? $fm[0][1] : 0;
 	return substr( $out, 0, $pos ) . $toc . substr( $out, $pos );
 }
-add_filter( 'the_content', 'cn_toc_filter', 9 );
+add_filter( 'the_content', 'cn_toc_filter', 12 ); // after wpautop, so the markup keeps no <br>
 
 function cn_toc_render( $items, $s ) {
 	$min = min( wp_list_pluck( $items, 'level' ) );

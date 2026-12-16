@@ -58,7 +58,7 @@ function cn_seo_title() {
 		return cn_seo_vars( $tpl, $post );
 	}
 	if ( is_404() ) {
-		return cn_seo_vars( 'העמוד לא נמצא %%sep%% %%sitename%%' );
+		return cn_seo_vars( 'Page not found %%sep%% %%sitename%%' );
 	}
 	if ( is_search() ) {
 		return cn_seo_vars( 'חיפוש עבור %%searchphrase%% %%page%% %%sep%% %%sitename%%' );
@@ -74,7 +74,20 @@ function cn_seo_description() {
 	return cn_seo_vars( (string) get_post_meta( $post->ID, '_yoast_wpseo_metadesc', true ), $post );
 }
 
+remove_action( 'wp_head', 'rel_canonical' );
+
+/** Upper-case percent-encoding, the form Yoast printed and Google has indexed. */
+function cn_seo_upper_encoding( $url ) {
+	return preg_replace_callback( '/%[0-9a-f]{2}/i', function ( $m ) {
+		return strtoupper( $m[0] );
+	}, $url );
+}
+
 function cn_seo_canonical() {
+	return cn_seo_upper_encoding( cn_seo_canonical_raw() );
+}
+
+function cn_seo_canonical_raw() {
 	$post = cn_seo_post();
 	if ( $post ) {
 		$custom = get_post_meta( $post->ID, '_yoast_wpseo_canonical', true );
@@ -141,6 +154,9 @@ add_filter( 'pre_get_document_title', 'cn_seo_title', 99 );
 add_filter(
 	'wp_robots',
 	function ( $robots ) {
+		if ( ! get_option( 'blog_public' ) ) {
+			return array( 'noindex' => true, 'nofollow' => true );
+		}
 		if ( cn_seo_is_noindex() ) {
 			return array(
 				'noindex' => true,
@@ -337,7 +353,7 @@ add_action(
 				if ( $p->ID === $front ) {
 					continue;
 				}
-				$xml .= "\t<url>\n\t\t<loc>" . esc_url( get_permalink( $p ) ) . "</loc>\n";
+				$xml .= "\t<url>\n\t\t<loc>" . esc_url( cn_seo_upper_encoding( get_permalink( $p ) ) ) . "</loc>\n";
 				$xml .= "\t\t<lastmod>" . esc_html( get_post_modified_time( 'c', true, $p ) ) . "</lastmod>\n";
 				$img = cn_seo_image( $p );
 				if ( $img ) {

@@ -211,14 +211,20 @@
 		prev.className = 'slick-prev slick-arrow'; prev.type = 'button'; prev.setAttribute('aria-label', 'Previous'); prev.textContent = 'Previous';
 		next.className = 'slick-next slick-arrow'; next.type = 'button'; next.setAttribute('aria-label', 'Next'); next.textContent = 'Next';
 		ul.appendChild(prev); ul.appendChild(list); ul.appendChild(next);
-		track.style.display = 'flex';
-		slides.forEach(function (s) { s.style.flex = '0 0 100%'; s.style.minWidth = '0'; });
-		function show(n) {
+		var sw = 0;
+		function size() {
+			sw = list.clientWidth;
+			slides.forEach(function (s) { s.style.width = sw + 'px'; });
+			track.style.width = (sw * slides.length) + 'px';
+			show(cur, true);
+		}
+		function show(n, instant) {
 			cur = (n + slides.length) % slides.length;
-			track.style.transition = 'transform 500ms ease';
-			track.style.transform = 'translate3d(' + (-100 * cur) + '%,0,0)';
+			track.style.transition = instant ? 'none' : 'transform 500ms ease';
+			track.style.transform = 'translate3d(' + (-sw * cur) + 'px,0,0)';
 			slides.forEach(function (s, i) { var a = i === cur; s.classList.toggle('slick-current', a); s.classList.toggle('slick-active', a); s.setAttribute('aria-hidden', a ? 'false' : 'true'); });
 		}
+		var rs; on(w, 'resize', function () { clearTimeout(rs); rs = setTimeout(size, 150); });
 		function restart() { clearInterval(timer); timer = setInterval(function () { show(cur + 1); }, 3000); }
 		on(prev, 'click', function () { show(cur - 1); restart(); });
 		on(next, 'click', function () { show(cur + 1); restart(); });
@@ -227,7 +233,7 @@
 		var sx = null;
 		on(list, 'touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
 		on(list, 'touchend', function (e) { if (sx === null) { return; } var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); restart(); } }, { passive: true });
-		show(0); restart();
+		size(); restart();
 	});
 
 	/* 8. Lead forms (Contact Form 7 look and messages) */

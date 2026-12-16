@@ -48,7 +48,8 @@ function cn_custom_permalink_link( $link, $post ) {
 	$id   = is_object( $post ) ? $post->ID : (int) $post;
 	$path = get_post_meta( $id, 'custom_permalink', true );
 	if ( $path ) {
-		return home_url( '/' . ltrim( rawurldecode( $path ), '/' ) );
+		$parts = array_map( 'rawurlencode', explode( '/', ltrim( rawurldecode( $path ), '/' ) ) );
+		return home_url( '/' . implode( '/', $parts ) );
 	}
 	return $link;
 }
