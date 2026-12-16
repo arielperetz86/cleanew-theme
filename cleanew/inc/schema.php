@@ -134,6 +134,7 @@ function cn_schema_business() {
 			'logo'   => $logo,
 			'image'  => array( '@id' => cn_sid( '/schema/logo/image/' ) ),
 			'telephone' => CN_PHONE,
+			'address'   => $biz['address'],
 			'sameAs' => cn_schema_social(),
 			'contactPoint' => array(
 				'@type'             => 'ContactPoint',
