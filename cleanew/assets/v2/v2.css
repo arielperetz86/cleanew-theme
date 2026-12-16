@@ -387,3 +387,4 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 @media(max-width:767px){.hd__in{flex-wrap:nowrap;padding-top:6px;padding-bottom:6px}.hd__logo img{width:112px}.hd__act{gap:10px}.hd__tel b{font-size:15px}.hd__tel .ic{width:18px;height:18px}}
 @media(max-width:359px){.hd__tel span{display:none}}
 @media(max-width:767px){.hero__pic img{aspect-ratio:16/9}}
+.hero__pic--fit{background:#fff}.hero__pic--fit img{object-fit:contain}

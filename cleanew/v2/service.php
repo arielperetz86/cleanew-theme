@@ -41,7 +41,7 @@ $cn_desc = wp_strip_all_tags( cn_seo_description() );
 				}
 				if ( $cn_hid ) :
 					?>
-				<figure class="hero__pic"><?php echo wp_get_attachment_image( $cn_hid, 'large', false, array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?></figure>
+				<figure class="hero__pic hero__pic--fit"><?php echo wp_get_attachment_image( $cn_hid, 'large', false, array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?></figure>
 				<?php endif; ?>
 			<?php endif; ?>
 		</div>
