@@ -979,3 +979,5 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .v2 .entry .wpcf7 input[type=text],.v2 .entry .wpcf7 input[type=tel],.v2 .entry .wpcf7 input[type=email],.v2 .entry .wpcf7 textarea{min-height:56px;font-size:17px;border:2px solid #b8c8da!important;background-color:#fff!important;border-radius:14px;font-weight:600}
 .v2 .entry .wpcf7 input:focus{border-color:var(--mint)!important;box-shadow:0 0 0 4px rgba(46,211,160,.22);outline:0}
 .v2 .entry .wpcf7 [type=submit]{min-height:58px;font-size:20px;font-weight:900;border-radius:14px;background:var(--navy)!important;color:#fff!important}
+.stats--feat .feat img{filter:none!important;background:#fff;border-radius:50%;padding:12px;width:68px;height:68px;box-shadow:0 0 0 6px rgba(46,211,160,.25)}
+.hero__ba-tag{top:auto;bottom:16px;right:50%;transform:translateX(50%)}
