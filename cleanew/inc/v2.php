@@ -535,6 +535,28 @@ function cn_v2_group_menu( $items, $args ) {
 }
 
 /** Trust strip with real numbers only. */
+/** Home trust card exactly as in the sketch: 4 line icons, title and line, dividers. */
+function cn_v2_trust_home() {
+	$o = '<svg class="ti" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">';
+	$i = array(
+		'award' => $o . '<circle cx="24" cy="19" r="11"/><circle cx="24" cy="19" r="6.5"/><path d="M17 28l-4 13 6-2.5 3.5 5L26 31M31 28l4 13-6-2.5-3.5 5"/></svg>',
+		'team'  => $o . '<circle cx="24" cy="15" r="5"/><circle cx="12" cy="19" r="4"/><circle cx="36" cy="19" r="4"/><path d="M15 38v-4a9 9 0 0 1 18 0v4zM5 36v-2a7 7 0 0 1 9-6.6M43 36v-2a7 7 0 0 0-9-6.6"/></svg>',
+		'spray' => $o . '<path d="M19 6h9v6h-9zM21 12v5M28 8h6M31 4l3 2M31 12l3-2"/><path d="M17 17h13a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3z"/><path d="M14 26h19"/></svg>',
+		'cal'   => $o . '<rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8M15 26h3M23 26h3M31 26h3M15 33h3M23 33h3"/></svg>',
+	);
+	$items = array(
+		array( 'award', 'ניסיון של 20 שנה', 'אלפי לקוחות מרוצים' ),
+		array( 'team', 'צוות מקצועי ומיומן', 'עם הכשרה ייעודית' ),
+		array( 'spray', 'חומרי ניקוי איכותיים', 'ובטוחים לשימוש' ),
+		array( 'cal', 'הגעה בזמן', 'בפריסה ארצית' ),
+	);
+	echo '<ul class="trust trust--sk">';
+	foreach ( $items as $it ) {
+		echo '<li>' . $i[ $it[0] ] . '<div><b>' . esc_html( $it[1] ) . '</b><span>' . esc_html( $it[2] ) . '</span></div></li>'; // phpcs:ignore
+	}
+	echo '</ul>';
+}
+
 function cn_v2_trust() {
 	$r      = cn_reviews_data();
 	$rate   = rtrim( rtrim( number_format( (float) $r['rating'], 1, '.', '' ), '0' ), '.' );

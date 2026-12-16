@@ -16,7 +16,7 @@ $cn_uri = get_template_directory_uri();
 		</div>
 	</div>
 </section>
-<div class="wrap trust-wrap"><?php cn_v2_trust(); ?></div>
+<div class="wrap trust-wrap"><?php cn_v2_trust_home(); ?></div>
 
 <section class="sec" id="services">
 	<div class="wrap">

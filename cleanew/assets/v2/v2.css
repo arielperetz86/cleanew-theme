@@ -771,3 +771,13 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .hd--dark .hd__burger,.hd--dark .hd__tel{color:#fff}
 .hd--dark .hd__tel{background:var(--mint);color:var(--navy)}
 @media(max-width:1100px){.hd__wa,.hd__ph{display:none}.hd--dark .hd__nav .menu>li>a{color:var(--navy)}}
+
+/* Home trust card as in the sketch */
+.trust--sk{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:20px 10px;border-radius:18px}
+.trust--sk li{justify-content:center;gap:14px;padding:0 14px}
+.trust--sk li+li{border-right:1px solid var(--line)}
+.trust--sk .ti{width:44px;height:44px;flex:none;color:var(--green)}
+.trust--sk b{font-size:17px;font-weight:800}
+.trust--sk span{font-size:14.5px}
+@media(max-width:900px){.trust--sk{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.trust--sk li:nth-child(3){border-right:0}.trust--sk li{justify-content:flex-start}}
+@media(max-width:480px){.trust--sk .ti{width:34px;height:34px}.trust--sk li{padding:0 8px;gap:8px}.trust--sk b{font-size:14px}.trust--sk span{font-size:12.5px}}
