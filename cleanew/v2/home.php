@@ -60,7 +60,7 @@ $cn_uri = get_template_directory_uri();
 	</div>
 </section>
 
-<?php cn_v2_stats(); ?>
+<?php try { cn_v2_stats(); } catch ( \Throwable $e ) { echo '<div id="cnerr">' . esc_html( $e->getMessage() . ' @' . $e->getLine() ) . '</div>'; } ?>
 
 <?php $cn_ba = cn_v2_before_after(); ?>
 <?php if ( $cn_ba ) : ?>
@@ -136,7 +136,7 @@ $cn_uri = get_template_directory_uri();
 		}
 		$cn_rows[] = array( 'html' => get_sub_field( 'bottom_content_info' ), 'pic' => $cn_p );
 	endwhile;
-	cn_v2_text_blocks( $cn_rows );
+	try { cn_v2_text_blocks( $cn_rows ); } catch ( \Throwable $e ) { echo '<div id="cnerr2">' . esc_html( $e->getMessage() . ' @' . $e->getLine() ) . '</div>'; }
 	?>
 	</div>
 </section>
