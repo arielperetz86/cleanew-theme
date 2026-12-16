@@ -863,7 +863,7 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .author--v2 .author__pic{position:relative;display:block;margin-bottom:12px}
 .author--v2 .author__pic img{width:124px;height:124px;border-radius:50%;object-fit:cover;border:4px solid var(--mint);box-shadow:0 0 0 6px rgba(46,211,160,.18)}
 .author--v2 .author__pic i{position:absolute;bottom:4px;left:4px;width:30px;height:30px;border-radius:50%;background:var(--mint);display:grid;place-items:center;border:3px solid #123659}
-.author--v2 .author__pic i svg{width:14px;height:14px;fill:none;stroke:var(--navy);stroke-width:3}
+.author--v2 .author__pic i svg{width:16px;height:16px;fill:var(--navy)}
 .author--v2 .author__eyebrow{font-size:13px;color:var(--mint);font-weight:700}
 .author--v2 .author__name{color:#fff;font-size:26px;margin:0;font-weight:900}
 .author--v2 .author__job{color:rgba(255,255,255,.8);font-size:14px;font-weight:500;margin:2px 0 14px;line-height:1.5}
