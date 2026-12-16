@@ -46,12 +46,12 @@ $cn_rpos = array();
 foreach ( $cn_cities as $cn_c ) {
 	$cn_rpos[ $cn_c['region'] ][] = array( $cn_px( $cn_c['lng'] ), $cn_py( $cn_c['lat'] ) );
 }
-// Region card photo: a clean job photo from one of the region's city pages.
+// Region card photo: one of the site's real before/after job photos (the "after" half).
 $cn_rphoto = array();
-foreach ( $cn_cities as $cn_c ) {
-	if ( empty( $cn_rphoto[ $cn_c['region'] ] ) ) {
-		$cn_rphoto[ $cn_c['region'] ] = cn_v2_photo( $cn_c['id'] );
-	}
+$cn_bas    = cn_v2_before_after();
+$cn_n      = 0;
+foreach ( array_keys( $cn_regions ) as $cn_rk ) {
+	$cn_rphoto[ $cn_rk ] = $cn_bas ? $cn_bas[ $cn_n++ % count( $cn_bas ) ] : null;
 }
 ?>
 <section class="sec sec--areas">
@@ -63,7 +63,7 @@ foreach ( $cn_cities as $cn_c ) {
 				<div class="finder__row">
 					<?php echo cn_v2_svg( 'search' ); // phpcs:ignore ?>
 					<input id="finder-q" type="search" list="finder-list" placeholder="הקלידו עיר, יישוב או אזור..." autocomplete="off">
-					<button class="btn btn--mint" type="submit"><span>בדיקת זמינות</span><?php echo cn_v2_svg( 'arrow' ); // phpcs:ignore ?></button>
+					<button class="btn btn--mint" type="submit"><span>בדיקת זמינות</span><?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></button>
 				</div>
 				<datalist id="finder-list"><?php foreach ( $cn_cities as $cn_c ) : ?><option value="<?php echo esc_attr( $cn_c['name'] ); ?>"></option><?php endforeach; ?></datalist>
 				<p class="finder__out" aria-live="polite"></p>
@@ -85,7 +85,7 @@ foreach ( $cn_cities as $cn_c ) {
 				}
 				?>
 				<div class="region" data-region="<?php echo esc_attr( $cn_rk ); ?>" id="region-<?php echo esc_attr( $cn_rk ); ?>">
-					<span class="region__img"><?php echo ! empty( $cn_rphoto[ $cn_rk ] ) ? wp_get_attachment_image( $cn_rphoto[ $cn_rk ], 'medium', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></span>
+					<span class="region__img"><?php if ( ! empty( $cn_rphoto[ $cn_rk ] ) ) : ?><img src="<?php echo esc_url( $cn_rphoto[ $cn_rk ]['src'] ); ?>" alt="" loading="lazy" decoding="async"><?php endif; ?></span>
 					<h3><?php echo cn_v2_svg( 'pin' ); // phpcs:ignore ?>אזור <?php echo esc_html( $cn_rn ); ?></h3>
 					<ul>
 					<?php foreach ( $cn_names as $cn_c ) : ?>
@@ -146,7 +146,7 @@ foreach ( $cn_cities as $cn_c ) {
 			<label>בחרו עיר / יישוב *<input name="city" list="finder-list" required placeholder="לדוגמה: חולון"></label>
 			<label>בחרו שירות *<select name="svc"><option>ניקיון דירה</option><option>ניקיון אחרי שיפוץ</option><option>ניקיון לפני כניסה לדירה</option><option>פוליש לרצפה</option><option>ניקיון משרדים</option><option>ניקוי חלונות</option><option>אחר</option></select></label>
 			<label>תאריך רצוי<input name="date" type="date"></label>
-			<button class="btn btn--mint btn--block" type="submit"><span>בדיקת זמינות עכשיו</span><?php echo cn_v2_svg( 'arrow' ); // phpcs:ignore ?></button>
+			<button class="btn btn--mint btn--block" type="submit"><span>בדיקת זמינות עכשיו</span><?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></button>
 			<ul class="avail__ok"><li><?php echo cn_v2_svg( 'check' ); // phpcs:ignore ?>מענה מהיר בוואטסאפ</li><li><?php echo cn_v2_svg( 'check' ); // phpcs:ignore ?>ללא התחייבות</li><li><?php echo cn_v2_svg( 'check' ); // phpcs:ignore ?>הצעת מחיר מותאמת לאזורכם</li></ul>
 		</form>
 	</div>

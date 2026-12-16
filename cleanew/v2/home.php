@@ -44,13 +44,13 @@ $cn_uri = get_template_directory_uri();
 					$cn_desc = wp_trim_words( wp_strip_all_tags( strip_shortcodes( (string) get_post_field( 'post_content', $cn_pid ) ) ), 14, '…' );
 				}
 				?>
-			<?php $cn_ph = cn_v2_photo( $cn_pid ); ?>
+			<?php $cn_ph = cn_v2_photo( $cn_pid, $cn_used ?? array() ); $cn_used[] = $cn_ph; ?>
 			<a class="svc" href="<?php echo esc_url( $cn_link ); ?>">
 				<span class="svc__img"><?php echo $cn_ph ? wp_get_attachment_image( $cn_ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></span>
 				<span class="svc__ic"><img src="<?php echo esc_url( $cn_icon ); ?>" alt="" loading="lazy" width="40" height="40"></span>
 				<span class="svc__t"><?php echo wp_kses_post( $cn_title ); ?></span>
 				<?php if ( $cn_desc ) : ?><span class="svc__d"><?php echo esc_html( $cn_desc ); ?></span><?php endif; ?>
-				<span class="svc__more">לפרטים נוספים <?php echo cn_v2_svg( 'arrow' ); // phpcs:ignore ?></span>
+				<span class="svc__more">לפרטים נוספים <?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></span>
 			</a>
 				<?php
 			endwhile;
@@ -68,7 +68,7 @@ $cn_uri = get_template_directory_uri();
 			<span class="eyebrow">התוצאות מדברות</span>
 			<h2 class="h2">לפני ואחרי: ההבדל ניכר</h2>
 			<p>תמונות אמיתיות מעבודות שלנו. גררו את הפס כדי לראות את ההבדל לפני הניקיון ואחריו.</p>
-			<a class="btn btn--line" href="<?php echo esc_url( get_permalink( 34 ) ); ?>"><span>צפו בעוד עבודות שלנו</span><?php echo cn_v2_svg( 'arrow' ); // phpcs:ignore ?></a>
+			<a class="btn btn--line" href="<?php echo esc_url( get_permalink( 34 ) ); ?>"><span>צפו בעוד עבודות שלנו</span><?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></a>
 			<div class="ba-thumbs" role="tablist" aria-label="בחירת עבודה">
 				<?php foreach ( $cn_ba as $cn_i => $cn_b ) : ?>
 				<button type="button" role="tab" aria-selected="<?php echo 0 === $cn_i ? 'true' : 'false'; ?>" data-ba-src="<?php echo esc_url( $cn_b['src'] ); ?>" data-ba-alt="<?php echo esc_attr( $cn_b['alt'] ); ?>" style="background-image:url('<?php echo esc_url( $cn_b['src'] ); ?>')"><span class="sr"><?php echo esc_html( $cn_b['alt'] ); ?></span></button>

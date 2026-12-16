@@ -10,6 +10,6 @@
 	<div class="post-card__b">
 		<h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
 		<p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20, '…' ) ); ?></p>
-		<a class="more" href="<?php the_permalink(); ?>">קראו עוד <?php echo cn_v2_svg( 'arrow' ); // phpcs:ignore ?></a>
+		<a class="more" href="<?php the_permalink(); ?>">קראו עוד <?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></a>
 	</div>
 </article>

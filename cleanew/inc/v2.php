@@ -335,6 +335,7 @@ function cn_v2_svg( $name, $cls = '' ) {
 		'menu'  => '<path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/>',
 		'close' => '<path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/>',
 		'van'   => '<path d="M3 5h11v3h4l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H1V7a2 2 0 0 1 2-2zm13 5v3h3.5L17.6 10zM6 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>',
+		'go'    => '<path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/>',
 		'calendar' => '<path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm-2 8v10h14V10zm2 2h3v3H7z"/>',
 		'quote' => '<path d="M10 7H6a3 3 0 0 0-3 3v4h4v4h1a4 4 0 0 0 4-4V7zm11 0h-4a3 3 0 0 0-3 3v4h4v4h1a4 4 0 0 0 4-4V7z"/>',
 		'chev'  => '<path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/>',
@@ -366,7 +367,7 @@ function cn_v2_breadcrumb() {
 /** Quote (WhatsApp) + call buttons, as in the sketches. */
 function cn_v2_ctas( $variant = '', $label = 'קבלו הצעת מחיר' ) {
 	echo '<div class="ctas ' . esc_attr( $variant ) . '">';
-	echo '<a class="btn btn--mint" href="' . esc_url( CN_WA_URL ) . '" target="_blank" rel="noopener">' . cn_v2_svg( 'spark' ) . '<span>' . esc_html( $label ) . '</span>' . cn_v2_svg( 'arrow' ) . '</a>'; // phpcs:ignore
+	echo '<a class="btn btn--mint" href="' . esc_url( CN_WA_URL ) . '" target="_blank" rel="noopener">' . cn_v2_svg( 'spark' ) . '<span>' . esc_html( $label ) . '</span>' . cn_v2_svg( 'go' ) . '</a>'; // phpcs:ignore
 	echo '<a class="btn btn--line" href="tel:' . esc_attr( CN_PHONE_TEL ) . '">' . cn_v2_svg( 'phone' ) . '<span>' . esc_html( CN_PHONE_TXT ) . '</span></a>'; // phpcs:ignore
 	echo '</div>';
 }
@@ -387,17 +388,38 @@ function cn_v2_hero_photo() {
  * A clean photo (no text on it) of a page: the site's own job/service photos are 600px wide
  * and landscape, the promo banners are 650/768px wide. Attached photos first, then the content.
  */
-function cn_v2_photo( $pid ) {
+function cn_v2_photo( $pid, $skip = array() ) {
+	foreach ( cn_v2_photos( $pid ) as $id ) {
+		if ( ! in_array( $id, $skip, true ) ) {
+			return $id;
+		}
+	}
+	// None of its own: a photo from one of its sub pages.
+	foreach ( get_children( array( 'post_parent' => (int) $pid, 'post_type' => 'page', 'post_status' => 'publish', 'fields' => 'ids', 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $kid ) {
+		foreach ( cn_v2_photos( $kid ) as $id ) {
+			if ( ! in_array( $id, $skip, true ) ) {
+				return $id;
+			}
+		}
+	}
+	return 0;
+}
+
+/** All clean photos of a page (see cn_v2_photo). */
+function cn_v2_photos( $pid ) {
 	static $cache = array();
 	$pid = (int) $pid;
 	if ( ! $pid ) {
-		return 0;
+		return array();
 	}
 	if ( isset( $cache[ $pid ] ) ) {
 		return $cache[ $pid ];
 	}
 	$ok  = function ( $id ) {
 		$m = wp_get_attachment_metadata( $id );
+		if ( ! empty( $m['file'] ) && preg_match( '/המלצ|ביקורת|review|screen|whatsapp|צילום|%d7%94%d7%9e%d7%9c%d7%a6|%d7%91%d7%99%d7%a7%d7%95%d7%a8%d7%aa/iu', rawurldecode( $m['file'] ) . ' ' . $m['file'] ) ) {
+			return false;
+		}
 		if ( empty( $m['width'] ) || empty( $m['height'] ) || 600 !== (int) $m['width'] ) {
 			return false;
 		}
@@ -408,11 +430,10 @@ function cn_v2_photo( $pid ) {
 	if ( preg_match_all( '/wp-image-(\d+)/', (string) get_post_field( 'post_content', $pid ), $m ) ) {
 		$ids = array_merge( (array) $ids, array_map( 'intval', $m[1] ) );
 	}
-	$cache[ $pid ] = 0;
-	foreach ( (array) $ids as $id ) {
+	$cache[ $pid ] = array();
+	foreach ( array_unique( array_map( 'intval', (array) $ids ) ) as $id ) {
 		if ( $ok( $id ) ) {
-			$cache[ $pid ] = (int) $id;
-			break;
+			$cache[ $pid ][] = $id;
 		}
 	}
 	return $cache[ $pid ];

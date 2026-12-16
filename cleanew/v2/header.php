@@ -35,7 +35,7 @@
 			<div class="hd__navcta"><?php cn_v2_ctas(); ?></div>
 		</nav>
 		<div class="hd__act">
-			<a class="btn btn--mint hd__quote" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><span>קבלו הצעת מחיר</span><?php echo cn_v2_svg( 'arrow' ); // phpcs:ignore ?></a>
+			<a class="btn btn--mint hd__quote" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><span>קבלו הצעת מחיר</span><?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></a>
 			<a class="hd__tel" href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>" aria-label="חיוג <?php echo esc_attr( CN_PHONE_TXT ); ?>"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?></a>
 			<button class="hd__burger" type="button" aria-controls="v2nav" aria-expanded="false" aria-label="פתיחת התפריט"><?php echo cn_v2_svg( 'menu' ); // phpcs:ignore ?></button>
 		</div>
