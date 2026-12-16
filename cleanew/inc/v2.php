@@ -29,12 +29,20 @@ function cn_v2_key() {
 	return (string) $k;
 }
 
+/** The uPress test copy (never the live site). The new design shows there to everyone, so Ariel can open links without logging in. */
+function cn_v2_staging() {
+	return false !== strpos( (string) wp_parse_url( home_url(), PHP_URL_HOST ), '.upress.link' );
+}
+add_filter( 'wp_robots', function ( $r ) {
+	return cn_v2_staging() ? array_merge( $r, array( 'noindex' => true, 'nofollow' => true ) ) : $r;
+} );
+
 /** True when the request asks for the preview with a valid key. */
 function cn_v2_preview() {
 	static $v = null;
 	if ( null === $v ) {
 		$q = isset( $_GET['cnv2'] ) ? sanitize_text_field( wp_unslash( $_GET['cnv2'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		$v = ( '' !== $q && hash_equals( cn_v2_key(), $q ) ) || cn_pv();
+		$v = ( '' !== $q && hash_equals( cn_v2_key(), $q ) ) || cn_pv() || cn_v2_staging();
 	}
 	return $v;
 }
@@ -186,7 +194,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 	if ( cn_v2_preview() && isset( $_GET['cnv2'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		$data['pv'] = cn_v2_key(); // keeps the preview on while browsing
-	} elseif ( cn_pv() ) {
+	} elseif ( cn_pv() || cn_v2_staging() ) {
 		$data['pva'] = 1;
 	}
 	wp_add_inline_script( 'cleanew-v2', 'window.cnV2=' . wp_json_encode( $data ) . ';', 'before' );
