@@ -264,3 +264,17 @@
 		place(); if (mq.addEventListener) { mq.addEventListener('change', place); } else if (mq.addListener) { mq.addListener(place); }
 	}
 })();
+/* Interactive cleaning checklist */
+document.querySelectorAll('[data-chk]').forEach(function(c){
+ var boxes=c.querySelectorAll('input[type=checkbox]'),ring=c.querySelector('.chk__ring'),n=c.querySelector('[data-chk-n]'),msg=c.querySelector('[data-chk-msg]');
+ c.querySelectorAll('[data-chk-tab]').forEach(function(t){t.addEventListener('click',function(){
+  c.querySelectorAll('[data-chk-tab]').forEach(function(x){x.classList.toggle('is-on',x===t)});
+  c.querySelectorAll('[data-chk-list]').forEach(function(l){l.hidden=l.getAttribute('data-chk-list')!==t.getAttribute('data-chk-tab')});
+ })});
+ function upd(){var d=0;boxes.forEach(function(b){if(b.checked)d++});var p=Math.round(d*100/boxes.length);
+  ring.style.setProperty('--p',p);n.textContent=p+'%';
+  c.querySelectorAll('[data-chk-list]').forEach(function(l){var i=l.getAttribute('data-chk-list'),bx=l.querySelectorAll('input'),k=0;bx.forEach(function(b){if(b.checked)k++});var e=c.querySelector('[data-chk-c="'+i+'"]');e.textContent=k+'/'+bx.length;e.parentNode.classList.toggle('is-done',k===bx.length)});
+  msg.textContent=p===100?'כל הכבוד! ואם בא לכם לנוח בפעם הבאה, אנחנו כאן.':p>=50?'כבר באמצע הדרך. את מה שנשאר אנחנו מסיימים בשבילכם.':'נשארו הרבה משימות. רוצים שנעשה את זה בשבילכם?';
+ }
+ boxes.forEach(function(b){b.addEventListener('change',upd)});
+});

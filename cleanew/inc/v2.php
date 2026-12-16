@@ -579,7 +579,7 @@ function cn_v2_text_blocks( $rows ) {
 			$p = preg_replace( '#<p>(?:\s|&nbsp;|\xC2\xA0)*</p>#u', '', $p );
 			$h = wp_strip_all_tags( preg_match( '#<h2[^>]*>(.*?)</h2>#is', $p, $m ) ? $m[1] : '' );
 			if ( false !== mb_strpos( $h, 'איפה לחפש' ) ) {
-				$out[] = array( $p, cn_v2_reviews_card(), 'rv' );
+				$out[] = array( $p, cn_v2_check(), 'rv' ); // Ariel 16.12: reviews already in the slider; interactive checklist here.
 				continue;
 			}
 			if ( false !== mb_strpos( $h, 'מה עושה אותנו' ) && isset( $ba[1] ) ) {
@@ -1062,4 +1062,35 @@ function cn_v2_feat_icon( $title ) {
 		}
 	}
 	return '<span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . $p . '</svg></span>';
+}
+
+/**
+ * Interactive "what's left to clean" checklist (Ariel 16.12: original cleaning
+ * component that keeps people on the page). Pure facts about the service, no numbers invented.
+ */
+function cn_v2_check() {
+	$rooms = array(
+		'מטבח'      => array( 'ארונות מבפנים ומבחוץ', 'כיריים וקולט אדים', 'תנור ומיקרוגל', 'אריחים ורובה', 'כיור וברזים' ),
+		'חדר רחצה'  => array( 'הסרת אבנית', 'מקלחון וזכוכיות', 'אסלה וכיור', 'רובה ואריחים', 'מראות וארון' ),
+		'חלונות'    => array( 'זכוכיות משני הצדדים', 'מסילות', 'תריסים', 'אדני חלון', 'רשתות' ),
+		'סלון וחדרים' => array( 'אבק מכל המשטחים', 'מפסקים ושקעים', 'דלתות ומשקופים', 'ארונות קיר', 'שטיפת רצפה' ),
+	);
+	$o = '<div class="chk" data-chk><div class="chk__top"><div class="chk__ring" style="--p:0"><b data-chk-n>0%</b><span>נקי</span></div><div><span class="chk__eyebrow">בדיקה של דקה</span><h3 class="chk__h">כמה הבית שלכם באמת נקי?</h3><p class="chk__sub">סמנו מה כבר נקי אצלכם. את השאר אנחנו עושים.</p></div></div><div class="chk__tabs" role="tablist">';
+	$i = 0;
+	foreach ( $rooms as $r => $items ) {
+		$o .= '<button type="button" role="tab" class="chk__tab' . ( 0 === $i ? ' is-on' : '' ) . '" data-chk-tab="' . $i . '">' . esc_html( $r ) . '<i data-chk-c="' . $i . '">0/' . count( $items ) . '</i></button>';
+		$i++;
+	}
+	$o .= '</div>';
+	$i = 0;
+	foreach ( $rooms as $r => $items ) {
+		$o .= '<ul class="chk__list" data-chk-list="' . $i . '"' . ( $i ? ' hidden' : '' ) . '>';
+		foreach ( $items as $it ) {
+			$o .= '<li><label><input type="checkbox"><span class="chk__box"></span>' . esc_html( $it ) . '</label></li>';
+		}
+		$o .= '</ul>';
+		$i++;
+	}
+	$o .= '<div class="chk__foot"><p data-chk-msg>נשארו הרבה משימות. רוצים שנעשה את זה בשבילכם?</p>' . cn_v2_ctas( 'ctas--chk', 'השאר לנו בוואטסאפ' ) . '</div></div>';
+	return $o;
 }
