@@ -1156,3 +1156,5 @@ html body{overflow-x:clip!important;overflow-y:visible!important}
 .entry .promo p:has(a[href^="tel"])::before{display:none}
 .entry .promo a[href^="tel"]{background:#2ed3a0;color:#0f2c4c!important;text-decoration:none;padding:12px 28px;font-size:18px}
 .side-rev .rvc{box-shadow:none;padding:0;max-width:none;background:none}
+/* promo tiles: old inline highlight backgrounds from the content made one tile unreadable */
+.entry .promo span,.entry .promo strong,.entry .promo mark{background:none!important}
