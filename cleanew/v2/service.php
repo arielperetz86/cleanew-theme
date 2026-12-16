@@ -17,37 +17,40 @@ $cn_raw  = (string) get_post_field( 'post_content', get_the_ID() );
 $cn_ba   = cn_v2_page_before_after( $cn_raw );
 $cn_desc = wp_strip_all_tags( cn_seo_description() );
 ?>
-<section class="hero hero--page">
-	<div class="wrap hero__in">
-		<div class="hero__txt">
+<?php
+if ( ! $cn_ba ) {
+	$cn_hp = cn_v2_photo( get_the_ID() );
+	if ( ! $cn_hp ) {
+		$cn_all = cn_v2_before_after();
+		$cn_ba  = $cn_all ? $cn_all[ get_the_ID() % count( $cn_all ) ] : null;
+	}
+}
+?>
+<section class="phero">
+	<div class="phero__media">
+		<?php if ( $cn_ba ) : ?>
+			<?php cn_v2_ba( $cn_ba, 'ba--hero' ); ?>
+		<?php elseif ( ! empty( $cn_hp ) ) : ?>
+			<?php echo wp_get_attachment_image( $cn_hp, 'medium_large', false, array( 'class' => 'phero__img', 'fetchpriority' => 'high', 'loading' => 'eager', 'alt' => '' ) ); ?>
+		<?php endif; ?>
+	</div>
+	<div class="phero__panel">
+		<div class="phero__in">
 			<?php cn_v2_breadcrumb(); ?>
 			<?php if ( $cn_city ) : ?><span class="badge badge--live"><i></i>יש צוות פעיל ב<?php echo esc_html( $cn_city['name'] ); ?></span><?php endif; ?>
 			<h1 class="hero__h1"><?php the_title(); ?></h1>
 			<?php if ( $cn_desc ) : ?><p class="hero__sub"><?php echo esc_html( $cn_desc ); ?></p><?php endif; ?>
-			<?php cn_v2_ctas( 'ctas--hero' ); ?>
-		</div>
-		<div class="hero__media">
-			<?php if ( $cn_ba ) : ?>
-				<?php cn_v2_ba( $cn_ba ); ?>
-			<?php elseif ( has_post_thumbnail() ) : ?>
-				<figure class="hero__pic"><?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?></figure>
-			<?php else : ?>
-				<?php
-				// No featured image: the page's own first photo (from its content, or attached to it).
-				$cn_hid = preg_match( '/wp-image-(\d+)/', $cn_raw, $cn_m ) ? (int) $cn_m[1] : 0;
-				if ( ! $cn_hid ) {
-					$cn_att = get_children( array( 'post_parent' => get_the_ID(), 'post_type' => 'attachment', 'post_mime_type' => 'image', 'numberposts' => 1, 'fields' => 'ids' ) );
-					$cn_hid = $cn_att ? (int) reset( $cn_att ) : 0;
-				}
-				if ( $cn_hid ) :
-					?>
-				<figure class="hero__pic hero__pic--fit"><?php echo wp_get_attachment_image( $cn_hid, 'large', false, array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?></figure>
-				<?php endif; ?>
-			<?php endif; ?>
+			<ul class="phero__feats">
+				<li><?php echo cn_v2_svg( 'spark' ); // phpcs:ignore ?>תוצאה<br>מושלמת</li>
+				<li><?php echo cn_v2_svg( 'spray' ); // phpcs:ignore ?>ציוד וחומרים<br>מקצועיים</li>
+				<li><?php echo cn_v2_svg( 'shield' ); // phpcs:ignore ?>20 שנות<br>ניסיון</li>
+				<li><?php echo cn_v2_svg( 'calendar' ); // phpcs:ignore ?>תיאום מהיר<br>בכל הארץ</li>
+			</ul>
+			<?php cn_v2_ctas( 'ctas--hero', 'הזמנת ניקיון' ); ?>
 		</div>
 	</div>
 </section>
-<div class="wrap trust-wrap"><?php cn_v2_trust(); ?></div>
+<div class="tband"><div class="wrap"><?php cn_v2_trust(); ?></div></div>
 
 <div class="wrap layout">
 	<article class="layout__main">
@@ -102,14 +105,14 @@ $cn_desc = wp_strip_all_tags( cn_seo_description() );
 	<?php cn_v2_sidebar(); ?>
 </div>
 
-<section class="sec sec--soft">
+<section class="sec sec--steps">
 	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow">איך זה עובד</span><h2 class="h2">מהשיחה הראשונה ועד בית נקי</h2></div>
+		<div class="sec__head sec__head--start"><h2 class="h2 h2--spark"><?php echo cn_v2_svg( 'spark' ); // phpcs:ignore ?>כך מתבצע התהליך</h2><p>תהליך עבודה מסודר ומקצועי, משלב ההזמנה ועד הבית הנקי.</p></div>
 		<ol class="steps">
-			<li><b>שיחה קצרה</b><p>מספרים לנו מה צריך לנקות, ומקבלים הצעת מחיר בלי התחייבות.</p></li>
-			<li><b>תיאום מועד</b><p>קובעים יום ושעה שנוחים לכם, גם בהתראה קצרה.</p></li>
-			<li><b>הצוות מגיע</b><p>צוות שלם עם כל הציוד והחומרים, ועובד עד הסוף.</p></li>
-			<li><b>בדיקה ומסירה</b><p>עוברים יחד על הכול לפני שהצוות יוצא.</p></li>
+			<li><?php echo cn_v2_svg( 'calendar' ); // phpcs:ignore ?><b>שיחה קצרה</b><p>מספרים לנו מה צריך לנקות, ומקבלים הצעת מחיר בלי התחייבות.</p></li>
+			<li><?php echo cn_v2_svg( 'clock' ); // phpcs:ignore ?><b>תיאום מועד</b><p>קובעים יום ושעה שנוחים לכם, גם בהתראה קצרה.</p></li>
+			<li><?php echo cn_v2_svg( 'van' ); // phpcs:ignore ?><b>הצוות מגיע</b><p>צוות שלם עם כל הציוד והחומרים, ועובד עד הסוף.</p></li>
+			<li><?php echo cn_v2_svg( 'shield' ); // phpcs:ignore ?><b>בדיקה ומסירה</b><p>עוברים יחד על הכול לפני שהצוות יוצא.</p></li>
 		</ol>
 	</div>
 </section>
@@ -132,10 +135,14 @@ $cn_desc = wp_strip_all_tags( cn_seo_description() );
 
 <section class="sec">
 	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow">לקוחות ממליצים</span><h2 class="h2">מה אומרים עלינו בגוגל</h2></div>
+		<div class="sec__head"><span class="eyebrow">לקוחות ממליצים</span><h2 class="h2 h2--line">מה הלקוחות שלנו אומרים?</h2></div>
 		<?php echo cn_reviews_roller(); // phpcs:ignore ?>
 	</div>
 </section>
 <?php
-cn_v2_cta_band();
+if ( is_page() ) {
+	cn_v2_cta_band( 'צריכים ' . wp_strip_all_tags( get_the_title() ) . '? אנחנו כאן בשבילכם', 'שירות מקצועי, תוצאה מבריקה ותיאום מהיר בכל הארץ.' );
+} else {
+	cn_v2_cta_band();
+}
 require CN_DIR . '/v2/footer.php';

@@ -3,8 +3,9 @@ defined( 'ABSPATH' ) || exit;
 require CN_DIR . '/v2/header.php';
 $cn_items = cn_breadcrumb_items();
 ?>
-<section class="hero hero--page hero--slim">
-	<div class="wrap hero__in"><div class="hero__txt"><?php cn_v2_breadcrumb(); ?><h1 class="hero__h1"><?php echo esc_html( end( $cn_items )[0] ); ?></h1></div></div>
+<section class="phero phero--slim">
+	<div class="phero__media"><img class="phero__img" src="<?php echo esc_url( cn_v2_hero_photo() ); ?>" alt="" width="650" height="424" fetchpriority="high"></div>
+	<div class="phero__panel"><div class="phero__in"><?php cn_v2_breadcrumb(); ?><h1 class="hero__h1"><?php echo esc_html( end( $cn_items )[0] ); ?></h1></div></div>
 </section>
 <section class="sec">
 	<div class="wrap">

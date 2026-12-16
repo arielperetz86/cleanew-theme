@@ -7,30 +7,20 @@ require CN_DIR . '/v2/header.php';
 $cn_uri = get_template_directory_uri();
 ?>
 <section class="hero hero--home">
-	<picture class="hero__bg">
-		<source media="(max-width:767px)" srcset="<?php echo esc_url( $cn_uri . '/images/mobile-image.webp' ); ?>">
-		<img src="<?php echo esc_url( $cn_uri . '/images/home-top-area-bg.webp' ); ?>" alt="" width="1920" height="900" fetchpriority="high">
-	</picture>
+	<img class="hero__photo" src="<?php echo esc_url( cn_v2_hero_photo() ); ?>" alt="" width="650" height="424" fetchpriority="high">
 	<div class="wrap hero__in">
 		<div class="hero__txt">
-			<span class="eyebrow">נקי כמו חדש</span>
+			<span class="eyebrow eyebrow--line">נקי כמו חדש</span>
 			<div class="hero__info"><?php echo get_field( 'top_info' ); // phpcs:ignore ?></div>
-			<?php cn_v2_ctas( 'ctas--hero' ); ?>
+			<?php cn_v2_ctas( 'ctas--hero', 'קבלו הצעת מחיר לניקיון' ); ?>
 		</div>
-		<?php $cn_ft = get_field( 'top_form_code' ); ?>
-		<?php if ( $cn_ft ) : ?>
-		<div class="card hero__form">
-			<h2 class="card__t"><?php echo wp_kses_post( get_field( 'top_form_title' ) ); ?></h2>
-			<?php echo $cn_ft; // phpcs:ignore ?>
-		</div>
-		<?php endif; ?>
 	</div>
 </section>
 <div class="wrap trust-wrap"><?php cn_v2_trust(); ?></div>
 
 <section class="sec" id="services">
 	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow">השירותים שלנו</span><div class="sec__title"><?php echo get_field( 'service_heading' ); // phpcs:ignore ?></div></div>
+		<div class="sec__head"><span class="eyebrow">השירותים שלנו</span><div class="sec__title sec__title--line"><?php echo get_field( 'service_heading' ); // phpcs:ignore ?></div></div>
 		<div class="svc-grid">
 		<?php
 		if ( have_rows( 'our_services' ) ) :
@@ -54,7 +44,9 @@ $cn_uri = get_template_directory_uri();
 					$cn_desc = wp_trim_words( wp_strip_all_tags( strip_shortcodes( (string) get_post_field( 'post_content', $cn_pid ) ) ), 14, '…' );
 				}
 				?>
+			<?php $cn_ph = cn_v2_photo( $cn_pid ); ?>
 			<a class="svc" href="<?php echo esc_url( $cn_link ); ?>">
+				<span class="svc__img"><?php echo $cn_ph ? wp_get_attachment_image( $cn_ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></span>
 				<span class="svc__ic"><img src="<?php echo esc_url( $cn_icon ); ?>" alt="" loading="lazy" width="40" height="40"></span>
 				<span class="svc__t"><?php echo wp_kses_post( $cn_title ); ?></span>
 				<?php if ( $cn_desc ) : ?><span class="svc__d"><?php echo esc_html( $cn_desc ); ?></span><?php endif; ?>
@@ -75,7 +67,8 @@ $cn_uri = get_template_directory_uri();
 		<div class="split__txt">
 			<span class="eyebrow">התוצאות מדברות</span>
 			<h2 class="h2">לפני ואחרי: ההבדל ניכר</h2>
-			<p>תמונות אמיתיות מעבודות שלנו. גררו את הפס כדי לראות את הרצפה לפני הניקיון ואחריו.</p>
+			<p>תמונות אמיתיות מעבודות שלנו. גררו את הפס כדי לראות את ההבדל לפני הניקיון ואחריו.</p>
+			<a class="btn btn--line" href="<?php echo esc_url( get_permalink( 34 ) ); ?>"><span>צפו בעוד עבודות שלנו</span><?php echo cn_v2_svg( 'arrow' ); // phpcs:ignore ?></a>
 			<div class="ba-thumbs" role="tablist" aria-label="בחירת עבודה">
 				<?php foreach ( $cn_ba as $cn_i => $cn_b ) : ?>
 				<button type="button" role="tab" aria-selected="<?php echo 0 === $cn_i ? 'true' : 'false'; ?>" data-ba-src="<?php echo esc_url( $cn_b['src'] ); ?>" data-ba-alt="<?php echo esc_attr( $cn_b['alt'] ); ?>" style="background-image:url('<?php echo esc_url( $cn_b['src'] ); ?>')"><span class="sr"><?php echo esc_html( $cn_b['alt'] ); ?></span></button>
@@ -88,12 +81,20 @@ $cn_uri = get_template_directory_uri();
 <?php endif; ?>
 
 <section class="sec sec--calc">
-	<div class="wrap calc-band">
+	<div class="wrap"><div class="calc-band">
 		<div class="calc-band__txt">
+			<span class="calc-band__k"><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?>מחשבון מחיר חכם</span>
 			<h2 class="h2">כמה עולה ניקיון?</h2>
-			<p>הערכת מחיר מהירה לפי המחירון שלנו: בוחרים שירות וגודל ומקבלים טווח מחיר.</p>
+			<p>קבלו הערכת מחיר מהירה לפי המחירון שלנו: בוחרים שירות וגודל ומקבלים טווח מחיר.</p>
 		</div>
 		<?php cn_v2_calc( 'calc--band' ); ?>
+	</div></div>
+</section>
+
+<section class="sec">
+	<div class="wrap">
+		<div class="sec__head"><span class="eyebrow"><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_sub_title' ) ) ); ?></span><h2 class="h2 h2--line"><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_title' ) ) ); ?></h2></div>
+		<?php echo cn_reviews_roller(); // phpcs:ignore ?>
 	</div>
 </section>
 
@@ -123,12 +124,6 @@ $cn_uri = get_template_directory_uri();
 </section>
 <?php endif; ?>
 
-<section class="sec">
-	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow"><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_sub_title' ) ) ); ?></span><h2 class="h2"><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_title' ) ) ); ?></h2></div>
-		<?php echo cn_reviews_roller(); // phpcs:ignore ?>
-	</div>
-</section>
 
 <?php if ( have_rows( 'bottom_content_list' ) ) : ?>
 <section class="sec sec--soft">
@@ -164,6 +159,15 @@ $cn_uri = get_template_directory_uri();
 		</div>
 	</div>
 </section>
+<?php $cn_ft = get_field( 'top_form_code' ); ?>
+<?php if ( $cn_ft ) : ?>
+<section class="sec sec--soft" id="form">
+	<div class="wrap lead">
+		<div class="lead__txt"><span class="eyebrow">רוצים שנחזור אליכם?</span><h2 class="h2"><?php echo wp_kses_post( get_field( 'top_form_title' ) ); ?></h2><p>השאירו שם וטלפון, ואסף יחזור אליכם עם הצעת מחיר.</p></div>
+		<div class="card lead__form"><?php echo $cn_ft; // phpcs:ignore ?></div>
+	</div>
+</section>
+<?php endif; ?>
 <?php
-cn_v2_cta_band( 'מחפשים חברת ניקיון אמינה וזמינה?' );
+cn_v2_cta_band();
 require CN_DIR . '/v2/footer.php';

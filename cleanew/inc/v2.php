@@ -335,6 +335,11 @@ function cn_v2_svg( $name, $cls = '' ) {
 		'menu'  => '<path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/>',
 		'close' => '<path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/>',
 		'van'   => '<path d="M3 5h11v3h4l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H1V7a2 2 0 0 1 2-2zm13 5v3h3.5L17.6 10zM6 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>',
+		'calendar' => '<path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm-2 8v10h14V10zm2 2h3v3H7z"/>',
+		'quote' => '<path d="M10 7H6a3 3 0 0 0-3 3v4h4v4h1a4 4 0 0 0 4-4V7zm11 0h-4a3 3 0 0 0-3 3v4h4v4h1a4 4 0 0 0 4-4V7z"/>',
+		'chev'  => '<path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/>',
+		'award' => '<path d="M12 2a7 7 0 0 0-4 12.74V22l4-2 4 2v-7.26A7 7 0 0 0 12 2zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/>',
+		'spray' => '<path d="M9 2h5v3h-1v2h1a3 3 0 0 1 3 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V10a3 3 0 0 1 3-3h1V5H8V3zm9 1h2v2h-2zm2 3h2v2h-2zm-2 3h2v2h-2z"/>',
 		'spark' => '<path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/>',
 	);
 	if ( ! isset( $p[ $name ] ) ) {
@@ -358,12 +363,144 @@ function cn_v2_breadcrumb() {
 	echo '</ol></nav>';
 }
 
-/** Call + WhatsApp buttons. */
-function cn_v2_ctas( $variant = '' ) {
+/** Quote (WhatsApp) + call buttons, as in the sketches. */
+function cn_v2_ctas( $variant = '', $label = 'קבלו הצעת מחיר' ) {
 	echo '<div class="ctas ' . esc_attr( $variant ) . '">';
-	echo '<a class="btn btn--mint" href="tel:' . esc_attr( CN_PHONE_TEL ) . '">' . cn_v2_svg( 'phone' ) . '<span>' . esc_html( CN_PHONE_TXT ) . '</span></a>'; // phpcs:ignore
-	echo '<a class="btn btn--wa" href="' . esc_url( CN_WA_URL ) . '" target="_blank" rel="noopener">' . cn_v2_svg( 'wa' ) . '<span>וואטסאפ</span></a>'; // phpcs:ignore
+	echo '<a class="btn btn--mint" href="' . esc_url( CN_WA_URL ) . '" target="_blank" rel="noopener">' . cn_v2_svg( 'spark' ) . '<span>' . esc_html( $label ) . '</span>' . cn_v2_svg( 'arrow' ) . '</a>'; // phpcs:ignore
+	echo '<a class="btn btn--line" href="tel:' . esc_attr( CN_PHONE_TEL ) . '">' . cn_v2_svg( 'phone' ) . '<span>' . esc_html( CN_PHONE_TXT ) . '</span></a>'; // phpcs:ignore
 	echo '</div>';
+}
+
+/** Google rating, as text (for example 4.8). */
+function cn_v2_rate() {
+	$r = cn_reviews_data();
+	return rtrim( rtrim( number_format( (float) $r['rating'], 1, '.', '' ), '0' ), '.' );
+}
+
+/** Home and areas hero photo: a real photo already on the site. */
+function cn_v2_hero_photo() {
+	$u = wp_upload_dir();
+	return $u['baseurl'] . '/2022/05/lifnei-knisa.jpg';
+}
+
+/**
+ * A clean photo (no text on it) of a page: the site's own job/service photos are 600px wide
+ * and landscape, the promo banners are 650/768px wide. Attached photos first, then the content.
+ */
+function cn_v2_photo( $pid ) {
+	static $cache = array();
+	$pid = (int) $pid;
+	if ( ! $pid ) {
+		return 0;
+	}
+	if ( isset( $cache[ $pid ] ) ) {
+		return $cache[ $pid ];
+	}
+	$ok  = function ( $id ) {
+		$m = wp_get_attachment_metadata( $id );
+		if ( empty( $m['width'] ) || empty( $m['height'] ) || 600 !== (int) $m['width'] ) {
+			return false;
+		}
+		$r = $m['height'] / $m['width'];
+		return $r >= 0.55 && $r <= 0.8;
+	};
+	$ids = get_children( array( 'post_parent' => $pid, 'post_type' => 'attachment', 'post_mime_type' => 'image', 'fields' => 'ids', 'orderby' => 'menu_order ID', 'order' => 'ASC' ) );
+	if ( preg_match_all( '/wp-image-(\d+)/', (string) get_post_field( 'post_content', $pid ), $m ) ) {
+		$ids = array_merge( (array) $ids, array_map( 'intval', $m[1] ) );
+	}
+	$cache[ $pid ] = 0;
+	foreach ( (array) $ids as $id ) {
+		if ( $ok( $id ) ) {
+			$cache[ $pid ] = (int) $id;
+			break;
+		}
+	}
+	return $cache[ $pid ];
+}
+
+/**
+ * Top menu in the sketch's shape: the same items and links, grouped under
+ * "שירותי ניקיון" and "פוליש וליטוש" so the menu fits one row.
+ */
+function cn_v2_group_menu( $items, $args ) {
+	$groups = array(
+		-1001 => array( 'שירותי ניקיון', array( 'ניקיון דירות', 'ניקיון משרדים', 'מיוחדים' ) ),
+		-1002 => array( 'פוליש וליטוש', array( 'פוליש לרצפה', 'סוגי פוליש', 'ליטוש מרצפות' ) ),
+	);
+	$order = array( 'דף ראשי', -1001, -1002, 'אזורי שירות', 'מחירון ניקיון', 'המלצות', 'אודות', 'בלוג', 'צור קשר' );
+	$top   = array();
+	foreach ( $items as $it ) {
+		if ( empty( $it->menu_item_parent ) ) {
+			$top[ trim( wp_strip_all_tags( $it->title ) ) ] = $it;
+		}
+	}
+	$virt = array();
+	foreach ( $groups as $vid => $g ) {
+		$kids = array_values( array_filter( array_map( function ( $t ) use ( $top ) {
+			return $top[ $t ] ?? null;
+		}, $g[1] ) ) );
+		if ( ! $kids ) {
+			continue;
+		}
+		$v                   = clone $kids[0];
+		$v->ID               = $vid;
+		$v->db_id            = $vid;
+		$v->menu_item_parent = 0;
+		$v->object_id        = 0;
+		$v->title            = $g[0];
+		$v->classes          = array( 'menu-item', 'menu-item-has-children', 'menu-item-group' );
+		$v->current          = false;
+		foreach ( $kids as $k ) {
+			$k->menu_item_parent = $vid;
+			if ( array_intersect( (array) $k->classes, array( 'current-menu-item', 'current-menu-ancestor', 'current-menu-parent', 'current_page_item' ) ) ) {
+				$v->classes[] = 'current-menu-ancestor';
+			}
+		}
+		$virt[ $vid ] = $v;
+	}
+	if ( ! $virt ) {
+		return $items;
+	}
+	// Rebuild: top items in the new order (any other top item at the end), each followed by its subtree.
+	$by_parent = array();
+	foreach ( $items as $it ) {
+		$by_parent[ (int) $it->menu_item_parent ][] = $it;
+	}
+	foreach ( $virt as $vid => $v ) {
+		$by_parent[ $vid ] = array_values( array_filter( $items, function ( $it ) use ( $vid ) {
+			return (int) $it->menu_item_parent === $vid;
+		} ) );
+	}
+	$tops = array();
+	foreach ( $order as $o ) {
+		if ( is_int( $o ) ) {
+			if ( isset( $virt[ $o ] ) ) {
+				$tops[] = $virt[ $o ];
+			}
+		} elseif ( isset( $top[ $o ] ) && 0 === (int) $top[ $o ]->menu_item_parent ) {
+			$tops[] = $top[ $o ];
+		}
+	}
+	foreach ( $top as $t ) {
+		if ( 0 === (int) $t->menu_item_parent && ! in_array( $t, $tops, true ) ) {
+			$tops[] = $t;
+		}
+	}
+	$out  = array();
+	$walk = function ( $list ) use ( &$walk, &$out, $by_parent ) {
+		foreach ( $list as $it ) {
+			$out[] = $it;
+			if ( ! empty( $by_parent[ (int) $it->db_id ] ) ) {
+				$walk( $by_parent[ (int) $it->db_id ] );
+			}
+		}
+	};
+	$walk( $tops );
+	$i = 0;
+	foreach ( $out as $it ) {
+		$it->menu_order = ++$i;
+	}
+	return $out;
 }
 
 /** Trust strip with real numbers only. */
@@ -419,13 +556,14 @@ function cn_v2_calc( $variant = '' ) {
 	<?php
 }
 
-/** Dark CTA band. */
-function cn_v2_cta_band( $title = 'רוצים מחיר מדויק? מדברים עם אסף' ) {
+/** Dark CTA band (sketch: navy band, real photo at the sides, title, two buttons). */
+function cn_v2_cta_band( $title = 'מחפשים שירות ניקיון מקצועי, אמין וזמין?', $sub = 'צרו איתנו קשר עוד היום וקבלו הצעת מחיר משתלמת, ללא התחייבות.' ) {
 	?>
-<section class="band">
+<section class="band" style="--band-img:url('<?php echo esc_url( cn_v2_hero_photo() ); ?>')">
 	<div class="wrap band__in">
-		<div><h2 class="band__t"><?php echo esc_html( $title ); ?></h2><p>מתקשרים או שולחים הודעה, מקבלים הצעת מחיר בלי התחייבות.</p></div>
-		<?php cn_v2_ctas( 'ctas--band' ); ?>
+		<h2 class="band__t"><?php echo esc_html( $title ); ?></h2>
+		<p><?php echo esc_html( $sub ); ?></p>
+		<?php cn_v2_ctas( 'ctas--band', 'קבלו הצעת מחיר עכשיו' ); ?>
 	</div>
 </section>
 	<?php

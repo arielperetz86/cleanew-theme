@@ -41,16 +41,35 @@
 	});
 
 	/* Before / after */
+	/* One photo holds both halves (before on the right, after on the left). Each panel
+	   shows its half, covering the panel; dragging the seam changes the panel widths. */
+	function fit(f) {
+		var st = f.querySelector('.ba__stage'); if (!st || !f._w) { return; }
+		var W = st.clientWidth, H = st.clientHeight, x = (f._x == null ? 50 : f._x) / 100;
+		[['--pa', W * x, 0], ['--pb', W * (1 - x), 1]].forEach(function (p) {
+			var pw = Math.max(p[1], 1), hw = f._w / 2, s = Math.max(pw / hw, H / f._h), bw = f._w * s;
+			var ox = (pw - hw * s) / 2 - (p[2] ? hw * s : 0), oy = (H - f._h * s) / 2;
+			st.style.setProperty(p[0], ox.toFixed(1) + 'px ' + oy.toFixed(1) + 'px');
+			st.style.setProperty(p[0] + 's', bw.toFixed(1) + 'px auto');
+		});
+	}
+	function load(f) {
+		var v = f.style.getPropertyValue('--ba-img'), a = v.indexOf('('), b = v.lastIndexOf(')');
+		if (a < 0 || b < a) { return; }
+		var u = v.slice(a + 1, b).replace(/^["']|["']$/g, '');
+		var im = new Image(); im.onload = function () { f._w = im.naturalWidth; f._h = im.naturalHeight; fit(f); }; im.src = u;
+	}
 	$$('.ba').forEach(function (f) {
 		var st = f.querySelector('.ba__stage'), r = f.querySelector('.ba__range');
 		if (!st || !r) { return; }
-		function set() { st.style.setProperty('--x', (100 - r.value) + '%'); }
-		r.addEventListener('input', set); set();
+		function set() { f._x = 100 - r.value; st.style.setProperty('--x', f._x + '%'); fit(f); }
+		r.addEventListener('input', set); set(); load(f);
+		if (window.ResizeObserver) { new ResizeObserver(function () { fit(f); }).observe(st); }
 	});
 	$$('.ba-thumbs button').forEach(function (b) {
 		b.addEventListener('click', function () {
 			var f = d.querySelector('.ba--switch'); if (!f) { return; }
-			f.style.setProperty('--ba-img', 'url("' + b.getAttribute('data-ba-src') + '")');
+			f.style.setProperty('--ba-img', 'url("' + b.getAttribute('data-ba-src') + '")'); load(f);
 			var cap = f.querySelector('figcaption'), alt = b.getAttribute('data-ba-alt');
 			if (cap) { cap.textContent = alt; }
 			$$('.ba__side', f).forEach(function (s) { s.setAttribute('aria-label', (s.classList.contains('ba__side--after') ? 'אחרי: ' : 'לפני: ') + alt); });

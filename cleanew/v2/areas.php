@@ -24,58 +24,131 @@ $cn_js = array_values( array_map( function ( $c ) use ( $cn_regions ) {
 	return array( 'n' => $c['name'], 'u' => $c['url'], 'r' => $cn_regions[ $c['region'] ] );
 }, $cn_cities ) );
 ?>
-<section class="hero hero--page hero--areas">
-	<div class="wrap hero__in">
-		<div class="hero__txt">
+<section class="phero phero--areas">
+	<div class="phero__media"><img class="phero__img" src="<?php echo esc_url( cn_v2_hero_photo() ); ?>" alt="" width="650" height="424" fetchpriority="high"></div>
+	<div class="phero__panel">
+		<div class="phero__in">
 			<?php cn_v2_breadcrumb(); ?>
 			<h1 class="hero__h1"><?php the_title(); ?></h1>
 			<?php if ( $cn_desc ) : ?><p class="hero__sub"><?php echo esc_html( $cn_desc ); ?></p><?php endif; ?>
-			<form class="finder" role="search" onsubmit="return false" data-cities="<?php echo esc_attr( wp_json_encode( $cn_js ) ); ?>">
+			<ul class="phero__feats">
+				<li><?php echo cn_v2_svg( 'pin' ); // phpcs:ignore ?>הגעה מהירה<br>לאזור שלכם</li>
+				<li><?php echo cn_v2_svg( 'shield' ); // phpcs:ignore ?>צוותים מקומיים<br>ומנוסים</li>
+				<li><?php echo cn_v2_svg( 'calendar' ); // phpcs:ignore ?>זמינות גבוהה<br>בכל הארץ</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<?php
+// Region label positions: the middle of each region's cities.
+$cn_rpos = array();
+foreach ( $cn_cities as $cn_c ) {
+	$cn_rpos[ $cn_c['region'] ][] = array( $cn_px( $cn_c['lng'] ), $cn_py( $cn_c['lat'] ) );
+}
+// Region card photo: a clean job photo from one of the region's city pages.
+$cn_rphoto = array();
+foreach ( $cn_cities as $cn_c ) {
+	if ( empty( $cn_rphoto[ $cn_c['region'] ] ) ) {
+		$cn_rphoto[ $cn_c['region'] ] = cn_v2_photo( $cn_c['id'] );
+	}
+}
+?>
+<section class="sec sec--areas">
+	<div class="wrap areas">
+		<div class="areas__main">
+			<form class="finder card" role="search" onsubmit="return false" data-cities="<?php echo esc_attr( wp_json_encode( $cn_js ) ); ?>">
+				<h2 class="finder__t"><?php echo cn_v2_svg( 'pin' ); // phpcs:ignore ?>חפשו את אזור השירות שלכם</h2>
 				<label class="sr" for="finder-q">באיזו עיר אתם?</label>
 				<div class="finder__row">
 					<?php echo cn_v2_svg( 'search' ); // phpcs:ignore ?>
-					<input id="finder-q" type="search" list="finder-list" placeholder="הקלידו את שם העיר" autocomplete="off">
-					<button class="btn btn--mint" type="submit">בדיקת זמינות</button>
+					<input id="finder-q" type="search" list="finder-list" placeholder="הקלידו עיר, יישוב או אזור..." autocomplete="off">
+					<button class="btn btn--mint" type="submit"><span>בדיקת זמינות</span><?php echo cn_v2_svg( 'arrow' ); // phpcs:ignore ?></button>
 				</div>
 				<datalist id="finder-list"><?php foreach ( $cn_cities as $cn_c ) : ?><option value="<?php echo esc_attr( $cn_c['name'] ); ?>"></option><?php endforeach; ?></datalist>
 				<p class="finder__out" aria-live="polite"></p>
 			</form>
+
+			<h2 class="h2 areas__h">אזורי שירות עיקריים</h2>
+			<p class="areas__sub">אנחנו מגיעים למגוון רחב של ערים ויישובים ברחבי הארץ.</p>
+			<div class="regions">
+			<?php foreach ( $cn_regions as $cn_rk => $cn_rn ) : ?>
+				<?php
+				$cn_names = array();
+				foreach ( $cn_cities as $cn_c ) {
+					if ( $cn_c['region'] === $cn_rk ) {
+						$cn_names[] = $cn_c;
+					}
+				}
+				if ( ! $cn_names ) {
+					continue;
+				}
+				?>
+				<div class="region" data-region="<?php echo esc_attr( $cn_rk ); ?>" id="region-<?php echo esc_attr( $cn_rk ); ?>">
+					<span class="region__img"><?php echo ! empty( $cn_rphoto[ $cn_rk ] ) ? wp_get_attachment_image( $cn_rphoto[ $cn_rk ], 'medium', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></span>
+					<h3><?php echo cn_v2_svg( 'pin' ); // phpcs:ignore ?>אזור <?php echo esc_html( $cn_rn ); ?></h3>
+					<ul>
+					<?php foreach ( $cn_names as $cn_c ) : ?>
+						<li><a href="<?php echo esc_url( $cn_c['url'] ); ?>"><?php echo esc_html( $cn_c['name'] ); ?></a></li>
+					<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endforeach; ?>
+			</div>
+
+			<div class="van">
+				<?php echo cn_v2_svg( 'van', 'van__ic' ); // phpcs:ignore ?>
+				<div><h2 class="h3">לא מצאתם את היישוב שלכם?</h2><p>אנחנו מגיעים גם ליישובים שלא מופיעים ברשימה. צרו איתנו קשר לבדיקה מהירה.</p></div>
+				<a class="btn btn--mint" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?><span>בדיקת זמינות באזור שלי</span></a>
+			</div>
 		</div>
-		<div class="hero__media">
-			<svg class="map" viewBox="-130 -10 480 640" role="img" aria-label="מפת אזורי השירות">
+
+		<div class="areas__map">
+			<svg class="map" viewBox="-60 -10 380 640" role="img" aria-label="מפת אזורי השירות">
 				<polygon class="map__land" points="<?php echo esc_attr( $cn_pts ); ?>"/>
 				<?php foreach ( $cn_cities as $cn_c ) : ?>
 				<a href="<?php echo esc_url( $cn_c['url'] ); ?>" class="map__pin" data-region="<?php echo esc_attr( $cn_c['region'] ); ?>">
 					<title><?php echo esc_html( $cn_c['title'] ); ?></title>
-					<circle cx="<?php echo esc_attr( $cn_px( $cn_c['lng'] ) ); ?>" cy="<?php echo esc_attr( $cn_py( $cn_c['lat'] ) ); ?>" r="7"/>
+					<circle cx="<?php echo esc_attr( $cn_px( $cn_c['lng'] ) ); ?>" cy="<?php echo esc_attr( $cn_py( $cn_c['lat'] ) ); ?>" r="6"/>
 				</a>
 				<?php endforeach; ?>
-				<?php foreach ( $cn_cities as $cn_c ) : ?>
-					<?php if ( in_array( $cn_c['name'], array( 'תל אביב', 'חיפה', 'ירושלים', 'באר שבע', 'נתניה', 'אשדוד', 'אילת', 'טבריה' ), true ) ) : ?>
-					<text class="map__lbl" aria-hidden="true" x="<?php echo esc_attr( $cn_px( $cn_c['lng'] ) - 14 ); ?>" y="<?php echo esc_attr( $cn_py( $cn_c['lat'] ) + 7 ); ?>" text-anchor="start"><?php echo esc_html( $cn_c['name'] ); ?></text>
-					<?php endif; ?>
+				<?php
+				$cn_short = array( 'north' => 'חיפה והצפון', 'center' => 'מרכז והשרון', 'shfela' => 'השפלה', 'jlm' => 'ירושלים', 'south' => 'דרום' );
+				$cn_dx    = array( 'north' => -10, 'center' => -40, 'shfela' => -150, 'jlm' => 30, 'south' => -20 );
+				foreach ( $cn_rpos as $cn_rk => $cn_ps ) :
+					$cn_x = array_sum( array_column( $cn_ps, 0 ) ) / count( $cn_ps ) + $cn_dx[ $cn_rk ];
+					$cn_y = array_sum( array_column( $cn_ps, 1 ) ) / count( $cn_ps );
+					$cn_w = 16 + mb_strlen( $cn_short[ $cn_rk ] ) * 12;
+					?>
+				<a href="#region-<?php echo esc_attr( $cn_rk ); ?>" class="map__tag">
+					<rect x="<?php echo esc_attr( round( $cn_x - $cn_w / 2 ) ); ?>" y="<?php echo esc_attr( round( $cn_y - 16 ) ); ?>" width="<?php echo (int) $cn_w; ?>" height="30" rx="7"/>
+					<text x="<?php echo esc_attr( round( $cn_x ) ); ?>" y="<?php echo esc_attr( round( $cn_y + 5 ) ); ?>" text-anchor="middle"><?php echo esc_html( $cn_short[ $cn_rk ] ); ?></text>
+				</a>
 				<?php endforeach; ?>
 			</svg>
 		</div>
 	</div>
 </section>
-<div class="wrap trust-wrap"><?php cn_v2_trust(); ?></div>
 
-<section class="sec">
-	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow">איפה אנחנו עובדים</span><h2 class="h2">אזורי השירות שלנו</h2></div>
-		<div class="regions">
-		<?php foreach ( $cn_regions as $cn_rk => $cn_rn ) : ?>
-			<div class="region" data-region="<?php echo esc_attr( $cn_rk ); ?>">
-				<h3><?php echo cn_v2_svg( 'pin' ); // phpcs:ignore ?><?php echo esc_html( $cn_rn ); ?></h3>
-				<ul>
-				<?php foreach ( $cn_cities as $cn_c ) : ?>
-					<?php if ( $cn_c['region'] === $cn_rk ) : ?><li><a href="<?php echo esc_url( $cn_c['url'] ); ?>"><?php echo esc_html( $cn_c['name'] ); ?></a></li><?php endif; ?>
-				<?php endforeach; ?>
-				</ul>
+<section class="sec sec--jobs">
+	<div class="wrap areas areas--jobs">
+		<div class="areas__main">
+			<h2 class="h2">עבודות אחרונות באזורי השירות שלנו</h2>
+			<p class="areas__sub">הצצה לעבודות ניקיון שביצענו לאחרונה, תמונות אמיתיות מהשטח.</p>
+			<div class="jobs" tabindex="0" aria-label="עבודות אחרונות, גללו לצדדים">
+			<?php foreach ( cn_v2_before_after() as $cn_b ) : ?>
+				<figure class="job"><img src="<?php echo esc_url( $cn_b['src'] ); ?>" alt="<?php echo esc_attr( $cn_b['alt'] ); ?>" loading="lazy" decoding="async"><figcaption><?php echo esc_html( $cn_b['alt'] ); ?></figcaption></figure>
+			<?php endforeach; ?>
 			</div>
-		<?php endforeach; ?>
 		</div>
+		<form class="avail card" onsubmit="return false">
+			<h2 class="avail__t"><?php echo cn_v2_svg( 'calendar' ); // phpcs:ignore ?>בדקו זמינות באזורכם</h2>
+			<label>בחרו עיר / יישוב *<input name="city" list="finder-list" required placeholder="לדוגמה: חולון"></label>
+			<label>בחרו שירות *<select name="svc"><option>ניקיון דירה</option><option>ניקיון אחרי שיפוץ</option><option>ניקיון לפני כניסה לדירה</option><option>פוליש לרצפה</option><option>ניקיון משרדים</option><option>ניקוי חלונות</option><option>אחר</option></select></label>
+			<label>תאריך רצוי<input name="date" type="date"></label>
+			<button class="btn btn--mint btn--block" type="submit"><span>בדיקת זמינות עכשיו</span><?php echo cn_v2_svg( 'arrow' ); // phpcs:ignore ?></button>
+			<ul class="avail__ok"><li><?php echo cn_v2_svg( 'check' ); // phpcs:ignore ?>מענה מהיר בוואטסאפ</li><li><?php echo cn_v2_svg( 'check' ); // phpcs:ignore ?>ללא התחייבות</li><li><?php echo cn_v2_svg( 'check' ); // phpcs:ignore ?>הצעת מחיר מותאמת לאזורכם</li></ul>
+		</form>
 	</div>
 </section>
 
@@ -108,63 +181,12 @@ $cn_js = array_values( array_map( function ( $c ) use ( $cn_regions ) {
 </section>
 <?php endif; ?>
 
-<section class="sec">
-	<div class="wrap van">
-		<?php echo cn_v2_svg( 'van', 'van__ic' ); // phpcs:ignore ?>
-		<div><h2 class="h3">לא מצאתם את היישוב שלכם?</h2><p>אנחנו מגיעים גם ליישובים שלא מופיעים ברשימה. שלחו הודעה ונבדוק זמינות.</p></div>
-		<a class="btn btn--mint" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?><span>בדיקה בוואטסאפ</span></a>
-	</div>
-</section>
-
-<section class="sec sec--navy">
-	<div class="wrap split">
-		<div class="split__txt">
-			<span class="eyebrow">זמינות צוות</span>
-			<h2 class="h2">בדקו מתי צוות יכול להגיע</h2>
-			<p>בוחרים עיר, שירות ותאריך, וההודעה נפתחת בוואטסאפ מוכנה לשליחה. נחזור אליכם עם שעה מדויקת.</p>
-		</div>
-		<form class="avail card" onsubmit="return false">
-			<label>עיר<input name="city" list="finder-list" required placeholder="לדוגמה: חולון"></label>
-			<label>שירות<select name="svc"><option>ניקיון דירה</option><option>ניקיון אחרי שיפוץ</option><option>ניקיון לפני כניסה לדירה</option><option>פוליש לרצפה</option><option>ניקיון משרדים</option><option>ניקוי חלונות</option><option>אחר</option></select></label>
-			<label>תאריך מבוקש<input name="date" type="date"></label>
-			<button class="btn btn--wa btn--block" type="submit"><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?><span>בדיקת זמינות בוואטסאפ</span></button>
-		</form>
-	</div>
-</section>
-
-<?php
-$cn_jobs = get_posts( array(
-	'post_type'      => 'attachment',
-	'post_mime_type' => 'image',
-	'post_parent__in'=> array_keys( $cn_cities ),
-	'posts_per_page' => 8,
-	'orderby'        => 'date',
-	'order'          => 'DESC',
-) );
-if ( $cn_jobs ) :
-	?>
-<section class="sec">
-	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow">מהשטח</span><h2 class="h2">עבודות אחרונות בערים</h2></div>
-		<div class="jobs">
-		<?php foreach ( $cn_jobs as $cn_j ) : ?>
-			<?php $cn_city = $cn_cities[ $cn_j->post_parent ]; ?>
-			<a class="job" href="<?php echo esc_url( $cn_city['url'] ); ?>">
-				<?php echo wp_get_attachment_image( $cn_j->ID, 'medium_large', false, array( 'loading' => 'lazy' ) ); ?>
-				<span><?php echo cn_v2_svg( 'pin' ); // phpcs:ignore ?><?php echo esc_html( $cn_city['name'] ); ?></span>
-			</a>
-		<?php endforeach; ?>
-		</div>
-	</div>
-</section>
-<?php endif; ?>
-
 <section class="sec sec--soft">
 	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow">לקוחות ממליצים</span><h2 class="h2">מה אומרים עלינו בגוגל</h2></div>
+		<div class="sec__head"><span class="eyebrow">לקוחות ממליצים</span><h2 class="h2 h2--line">מה אומרים עלינו באזור שלכם?</h2></div>
 		<?php echo cn_reviews_roller(); // phpcs:ignore ?>
 	</div>
 </section>
 <?php
-cn_v2_cta_band();
+cn_v2_cta_band( 'מזמינים ניקיון באזור שלכם?', 'זמינות מהירה, תוצאות ברמה גבוהה ושירות אמין ומקצועי.' );
 require CN_DIR . '/v2/footer.php';
