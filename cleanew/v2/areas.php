@@ -48,10 +48,12 @@ $cn_js = array_values( array_map( function ( $c ) use ( $cn_regions ) {
 				<a href="<?php echo esc_url( $cn_c['url'] ); ?>" class="map__pin" data-region="<?php echo esc_attr( $cn_c['region'] ); ?>">
 					<title><?php echo esc_html( $cn_c['title'] ); ?></title>
 					<circle cx="<?php echo esc_attr( $cn_px( $cn_c['lng'] ) ); ?>" cy="<?php echo esc_attr( $cn_py( $cn_c['lat'] ) ); ?>" r="7"/>
-					<?php if ( in_array( $cn_c['name'], array( 'תל אביב', 'חיפה', 'ירושלים', 'באר שבע', 'נתניה', 'אשדוד', 'אילת', 'טבריה' ), true ) ) : ?>
-					<text x="<?php echo esc_attr( $cn_px( $cn_c['lng'] ) - 12 ); ?>" y="<?php echo esc_attr( $cn_py( $cn_c['lat'] ) + 5 ); ?>" text-anchor="end"><?php echo esc_html( $cn_c['name'] ); ?></text>
-					<?php endif; ?>
 				</a>
+				<?php endforeach; ?>
+				<?php foreach ( $cn_cities as $cn_c ) : ?>
+					<?php if ( in_array( $cn_c['name'], array( 'תל אביב', 'חיפה', 'ירושלים', 'באר שבע', 'נתניה', 'אשדוד', 'אילת', 'טבריה' ), true ) ) : ?>
+					<text class="map__lbl" aria-hidden="true" x="<?php echo esc_attr( $cn_px( $cn_c['lng'] ) - 14 ); ?>" y="<?php echo esc_attr( $cn_py( $cn_c['lat'] ) + 7 ); ?>" text-anchor="start"><?php echo esc_html( $cn_c['name'] ); ?></text>
+					<?php endif; ?>
 				<?php endforeach; ?>
 			</svg>
 		</div>
