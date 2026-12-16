@@ -1097,3 +1097,26 @@ function cn_v2_check() {
 	$o .= ob_get_clean() . '</div></div>';
 	return $o;
 }
+
+/**
+ * Home hero claim (Ariel 16.12 23:46: replace "המובילה בישראל כבר 20 שנה" with a
+ * stronger, prominent line). Render-level only; the ACF field is untouched. H1 kept.
+ */
+function cn_v2_hero_claim( $html ) {
+	$g = function_exists( 'cn_reviews_data' ) ? cn_reviews_data() : array();
+	$r = ! empty( $g['rating'] ) ? number_format( (float) $g['rating'], 1 ) : '';
+	$facts = '<span>' . cn_v2_svg( 'check' ) . '20 שנות ניסיון</span>';
+	if ( $r ) {
+		$facts .= '<span><i class="hc-star">★</i>' . esc_html( $r ) . ' בגוגל</span>';
+	}
+	$facts .= '<span>' . cn_v2_svg( 'pin' ) . 'בכל הארץ</span>';
+	$claim = '<p class="hero__claim"><b>ניקיון יסודי <em>שרואים</em> מהרגע הראשון</b></p><div class="hero__facts">' . $facts . '</div>';
+	$out = preg_replace( '#<p[^>]*>.*?</p>#s', $claim, (string) $html, 1, $n );
+	return $n ? $out : $out . $claim;
+}
+
+/** Home hero action buttons (Ariel 16.12: new WhatsApp + call design, no outline number button). */
+function cn_v2_hero_acts() {
+	return '<div class="hacts"><a class="hact hact--wa" href="' . esc_url( CN_WA_URL ) . '" target="_blank" rel="noopener"><span class="hact__ico">' . cn_v2_svg( 'wa' ) . '</span><span class="hact__t"><b>הצעת מחיר בוואטסאפ</b><small>תשובה מהירה, בלי התחייבות</small></span></a>'
+		. '<a class="hact hact--tel" href="tel:' . esc_attr( CN_PHONE_TEL ) . '"><span class="hact__ico">' . cn_v2_svg( 'phone' ) . '</span><span class="hact__t"><b>חייגו עכשיו</b><small>' . esc_html( CN_PHONE_TXT ) . '</small></span></a></div>';
+}

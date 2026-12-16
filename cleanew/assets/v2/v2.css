@@ -1010,3 +1010,25 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .chk__foot p{margin:0 0 10px;font-weight:700;color:#0f2c4c;font-size:15px}
 .chk .ctas--chk{display:flex;flex-wrap:wrap;gap:8px}.chk .ctas--chk .btn{flex:1 1 auto;justify-content:center}
 @media (max-width:900px){.chk{padding:18px}.chk__ring{flex-basis:76px;height:76px}.chk__h{font-size:18px}}
+/* Round 7: home hero claim + action buttons (Ariel 16.12 23:46) */
+.hero--home .hero__claim{margin:0 0 12px}
+.hero--home .hero__claim b{font-size:clamp(22px,2.4vw,30px);font-weight:900;color:var(--navy,#0f2c4c);line-height:1.25}
+.hero--home .hero__claim em{font-style:normal;background:linear-gradient(transparent 58%,rgba(46,211,160,.45) 0);padding:0 4px}
+.hero__facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.hero__facts span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #dbe5ef;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;color:#0f2c4c;box-shadow:0 4px 12px rgba(15,44,76,.06)}
+.hero__facts svg{width:16px;height:16px;fill:#14a37a}.hc-star{font-style:normal;color:#f5b301}
+.hacts{display:flex;gap:12px;flex-wrap:wrap}
+.hact{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:18px;text-decoration:none;min-width:240px;transition:transform .15s,box-shadow .15s}
+.hact:hover{transform:translateY(-2px)}
+.hact__ico{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.hact__ico svg{width:24px;height:24px}
+.hact__t{display:flex;flex-direction:column;line-height:1.2}.hact__t b{font-size:17px;font-weight:900}.hact__t small{font-size:13px;opacity:.85;margin-top:2px}
+.hact--wa{background:#2ed3a0;color:#0f2c4c;box-shadow:0 10px 24px rgba(46,211,160,.35)}.hact--wa .hact__ico{background:#0f2c4c}.hact--wa .hact__ico svg{fill:#2ed3a0}
+.hact--tel{background:#0f2c4c;color:#fff;box-shadow:0 10px 24px rgba(15,44,76,.25)}.hact--tel .hact__ico{background:rgba(255,255,255,.12)}.hact--tel .hact__ico svg{fill:#2ed3a0}
+.hact--tel small{direction:ltr;unicode-bidi:isolate;text-align:right}
+@media (max-width:700px){
+.hero--home .hero__claim{text-align:center}.hero__facts{justify-content:center;gap:6px}.hero__facts span{font-size:13px;padding:5px 10px}
+.hacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hact{min-width:0;flex-direction:column;text-align:center;padding:14px 8px;gap:8px;border-radius:16px}
+.hact__t{align-items:center}.hact__t b{font-size:15px}.hact__t small{font-size:12px;text-align:center}
+}

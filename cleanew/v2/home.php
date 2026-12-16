@@ -10,8 +10,8 @@ $cn_uri = get_template_directory_uri();
 	<div class="wrap hero__in">
 		<div class="hero__txt">
 			<span class="brand-tag"><?php echo cn_v2_svg( 'spark' ); // phpcs:ignore ?>נקי כמו חדש</span>
-			<div class="hero__info"><?php echo get_field( 'top_info' ); // phpcs:ignore ?></div>
-			<?php cn_v2_ctas( 'ctas--hero', 'קבלו הצעת מחיר לניקיון' ); ?>
+			<div class="hero__info"><?php echo cn_v2_hero_claim( get_field( 'top_info' ) ); // phpcs:ignore ?></div>
+			<?php echo cn_v2_hero_acts(); // phpcs:ignore ?>
 		</div>
 		<?php
 		// Ariel 16.12 23:19: an authentic picture instead of the stock photo: a real job, before and after.
