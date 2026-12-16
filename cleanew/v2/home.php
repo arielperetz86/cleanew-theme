@@ -49,7 +49,16 @@ $cn_uri = get_template_directory_uri();
 					$cn_desc = wp_trim_words( wp_strip_all_tags( strip_shortcodes( (string) get_post_field( 'post_content', $cn_pid ) ) ), 14, '…' );
 				}
 				?>
-			<?php $cn_ph = cn_v2_photo( $cn_pid, $cn_used ?? array() ); $cn_used[] = $cn_ph; ?>
+			<?php
+			$cn_ph = cn_v2_photo( $cn_pid, $cn_used ?? array() );
+			if ( ! $cn_ph && $cn_pid ) {
+				$cn_ph = (int) get_post_thumbnail_id( $cn_pid );
+				if ( ! $cn_ph && preg_match( '/wp-image-(\d+)/', (string) get_post_field( 'post_content', $cn_pid ), $cn_m ) ) {
+					$cn_ph = (int) $cn_m[1];
+				}
+			}
+			$cn_used[] = $cn_ph;
+			?>
 			<a class="svc" href="<?php echo esc_url( $cn_link ); ?>">
 				<span class="svc__img"><?php echo $cn_ph ? wp_get_attachment_image( $cn_ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></span>
 				<span class="svc__ic"><img src="<?php echo esc_url( $cn_icon ); ?>" alt="" loading="lazy" width="40" height="40"></span>
