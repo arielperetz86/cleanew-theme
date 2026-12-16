@@ -1111,3 +1111,4 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 /* blog heading centered (Ariel 17.12 00:02) */
 .sec__head{text-align:center}.sec__head .sec__title,.sec__head .sec__title *{text-align:center;margin-inline:auto}
 .posts{max-width:1180px;margin-inline:auto;justify-content:center}
+.posts{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}@media(min-width:1000px){.posts{grid-template-columns:repeat(3,1fr)}}
