@@ -85,7 +85,6 @@ foreach ( array_keys( $cn_regions ) as $cn_rk ) {
 				}
 				?>
 				<div class="region" data-region="<?php echo esc_attr( $cn_rk ); ?>" id="region-<?php echo esc_attr( $cn_rk ); ?>">
-					<span class="region__img"><?php if ( ! empty( $cn_rphoto[ $cn_rk ] ) ) : ?><img src="<?php echo esc_url( $cn_rphoto[ $cn_rk ]['src'] ); ?>" alt="" loading="lazy" decoding="async"><?php endif; ?></span>
 					<h3><?php echo cn_v2_svg( 'pin' ); // phpcs:ignore ?>אזור <?php echo esc_html( $cn_rn ); ?></h3>
 					<ul>
 					<?php foreach ( $cn_names as $cn_c ) : ?>
