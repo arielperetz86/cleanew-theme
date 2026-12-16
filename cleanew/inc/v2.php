@@ -565,7 +565,9 @@ function cn_v2_stats() {
  * Photos are the site's own clean photos, picked by topic.
  */
 function cn_v2_text_blocks( $rows ) {
-	$pool = array( 1538, 933, 1143, 885, 556, 878, 725, 1935, 717 );
+	// Real job photos from the site (Ariel 16.12 23:11: "תמונות אמיתיות מהאתר").
+	$pool = array( 2674, 2665, 2675, 2676, 2656, 2664, 2673 );
+	$ba   = cn_v2_before_after();
 	$out  = array();
 	foreach ( $rows as $row ) {
 		$parts = preg_split( '/(?=<h2[\s>])/i', (string) $row['html'] );
@@ -575,25 +577,52 @@ function cn_v2_text_blocks( $rows ) {
 				continue;
 			}
 			$p = preg_replace( '#<p>(?:\s|&nbsp;|\xC2\xA0)*</p>#u', '', $p );
+			$h = wp_strip_all_tags( preg_match( '#<h2[^>]*>(.*?)</h2>#is', $p, $m ) ? $m[1] : '' );
+			if ( false !== mb_strpos( $h, 'איפה לחפש' ) ) {
+				$out[] = array( $p, cn_v2_reviews_card(), 'rv' );
+				continue;
+			}
+			if ( false !== mb_strpos( $h, 'מה עושה אותנו' ) && isset( $ba[1] ) ) {
+				ob_start();
+				cn_v2_ba( $ba[1] );
+				$out[] = array( $p, ob_get_clean(), 'ba' );
+				continue;
+			}
 			if ( $own ) {
 				$img = '<img src="' . esc_url( $own ) . '" alt=""' . cn_img_dims( $own ) . ' loading="lazy" decoding="async">';
 				$own = '';
 			} else {
 				$id  = array_shift( $pool );
-				$img = $id ? wp_get_attachment_image( $id, 'full', false, array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ) : '';
+				$alt = $id ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : '';
+				$img = $id ? wp_get_attachment_image( $id, 'full', false, array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => $alt ? $alt : get_the_title( $id ) ) ) : '';
 			}
-			$out[] = array( $p, $img );
+			$out[] = array( $p, $img, 'pic' );
 		}
 	}
 	$i = 0;
 	foreach ( $out as $b ) {
 		$i++;
-		echo '<div class="blk' . ( 0 === $i % 2 ? ' blk--rev' : '' ) . '"><div class="blk__txt prose">' . $b[0] . '</div>'; // phpcs:ignore
+		echo '<div class="blk blk--' . esc_attr( $b[2] ) . ( 0 === $i % 2 ? ' blk--rev' : '' ) . '"><div class="blk__txt prose">' . $b[0] . '</div>'; // phpcs:ignore
 		if ( $b[1] ) {
 			echo '<div class="blk__pic">' . $b[1] . '</div>'; // phpcs:ignore
 		}
 		echo '</div>';
 	}
+}
+
+/** Google reviews card next to the "where to find recommendations" text. Real cached Google data. */
+function cn_v2_reviews_card() {
+	$d    = cn_reviews_data();
+	$list = array_values( array_filter( (array) $d['reviews'], function ( $r ) {
+		return 5 === (int) $r['rating'] && mb_strlen( (string) $r['text'] ) > 40;
+	} ) );
+	$rate = rtrim( rtrim( number_format( (float) $d['rating'], 1, '.', '' ), '0' ), '.' );
+	$star = str_repeat( '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .7-5.3 4.8 1.6 7L12 17.5 5.7 21l1.6-7L2 9.3l7-.7z"/></svg>', 5 );
+	$o    = '<div class="rvc"><div class="rvc__top"><span class="rvc__g" aria-hidden="true">G</span><div><b class="rvc__rate">' . esc_html( $rate ) . '</b><span class="rvc__stars">' . $star . '</span><span class="rvc__total">לפי ' . (int) $d['total'] . ' ביקורות בגוגל</span></div></div><ul class="rvc__list">';
+	foreach ( array_slice( $list, 0, 2 ) as $r ) {
+		$o .= '<li><span class="rvc__stars rvc__stars--sm">' . $star . '</span><p>' . esc_html( wp_trim_words( (string) $r['text'], 26, '…' ) ) . '</p><b>' . esc_html( $r['name'] ) . '</b></li>';
+	}
+	return $o . '</ul><a class="btn btn--line rvc__btn" href="' . esc_url( home_url( '/review/' ) ) . '" target="_blank" rel="noopener"><span>לכל הביקורות בגוגל</span>' . cn_v2_svg( 'go' ) . '</a></div>';
 }
 
 /** Trust strip with real numbers only. */
@@ -817,13 +846,18 @@ function cn_v2_author() {
 		if ( ! ( $cn_hide_author && in_array( 'yes', (array) $cn_hide_author, true ) ) ) :
 			$cn_apic = get_field( 'author_picture', 'option' );
 			?>
-		<aside class="author">
-			<?php if ( $cn_apic ) : ?><img src="<?php echo esc_url( bfi_thumb( $cn_apic, array( 'width' => 190, 'height' => 190 ) ) ); ?>" alt="<?php echo esc_attr( wp_strip_all_tags( get_field( 'author_name', 'option' ) ) ); ?>" width="120" height="120" loading="lazy"><?php endif; ?>
-			<div>
-				<span class="eyebrow"><?php echo wp_kses_post( get_field( 'author_sub_heading', 'option' ) ); ?></span>
-				<h3><?php echo wp_kses_post( get_field( 'author_name', 'option' ) ); ?></h3>
-				<?php echo get_field( 'author_description', 'option' ); // phpcs:ignore ?>
+		<aside class="author author--v2" aria-label="על הכותב">
+			<div class="author__side">
+				<?php if ( $cn_apic ) : ?><span class="author__pic"><img src="<?php echo esc_url( bfi_thumb( $cn_apic, array( 'width' => 240, 'height' => 240 ) ) ); ?>" alt="<?php echo esc_attr( wp_strip_all_tags( get_field( 'author_name', 'option' ) ) ); ?>" width="120" height="120" loading="lazy"><i aria-hidden="true"><?php echo cn_v2_svg( 'check' ); // phpcs:ignore ?></i></span><?php endif; ?>
+				<span class="author__eyebrow"><?php echo wp_kses_post( get_field( 'author_sub_heading', 'option' ) ); ?></span>
+				<h3 class="author__name"><?php echo wp_kses_post( get_field( 'author_name', 'option' ) ); ?></h3>
 				<p class="author__job"><?php echo wp_kses_post( get_field( 'author_job_position', 'option' ) ); ?></p>
+				<ul class="author__facts"><li><b>20+</b>שנות ניסיון</li><li><b><?php echo esc_html( cn_v2_rate() ); ?>★</b>בגוגל</li></ul>
+			</div>
+			<div class="author__body">
+				<span class="author__q" aria-hidden="true">&rdquo;</span>
+				<div class="author__txt"><?php echo get_field( 'author_description', 'option' ); // phpcs:ignore ?></div>
+				<?php cn_v2_ctas( 'ctas--author', 'שאלה לאסף בוואטסאפ' ); ?>
 			</div>
 		</aside>
 		<?php endif; ?>

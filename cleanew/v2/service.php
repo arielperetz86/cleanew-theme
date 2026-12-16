@@ -22,7 +22,18 @@ if ( '' === $cn_desc ) {
 ?>
 <?php
 if ( ! $cn_ba ) {
+	// Ariel 16.12 23:12: the hero picture must belong to the page. Own photo, then featured image,
+	// then any image in its content, then its parent's photo. A shared before/after only as a last resort.
 	$cn_hp = cn_v2_photo( get_the_ID() );
+	if ( ! $cn_hp ) {
+		$cn_hp = (int) get_post_thumbnail_id();
+	}
+	if ( ! $cn_hp && preg_match( '/wp-image-(\d+)/', (string) get_post_field( 'post_content', get_the_ID() ), $cn_m ) ) {
+		$cn_hp = (int) $cn_m[1];
+	}
+	if ( ! $cn_hp && wp_get_post_parent_id( get_the_ID() ) ) {
+		$cn_hp = cn_v2_photo( wp_get_post_parent_id( get_the_ID() ) );
+	}
 	if ( ! $cn_hp ) {
 		$cn_all = cn_v2_before_after();
 		$cn_ba  = $cn_all ? $cn_all[ get_the_ID() % count( $cn_all ) ] : null;
