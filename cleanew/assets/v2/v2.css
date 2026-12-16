@@ -1140,3 +1140,10 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 #faqs .faq-title.active{color:#14a37a}#faqs .faq-title.active::after{background:#2ed3a0;color:#0f2c4c}
 #faqs .faq-content,#faqs .faq__a{padding:0 20px 18px 20px;color:#3b4f66;line-height:1.75;border-top:1px dashed #e1e9f1}
 @media (max-width:700px){.faq{padding:18px;border-radius:18px}#faqs .faq-title{font-size:15px;padding:14px 14px 14px 50px}}
+/* only the form is sticky; "חדש באתר" scrolls under it (Ariel 17.12 00:13) */
+@media (min-width:1101px){
+.layout__side{position:static!important;align-self:stretch!important;display:block}
+.layout__side .sbox{height:100%}
+.layout__side .side-form{position:sticky;top:96px;z-index:3}
+.layout__side .news{position:relative;z-index:1}
+}
