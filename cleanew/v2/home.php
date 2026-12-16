@@ -129,6 +129,10 @@ $cn_uri = get_template_directory_uri();
 		the_row();
 		$cn_i++;
 		$cn_p = get_sub_field( 'bottom_content_picture' );
+		// Ariel 16.12: the 'פוליש למשרדים' promo banner is not shown on the home page.
+		if ( $cn_p && false !== strpos( rawurldecode( (string) $cn_p ), 'פוליש-למשרדים' ) ) {
+			$cn_p = '';
+		}
 		?>
 		<div class="split split--alt<?php echo 0 === $cn_i % 2 ? ' split--rev' : ''; ?>">
 			<div class="split__txt prose"><?php echo get_sub_field( 'bottom_content_info' ); // phpcs:ignore ?></div>
