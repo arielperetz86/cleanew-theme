@@ -751,3 +751,8 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 /* Accessibility button: bottom corner, away from the menu and logo */
 .v2 #acwp-toolbar-btn-wrap{top:auto!important;bottom:20px!important;left:16px!important;right:auto!important;margin-top:0!important}
 @media(max-width:1100px){.v2 #acwp-toolbar-btn-wrap{bottom:84px!important;left:10px!important}.v2 #acwp-toolbar-btn{width:42px;height:42px}}
+.ft__small ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:2px}.ft__small li{font-size:14px}
+.ft__small a,.ft__small a *{color:#fff!important;text-decoration:none}
+.ft [style*="background"]{background:none!important;color:var(--mint)!important;padding:0!important}
+.ft [style*="color"]{color:inherit!important}
+.ft__social a{text-decoration:none;font-size:14px}
