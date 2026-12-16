@@ -192,10 +192,21 @@
 	/* Content tables: first row is the header; on phones each row becomes a card with labels */
 	$$('.entry table').forEach(function (t) {
 		var rows = t.rows; if (!rows.length) { return; }
+		// A first-column cell that spans rows becomes its own group row, so every other cell keeps its label.
+		var sp = t.querySelectorAll('td[rowspan],th[rowspan]'), grouped = false;
+		Array.prototype.forEach.call(sp, function (c) {
+			if (c.cellIndex !== 0 || c.rowSpan < 2) { return; }
+			var tr = c.parentNode, g = d.createElement('tr'), td = d.createElement('td');
+			td.colSpan = Math.max(1, tr.cells.length - 1); td.innerHTML = c.innerHTML; g.className = 't-group'; g.appendChild(td);
+			tr.parentNode.insertBefore(g, tr); tr.removeChild(c); grouped = true;
+		});
+		if (grouped && rows[0].cells.length > 1) { var h0 = rows[0].cells[0]; t.setAttribute('data-group', h0.textContent.trim()); rows[0].removeChild(h0); }
+		rows = t.rows;
 		var head = rows[0], labels = [];
 		head.classList.add('t-head');
 		Array.prototype.forEach.call(head.cells, function (c) { labels.push(c.textContent.replace(/\s+/g, ' ').trim()); });
 		for (var i = 1; i < rows.length; i++) {
+			if (rows[i].className === 't-group') { continue; }
 			Array.prototype.forEach.call(rows[i].cells, function (c, j) { if (labels[j]) { c.setAttribute('data-label', labels[j]); } });
 		}
 		t.classList.add('t-ok');
@@ -243,5 +254,13 @@
 			});
 		}, { threshold: .4 });
 		sn.forEach(function (el) { io.observe(el); });
+	}
+
+	// Side form: sticky in the sidebar on desktop, moved into the middle of the content on mobile.
+	var mf = d.querySelector('[data-move-form]'), slot = d.querySelector('.mform-slot');
+	if (mf && slot) {
+		var home = mf.parentNode, mq = matchMedia('(max-width: 1100px)');
+		var place = function () { if (mq.matches) { if (mf.parentNode !== slot) { slot.appendChild(mf); } } else if (mf.parentNode !== home) { home.appendChild(mf); } };
+		place(); if (mq.addEventListener) { mq.addEventListener('change', place); } else if (mq.addListener) { mq.addListener(place); }
 	}
 })();

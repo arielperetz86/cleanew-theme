@@ -69,8 +69,9 @@ if ( ! $cn_ba ) {
 <div class="wrap layout">
 	<article class="layout__main">
 		<div class="prose entry">
-			<?php the_content(); ?>
+			<?php cn_v2_content(); ?>
 		</div>
+		<?php $cn_kids = cn_v2_children( get_the_ID() ); ?>
 
 		<?php if ( have_rows( 'faq' ) ) : ?>
 		<section class="faq" aria-labelledby="faq-t">
@@ -98,6 +99,11 @@ if ( ! $cn_ba ) {
 			if ( $cn_chk && in_array( 'yes', (array) $cn_chk, true ) ) {
 				$cn_cubes = get_field( 'choose_cubes', 'option' );
 			}
+		}
+		if ( $cn_cubes && $cn_kids ) {
+			$cn_cubes = array_values( array_filter( (array) $cn_cubes, function ( $c ) use ( $cn_kids ) {
+				return ! in_array( (int) ( is_object( $c ) ? $c->ID : $c ), array_map( 'intval', $cn_kids ), true );
+			} ) );
 		}
 		if ( $cn_cubes ) :
 			?>

@@ -154,7 +154,7 @@ foreach ( array_keys( $cn_regions ) as $cn_rk ) {
 
 <?php if ( trim( get_the_content() ) ) : ?>
 <div class="wrap layout">
-	<article class="layout__main"><div class="prose entry"><?php the_content(); ?></div></article>
+	<article class="layout__main"><div class="prose entry"><?php cn_v2_content( false ); ?></div></article>
 	<?php cn_v2_sidebar( false ); ?>
 </div>
 <?php cn_v2_side_extra(); ?>

@@ -765,29 +765,95 @@ add_action( 'wp_ajax_cn_v2_key', function () {
  * Google reviews and "new on the site". Same blocks as the old sidebar.php, plus the calculator.
  */
 function cn_v2_sidebar( $calc = true ) {
+	// Ariel 16.12 23:13: the side holds the form only, sticky at the top on desktop; the calculator
+	// sits in the content after the second paragraph, and on mobile the form moves to mid page.
+	unset( $calc );
 	$cn_sf = get_field( 'sidebar_contact_form', 'option' );
 	echo '<aside class="layout__side">';
-	?>
-		<div class="sbox<?php echo $calc && $cn_sf ? ' sbox--tabs' : ''; ?>">
-			<?php if ( $calc && $cn_sf ) : ?>
-			<div class="sbox__tabs" role="tablist">
-				<button type="button" role="tab" aria-selected="true" data-tab="calc"><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?>מחשבון מחיר</button>
-				<button type="button" role="tab" aria-selected="false" data-tab="form"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?>חזרו אליי</button>
-			</div>
-			<?php endif; ?>
-			<?php if ( $calc ) : ?>
-			<div class="sbox__p" data-panel="calc"><?php cn_v2_calc( 'calc--side' ); ?></div>
-			<?php endif; ?>
-			<?php if ( $cn_sf ) : ?>
-			<div class="sbox__p card side-form" data-panel="form"<?php echo $calc ? ' hidden' : ''; ?>>
-				<h2 class="card__t"><?php echo wp_kses_post( get_field( 'sidebar_form_heading', 'option' ) ); ?></h2>
-				<p class="card__s"><?php echo wp_kses_post( get_field( 'sidebar_form_number', 'option' ) ); ?></p>
-				<?php echo $cn_sf; // phpcs:ignore ?>
-			</div>
-			<?php endif; ?>
-		</div>
-	<?php
+	if ( $cn_sf ) {
+		echo '<div class="sbox"><div class="card side-form" data-move-form><h2 class="card__t">' . wp_kses_post( get_field( 'sidebar_form_heading', 'option' ) ) . '</h2><p class="card__s">' . wp_kses_post( get_field( 'sidebar_form_number', 'option' ) ) . '</p>' . $cn_sf . '</div></div>'; // phpcs:ignore
+	}
 	echo '</aside>';
+}
+
+/**
+ * Page content for the v2 templates: the old 768x392 promo banners become one banner in the new
+ * design, centered promo lines become one card, the calculator goes after the second paragraph
+ * and a slot in the middle receives the form on mobile.
+ */
+function cn_v2_content( $calc = true ) {
+	$html = apply_filters( 'the_content', get_the_content() );
+	$html = preg_replace_callback( '#(?:<a[^>]*>\s*)?<img[^>]*\bwidth="768"[^>]*\bheight="392"[^>]*>(?:\s*</a>)?#i', function ( $m ) {
+		$alt = preg_match( '#\balt="([^"]*)"#', $m[0], $a ) ? html_entity_decode( $a[1] ) : '';
+		return cn_v2_banner( $alt );
+	}, $html );
+	$html = preg_replace_callback( '#(?:<p[^>]*text-align:\s*center[^>]*>(?:(?!</p>).)*</p>\s*){3,}#is', function ( $m ) {
+		return '<div class="promo">' . $m[0] . '</div>';
+	}, $html );
+	// Top level paragraph ends only (not inside the promo card or tables).
+	$parts = preg_split( '#(</p>)#i', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$ends  = array();
+	$depth = 0;
+	$pos   = 0;
+	foreach ( $parts as $k => $pc ) {
+		if ( '</p>' === strtolower( $pc ) ) {
+			if ( 0 === $depth ) {
+				$ends[] = $k;
+			}
+			continue;
+		}
+		$depth += preg_match_all( '#<(div|table|ul|ol|blockquote)\b#i', $pc ) - preg_match_all( '#</(div|table|ul|ol|blockquote)>#i', $pc );
+		$depth  = max( 0, $depth );
+	}
+	if ( $calc && count( $ends ) >= 2 ) {
+		ob_start();
+		echo '<div class="calc-inline">';
+		cn_v2_calc( 'calc--side' );
+		echo '</div>';
+		$parts[ $ends[1] ] .= ob_get_clean();
+	}
+	if ( count( $ends ) >= 4 ) {
+		$mid = $ends[ (int) floor( count( $ends ) / 2 ) ];
+		$parts[ $mid ] .= '<div class="mform-slot"></div>';
+	} elseif ( $ends ) {
+		$parts[ end( $ends ) ] .= '<div class="mform-slot"></div>';
+	} else {
+		$parts[] = '<div class="mform-slot"></div>';
+	}
+	echo implode( '', $parts ); // phpcs:ignore
+}
+
+/** Promo banner in the new design (replaces the old blue 768x392 image banners on v2 pages). */
+function cn_v2_banner( $title ) {
+	$title = trim( (string) $title ) ? trim( (string) $title ) : get_the_title();
+	$ph    = cn_v2_photo( get_the_ID() );
+	$o     = '<div class="pbn' . ( $ph ? '' : ' pbn--np' ) . '"><div class="pbn__in"><span class="pbn__brand">' . cn_v2_logo( true ) . '</span><b class="pbn__t">' . esc_html( $title ) . '</b><ul class="pbn__l"><li>צוות מקצועי עם 20 שנות ניסיון</li><li>ציוד וחומרי ניקוי מקצועיים ובטוחים</li><li>הצעת מחיר מהירה, בלי התחייבות</li></ul>';
+	$o    .= '<div class="pbn__cta"><a class="btn btn--mint" href="' . esc_url( CN_WA_URL ) . '" target="_blank" rel="noopener"><span>הצעת מחיר בוואטסאפ</span>' . cn_v2_svg( 'go' ) . '</a><a class="btn btn--light" href="tel:' . esc_attr( CN_PHONE_TEL ) . '">' . cn_v2_svg( 'phone' ) . '<span>' . esc_html( CN_PHONE_TXT ) . '</span></a></div></div>';
+	if ( $ph ) {
+		$o .= '<div class="pbn__pic">' . wp_get_attachment_image( $ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) . '</div>';
+	}
+	return $o . '</div>';
+}
+
+/** Sub pages of a category page as cards, right after its text (Ariel 16.12 23:17). */
+function cn_v2_children( $pid ) {
+	$kids = get_children( array( 'post_parent' => (int) $pid, 'post_type' => 'page', 'post_status' => 'publish', 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+	if ( ! $kids ) {
+		return array();
+	}
+	echo '<section class="kids"><h2 class="h2">' . esc_html( 'כל סוגי ' . preg_replace( '/^סוגי\s+/u', '', get_the_title( $pid ) ) ) . '</h2><div class="kids__grid">';
+	$used = array();
+	foreach ( $kids as $k ) {
+		$ph     = cn_v2_photo( $k->ID, $used );
+		$used[] = $ph;
+		$d      = wp_trim_words( wp_strip_all_tags( cn_seo_vars( (string) get_post_meta( $k->ID, '_yoast_wpseo_metadesc', true ), $k ) ), 18, '…' );
+		if ( ! $d ) {
+			$d = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $k->post_content ) ), 18, '…' );
+		}
+		echo '<a class="kid" href="' . esc_url( get_permalink( $k ) ) . '"><span class="kid__img">' . ( $ph ? wp_get_attachment_image( $ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : '' ) . '</span><b class="kid__t">' . esc_html( get_the_title( $k ) ) . '</b>' . ( $d ? '<span class="kid__d">' . esc_html( $d ) . '</span>' : '' ) . '<span class="kid__more">לפרטים ' . cn_v2_svg( 'go' ) . '</span></a>'; // phpcs:ignore
+	}
+	echo '</div></section>';
+	return wp_list_pluck( $kids, 'ID' );
 }
 
 /**
@@ -856,7 +922,7 @@ function cn_v2_author() {
 			</div>
 			<div class="author__body">
 				<span class="author__q" aria-hidden="true">&rdquo;</span>
-				<div class="author__txt"><?php echo get_field( 'author_description', 'option' ); // phpcs:ignore ?></div>
+				<div class="author__txt"><?php echo preg_replace( '#<p>(?:(?!</p>).)*זמין עבורכם במספר(?:(?!</p>).)*</p>#us', '', (string) get_field( 'author_description', 'option' ) ); // phpcs:ignore ?></div>
 				<?php cn_v2_ctas( 'ctas--author', 'שאלה לאסף בוואטסאפ' ); ?>
 			</div>
 		</aside>
