@@ -1062,3 +1062,5 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .chk__foot p{font-size:13px;margin-bottom:8px}
 .chk .ctas--chk{display:grid;grid-template-columns:1fr 1fr;gap:6px}.chk .ctas--chk .btn{min-height:44px;padding:8px;font-size:13px}
 }
+.blk>*,.blk__pic{min-width:0}.chk{box-sizing:border-box;min-width:0;max-width:100%}.chk__tabs,.chk__list,.chk__list li,.chk__list label{min-width:0}
+@media (max-width:700px){.chk__list label{overflow-wrap:anywhere}}
