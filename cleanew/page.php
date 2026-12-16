@@ -28,16 +28,16 @@
                 </div>
                 <?php if( have_rows('faq') ): ?>
                 <div class="faqarea">
-                    <div class="accordion-container" itemscope itemtype="https://schema.org/FAQPage">
+                    <div class="accordion-container">
                         <div id="faqs" class="accordion-content">
                             <?php while( have_rows('faq') ): the_row();
                             $faq_question_txt = get_sub_field('faq_question');
                             $faq_answer_txt = get_sub_field('faq_answer');
                             ?>
-                            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                                <div class="faq-title" itemprop="name"><?php echo $faq_question_txt;?></div>
-                                <div class="accordionanswer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                                    <div itemprop="text"><?php echo $faq_answer_txt;?></div>
+                            <div>
+                                <div class="faq-title"><?php echo $faq_question_txt;?></div>
+                                <div class="accordionanswer">
+                                    <div><?php echo $faq_answer_txt;?></div>
                                 </div>
                             </div>
                             <?php endwhile; ?>
@@ -146,81 +146,4 @@
         </div>
     </div>
 </section>
-<?php $schema_name_txt = get_field('schema_name'); ?>
-<?php $schema_description_txt = get_field('schema_description'); ?>
-<?php $schema_total_time_txt = get_field('schema_total_time'); ?>
-<?php if(($schema_name_txt != '') && ($schema_description_txt != '') && ($schema_total_time_txt != '')) : ?>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org/", 
-  "@type": "HowTo", 
-  <?php if($schema_name_txt != ''): ?>
-  "name": "<?php echo $schema_name_txt; ?>",
-  <?php endif; ?>
-  <?php if($schema_description_txt != ''): ?>
-  "description": "<?php echo $schema_description_txt; ?>",
-  <?php endif; ?>
-  <?php if($schema_total_time_txt != ''): ?>
-  "totalTime": "<?php echo $schema_total_time_txt; ?>",
-  <?php endif; ?>
-  <?php $count_supply_list = count(get_field('supply_list')); ?>
-  <?php if( have_rows('supply_list') ): ?>
-  <?php $i=0; ?>
-  "supply": [
-  <?php while( have_rows('supply_list') ): the_row(); ?>
-  <?php 
-  $i++;
-  $supply_name_txt = get_sub_field('supply_name');
-  ?>
-  {
-    "@type": "HowToSupply",
-    "name": "<?php echo $supply_name_txt; ?>"
-  }<?php if(($i > 0) && ($i < $count_supply_list)): ?>,<?php else: ?><?php endif; ?>
-  <?php endwhile; ?>
-  ],
-  <?php endif; ?>
-  <?php wp_reset_query(); ?>
-  <?php $count_tool_list = count(get_field('tool_list')); ?>
-  <?php if( have_rows('tool_list') ): ?>
-  <?php $j=0; ?>
-  "tool": [
-  <?php while( have_rows('tool_list') ): the_row(); ?>
-  <?php 
-  $j++;
-  $tool_name_txt = get_sub_field('tool_name');
-  ?>
-  {
-    "@type": "HowToTool",
-    "name": "<?php echo $tool_name_txt; ?>"
-  }<?php if(($j > 0) && ($j < $count_tool_list)): ?>,<?php else: ?><?php endif; ?>
-  <?php endwhile; ?>
-  ],
-  <?php endif; ?>
-  <?php wp_reset_query(); ?>
-  <?php $count_step_list = count(get_field('step_list')); ?>
-  <?php if( have_rows('step_list') ): ?>
-  <?php $m=0; ?>
-  "step": [
-  <?php while( have_rows('step_list') ): the_row(); ?>
-  <?php 
-  $m++;
-  $step_text_txt = get_sub_field('step_text');
-  $step_image_url = get_sub_field('step_image');
-  $step_name_txt = get_sub_field('step_name');
-  ?>
-  {
-    "@type": "HowToStep",
-    "text": "<?php echo $step_text_txt; ?>",
-    "image": "<?php echo $step_image_url; ?>",
-    "name": "<?php echo $step_name_txt; ?>"
-  }<?php if(($m > 0) && ($m < $count_step_list)): ?>,<?php else: ?><?php endif; ?>
-  <?php endwhile; ?>
-  ]
-  <?php endif; ?>
-  <?php wp_reset_query(); ?>    
-}
-</script>
-<?php endif; ?>
-
-
 <?php get_footer(); ?>

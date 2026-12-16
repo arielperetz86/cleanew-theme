@@ -360,3 +360,45 @@ add_filter(
 	},
 	99
 );
+
+/* ---------- Search Console verification (value kept in Yoast's saved settings) ---------- */
+
+add_action( 'wp_head', function () {
+	$o = get_option( 'wpseo' );
+	if ( is_array( $o ) && ! empty( $o['googleverify'] ) ) {
+		echo '<meta name="google-site-verification" content="' . esc_attr( $o['googleverify'] ) . '" />' . "\n";
+	}
+	if ( is_array( $o ) && ! empty( $o['msverify'] ) ) {
+		echo '<meta name="msvalidate.01" content="' . esc_attr( $o['msverify'] ) . '" />' . "\n";
+	}
+}, 2 );
+
+/* ---------- /llms.txt for AI search (served only if no physical file exists) ---------- */
+
+add_action( 'parse_request', function () {
+	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+	if ( 'llms.txt' !== $path ) {
+		return;
+	}
+	$out  = '# ' . get_bloginfo( 'name' ) . "\n\n> " . get_bloginfo( 'description' ) . "\n\n";
+	$out .= "נקי כמו חדש היא חברת ניקיון ופוליש הפועלת בכל הארץ, 24/7. טלפון: 053-3525-195.\n\n";
+	$noindex = cn_noindex_ids();
+	$sections = array( 'עמודים' => 'page', 'מאמרים' => 'post' );
+	foreach ( $sections as $title => $type ) {
+		$out  .= '## ' . $title . "\n";
+		$posts = get_posts( array( 'post_type' => $type, 'post_status' => 'publish', 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+		foreach ( $posts as $p ) {
+			if ( in_array( (int) $p->ID, $noindex, true ) || '1' === (string) get_post_meta( $p->ID, '_yoast_wpseo_meta-robots-noindex', true ) ) {
+				continue;
+			}
+			$desc = cn_seo_vars( (string) get_post_meta( $p->ID, '_yoast_wpseo_metadesc', true ), $p );
+			$out .= '- [' . wp_strip_all_tags( get_the_title( $p ) ) . '](' . get_permalink( $p ) . ')' . ( $desc ? ': ' . $desc : '' ) . "\n";
+		}
+		$out .= "\n";
+	}
+	status_header( 200 );
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	header( 'X-Robots-Tag: noindex' );
+	echo $out; // phpcs:ignore
+	exit;
+}, 1 );

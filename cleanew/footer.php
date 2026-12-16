@@ -78,21 +78,21 @@
 
             <div class="footer-left">
                 <div class="footer-logo">
-                    <img src="<?php echo esc_url( $footer_logo_url ); ?>" alt="">
+                    <img src="<?php echo esc_url( $footer_logo_url ); ?>" alt="נקי כמו חדש - חברת ניקיון"<?php echo cn_img_dims( $footer_logo_url ); ?> loading="lazy" decoding="async">
                 </div>
                 <div class="smalltxt"><?php echo $smalltext_txt; ?></div>
                 <div class="sociallink">
                     <?php if ( ! empty( $youtube_link_url ) ) : ?>
-                    <a target="_blank" href="<?php echo esc_url( $youtube_link_url ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/youtube-icon.png" alt="YouTube"></a>
+                    <a target="_blank" rel="noopener" href="<?php echo esc_url( $youtube_link_url ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/youtube-icon.png" alt="YouTube" width="50" height="46" loading="lazy" decoding="async"></a>
                     <?php endif; ?>
                     <?php if ( ! empty( $facebook_link_url ) ) : ?>
-                    <a target="_blank" href="<?php echo esc_url( $facebook_link_url ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/facebook-icon.png" alt="Facebook"></a>
+                    <a target="_blank" rel="noopener" href="<?php echo esc_url( $facebook_link_url ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/facebook-icon.png" alt="Facebook" width="50" height="46" loading="lazy" decoding="async"></a>
                     <?php endif; ?>
                     <?php if ( ! empty( $instagram_link_url ) ) : ?>
-                    <a target="_blank" href="<?php echo esc_url( $instagram_link_url ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/insta-icon.png" alt="Instagram"></a>
+                    <a target="_blank" rel="noopener" href="<?php echo esc_url( $instagram_link_url ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/insta-icon.png" alt="Instagram" width="50" height="46" loading="lazy" decoding="async"></a>
                     <?php endif; ?>
                     <?php if ( ! empty( $tiktok_link_url ) ) : ?>
-                    <a target="_blank" href="<?php echo esc_url( $tiktok_link_url ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/tiktok-icon.png" alt="TikTok"></a>
+                    <a target="_blank" rel="noopener" href="<?php echo esc_url( $tiktok_link_url ); ?>"><img src="<?php echo esc_url( get_template_directory_uri() ); ?>/images/tiktok-icon.png" alt="TikTok" width="50" height="46" loading="lazy" decoding="async"></a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -105,30 +105,6 @@
     </div>
 </section>
 
-<script>
-if ( window.jQuery ) {
-    jQuery.event.special.touchstart = {
-        setup: function( _, ns, handle ) {
-            this.addEventListener("touchstart", handle, { passive: !(ns || []).includes("noPreventDefault") });
-        }
-    };
-    jQuery.event.special.touchmove = {
-        setup: function( _, ns, handle ) {
-            this.addEventListener("touchmove", handle, { passive: !(ns || []).includes("noPreventDefault") });
-        }
-    };
-    jQuery.event.special.wheel = {
-        setup: function( _, ns, handle ){
-            this.addEventListener("wheel", handle, { passive: true });
-        }
-    };
-    jQuery.event.special.mousewheel = {
-        setup: function( _, ns, handle ){
-            this.addEventListener("mousewheel", handle, { passive: true });
-        }
-    };
-}
-</script>
 <?php wp_footer(); ?>
 </body>
 </html>

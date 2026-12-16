@@ -1,0 +1,425 @@
+<?php
+/**
+ * One JSON-LD graph per page (replaces Yoast's graph, the reviews plugin's
+ * LocalBusiness block, the FAQ microdata and the hand-written HowTo script).
+ * Nodes link to each other by @id so search engines and AI tools read one
+ * connected picture of the business.
+ */
+defined( 'ABSPATH' ) || exit;
+
+const CN_PHONE = '+972-53-352-5195';
+
+function cn_sid( $frag ) {
+	return home_url( '/#' . $frag );
+}
+
+/** Rows of an ACF repeater, read straight from post meta. */
+function cn_repeater_rows( $post_id, $name, $subs ) {
+	$count = (int) get_post_meta( $post_id, $name, true );
+	$rows  = array();
+	for ( $i = 0; $i < $count; $i++ ) {
+		$row = array();
+		foreach ( $subs as $sub ) {
+			$row[ $sub ] = get_post_meta( $post_id, $name . '_' . $i . '_' . $sub, true );
+		}
+		$rows[] = $row;
+	}
+	return $rows;
+}
+
+function cn_schema_text( $html ) {
+	$t = html_entity_decode( wp_strip_all_tags( strip_shortcodes( (string) $html ) ), ENT_QUOTES, 'UTF-8' );
+	return trim( preg_replace( '/\s+/u', ' ', $t ) );
+}
+
+function cn_schema_image( $id_or_url, $node_id ) {
+	$url = is_numeric( $id_or_url ) ? wp_get_attachment_url( (int) $id_or_url ) : $id_or_url;
+	if ( ! $url ) {
+		return null;
+	}
+	$img = array( '@type' => 'ImageObject', '@id' => $node_id, 'url' => $url, 'contentUrl' => $url, 'inLanguage' => 'he-IL' );
+	$aid = is_numeric( $id_or_url ) ? (int) $id_or_url : attachment_url_to_postid( $url );
+	if ( $aid ) {
+		$meta = wp_get_attachment_metadata( $aid );
+		if ( ! empty( $meta['width'] ) ) {
+			$img['width']  = (int) $meta['width'];
+			$img['height'] = (int) $meta['height'];
+		}
+		$alt = get_post_meta( $aid, '_wp_attachment_image_alt', true );
+		if ( $alt ) {
+			$img['caption'] = $alt;
+		}
+	}
+	return $img;
+}
+
+function cn_schema_social() {
+	$out = array();
+	foreach ( array( 'facebook_link', 'instagram_link', 'tiktok_link', 'youtube_link' ) as $k ) {
+		$v = get_option( 'options_' . $k );
+		if ( $v ) {
+			$out[] = esc_url_raw( $v );
+		}
+	}
+	return $out;
+}
+
+/** Service areas: the city pages that are children of the areas page, else the country. */
+function cn_schema_areas() {
+	$areas = get_transient( 'cn_schema_areas' );
+	if ( false === $areas ) {
+		$areas = array();
+		$pages = get_posts( array( 'post_type' => 'page', 'posts_per_page' => -1, 'post_status' => 'publish', 'fields' => 'ids' ) );
+		foreach ( $pages as $pid ) {
+			$slug = urldecode( get_post_field( 'post_name', $pid ) );
+			if ( preg_match( '/^חברת-ניקיון-ב(.+)$/u', $slug, $m ) ) {
+				$areas[] = str_replace( '-', ' ', $m[1] );
+			}
+		}
+		set_transient( 'cn_schema_areas', $areas, DAY_IN_SECONDS );
+	}
+	$out = array( array( '@type' => 'Country', 'name' => 'ישראל' ) );
+	foreach ( $areas as $a ) {
+		$out[] = array( '@type' => 'City', 'name' => $a );
+	}
+	return $out;
+}
+add_action( 'save_post_page', function () {
+	delete_transient( 'cn_schema_areas' );
+} );
+
+function cn_schema_business( $with_reviews ) {
+	$logo = cn_schema_image( 399, cn_sid( '/schema/logo/image/' ) );
+	$r    = cn_reviews_data();
+	$biz  = array(
+		'@type'                     => array( 'LocalBusiness', 'ProfessionalService' ),
+		'@id'                       => cn_sid( 'localbusiness' ),
+		'name'                      => 'נקי כמו חדש - חברת ניקיון',
+		'alternateName'             => 'נקי כמו חדש',
+		'url'                       => home_url( '/' ),
+		'telephone'                 => CN_PHONE,
+		'logo'                      => array( '@id' => cn_sid( '/schema/logo/image/' ) ),
+		'image'                     => array( '@id' => cn_sid( '/schema/logo/image/' ) ),
+		'description'               => get_bloginfo( 'description' ),
+		'priceRange'                => '₪₪',
+		'currenciesAccepted'        => 'ILS',
+		'address'                   => array(
+			'@type'           => 'PostalAddress',
+			'streetAddress'   => 'דפנה 5',
+			'addressLocality' => 'תל אביב',
+			'addressCountry'  => 'IL',
+		),
+		'openingHoursSpecification' => array(
+			'@type'     => 'OpeningHoursSpecification',
+			'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ),
+			'opens'     => '00:00',
+			'closes'    => '23:59',
+		),
+		'areaServed'                => cn_schema_areas(),
+		'parentOrganization'        => array( '@id' => cn_sid( 'organization' ) ),
+		'founder'                   => array( '@id' => cn_sid( 'author' ) ),
+		'hasMap'                    => 'https://www.google.com/maps/place/?q=place_id:' . CN_REVIEWS_PLACE,
+		'sameAs'                    => cn_schema_social(),
+		'aggregateRating'           => array(
+			'@type'       => 'AggregateRating',
+			'ratingValue' => (string) $r['rating'],
+			'reviewCount' => (string) $r['total'],
+			'bestRating'  => '5',
+			'worstRating' => '1',
+		),
+	);
+	if ( $with_reviews && $r['reviews'] ) {
+		foreach ( array_slice( $r['reviews'], 0, 5 ) as $rv ) {
+			$item = array(
+				'@type'        => 'Review',
+				'reviewBody'   => $rv['text'],
+				'author'       => array( '@type' => 'Person', 'name' => $rv['name'] ),
+				'reviewRating' => array( '@type' => 'Rating', 'ratingValue' => (string) $rv['rating'], 'bestRating' => '5', 'worstRating' => '1' ),
+			);
+			if ( $rv['time'] ) {
+				$item['datePublished'] = gmdate( 'Y-m-d', (int) $rv['time'] );
+			}
+			$biz['review'][] = $item;
+		}
+	}
+	$nodes = array(
+		array(
+			'@type'  => 'Organization',
+			'@id'    => cn_sid( 'organization' ),
+			'name'   => 'נקי כמו חדש - חברת ניקיון',
+			'url'    => home_url( '/' ),
+			'logo'   => $logo,
+			'image'  => array( '@id' => cn_sid( '/schema/logo/image/' ) ),
+			'telephone' => CN_PHONE,
+			'sameAs' => cn_schema_social(),
+			'contactPoint' => array(
+				'@type'             => 'ContactPoint',
+				'telephone'         => CN_PHONE,
+				'contactType'       => 'customer service',
+				'areaServed'        => 'IL',
+				'availableLanguage' => array( 'Hebrew', 'Russian' ),
+			),
+		),
+		$biz,
+	);
+	return $nodes;
+}
+
+function cn_schema_person() {
+	$name = (string) get_option( 'options_author_name' );
+	if ( '' === $name ) {
+		return null;
+	}
+	$p = array(
+		'@type'    => 'Person',
+		'@id'      => cn_sid( 'author' ),
+		'name'     => $name,
+		'jobTitle' => cn_schema_text( get_option( 'options_author_job_position' ) ),
+		'worksFor' => array( '@id' => cn_sid( 'organization' ) ),
+		'description' => mb_substr( cn_schema_text( get_option( 'options_author_description' ) ), 0, 300 ),
+	);
+	$pic = get_option( 'options_author_picture' );
+	if ( $pic && ( $img = cn_schema_image( $pic, cn_sid( 'author-image' ) ) ) ) {
+		$p['image'] = $img;
+	}
+	return array_filter( $p );
+}
+
+function cn_schema_breadcrumbs( $url ) {
+	$list = array();
+	foreach ( cn_breadcrumb_items() as $i => $it ) {
+		$li = array( '@type' => 'ListItem', 'position' => $i + 1, 'name' => cn_schema_text( $it[0] ) );
+		if ( '' !== $it[1] ) {
+			$li['item'] = $it[1];
+		}
+		$list[] = $li;
+	}
+	return array( '@type' => 'BreadcrumbList', '@id' => $url . '#breadcrumb', 'itemListElement' => $list );
+}
+
+/** The existing Service logic (was cleanew_service_schema in functions.php). */
+function cn_schema_service( $post, $url, $title ) {
+	if ( ! is_page() || is_front_page() ) {
+		return null;
+	}
+	$slug = urldecode( $post->post_name );
+	if ( preg_match( '/(תודה|מדיניות|תנאי|נגישות|צור-קשר|אודות|בלוג|מאמרים|אזורים|מפת|המלצה|מחירון|privacy|thank|contact|about)/u', $slug ) || 2243 === $post->ID ) {
+		return null;
+	}
+	$seo_title = (string) get_post_meta( $post->ID, '_yoast_wpseo_title', true );
+	if ( '' === $title || false !== strpos( $seo_title . $title, '?' ) ) {
+		return null;
+	}
+	$area = array( '@type' => 'Country', 'name' => 'ישראל' );
+	if ( preg_match( '/^חברת-ניקיון-ב(.+)$/u', $slug, $m ) ) {
+		$area = array( '@type' => 'City', 'name' => str_replace( '-', ' ', $m[1] ) );
+	}
+	$s = array(
+		'@type'       => 'Service',
+		'@id'         => $url . '#service',
+		'name'        => $title,
+		'serviceType' => $title,
+		'url'         => $url,
+		'provider'    => array( '@id' => cn_sid( 'localbusiness' ) ),
+		'areaServed'  => $area,
+		'mainEntityOfPage' => array( '@id' => $url ),
+	);
+	$desc = cn_seo_description();
+	if ( $desc ) {
+		$s['description'] = $desc;
+	}
+	if ( preg_match( '/(\d[\d,]*)\s*₪/u', $seo_title . ' ' . $title, $m ) ) {
+		$s['offers'] = array(
+			'@type'              => 'Offer',
+			'url'                => $url,
+			'priceCurrency'      => 'ILS',
+			'availability'       => 'https://schema.org/InStock',
+			'priceSpecification' => array(
+				'@type'         => 'PriceSpecification',
+				'minPrice'      => (float) str_replace( ',', '', $m[1] ),
+				'priceCurrency' => 'ILS',
+			),
+		);
+		if ( preg_match( '/(למ"ר|למ״ר|למטר|לרבוע)/u', $seo_title . ' ' . $title ) ) {
+			$s['offers']['priceSpecification']['unitText'] = 'מ"ר';
+		}
+	}
+	return $s;
+}
+
+function cn_schema_faq( $post_id, $url ) {
+	$rows = cn_repeater_rows( $post_id, 'faq', array( 'faq_question', 'faq_answer' ) );
+	$q    = array();
+	foreach ( $rows as $r ) {
+		$name = cn_schema_text( $r['faq_question'] );
+		$ans  = trim( wp_kses( wpautop( (string) $r['faq_answer'] ), array( 'p' => array(), 'br' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(), 'b' => array(), 'strong' => array(), 'a' => array( 'href' => array() ) ) ) );
+		if ( '' !== $name && '' !== $ans ) {
+			$q[] = array( '@type' => 'Question', 'name' => $name, 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $ans ) );
+		}
+	}
+	return $q ? array( '@type' => 'FAQPage', '@id' => $url . '#faq', 'mainEntity' => $q, 'isPartOf' => array( '@id' => $url ) ) : null;
+}
+
+function cn_schema_howto( $post_id, $url ) {
+	$name = (string) get_post_meta( $post_id, 'schema_name', true );
+	$desc = (string) get_post_meta( $post_id, 'schema_description', true );
+	$time = (string) get_post_meta( $post_id, 'schema_total_time', true );
+	if ( '' === $name || '' === $desc || '' === $time ) {
+		return null;
+	}
+	$h = array( '@type' => 'HowTo', '@id' => $url . '#howto', 'name' => cn_schema_text( $name ), 'description' => cn_schema_text( $desc ), 'totalTime' => $time );
+	foreach ( cn_repeater_rows( $post_id, 'supply_list', array( 'supply_name' ) ) as $r ) {
+		if ( '' !== $r['supply_name'] ) {
+			$h['supply'][] = array( '@type' => 'HowToSupply', 'name' => cn_schema_text( $r['supply_name'] ) );
+		}
+	}
+	foreach ( cn_repeater_rows( $post_id, 'tool_list', array( 'tool_name' ) ) as $r ) {
+		if ( '' !== $r['tool_name'] ) {
+			$h['tool'][] = array( '@type' => 'HowToTool', 'name' => cn_schema_text( $r['tool_name'] ) );
+		}
+	}
+	foreach ( cn_repeater_rows( $post_id, 'step_list', array( 'step_name', 'step_text', 'step_image' ) ) as $i => $r ) {
+		$step = array( '@type' => 'HowToStep', 'position' => $i + 1, 'name' => cn_schema_text( $r['step_name'] ), 'text' => cn_schema_text( $r['step_text'] ), 'url' => $url . '#step' . ( $i + 1 ) );
+		if ( $r['step_image'] ) {
+			$src = is_numeric( $r['step_image'] ) ? wp_get_attachment_url( (int) $r['step_image'] ) : $r['step_image'];
+			if ( $src ) {
+				$step['image'] = $src;
+			}
+		}
+		$h['step'][] = array_filter( $step );
+	}
+	return $h;
+}
+
+function cn_schema_graph() {
+	if ( is_404() || is_search() ) {
+		return array();
+	}
+	$graph   = array();
+	$site    = array(
+		'@type'           => 'WebSite',
+		'@id'             => cn_sid( 'website' ),
+		'url'             => home_url( '/' ),
+		'name'            => get_bloginfo( 'name' ),
+		'alternateName'   => 'נקי כמו חדש - חברת ניקיון',
+		'description'     => get_bloginfo( 'description' ),
+		'publisher'       => array( '@id' => cn_sid( 'organization' ) ),
+		'inLanguage'      => 'he-IL',
+		'potentialAction' => array(
+			array(
+				'@type'       => 'SearchAction',
+				'target'      => array( '@type' => 'EntryPoint', 'urlTemplate' => home_url( '/?s={search_term_string}' ) ),
+				'query-input' => 'required name=search_term_string',
+			),
+		),
+	);
+	$graph[] = $site;
+	foreach ( cn_schema_business( is_front_page() ) as $n ) {
+		$graph[] = $n;
+	}
+	$person = cn_schema_person();
+	if ( $person ) {
+		$graph[] = $person;
+	}
+
+	$url = cn_seo_canonical();
+	if ( '' === $url ) {
+		$url = home_url( add_query_arg( array() ) );
+	}
+	$name = cn_seo_title();
+	$page = array(
+		'@type'      => 'WebPage',
+		'@id'        => $url,
+		'url'        => $url,
+		'name'       => $name,
+		'isPartOf'   => array( '@id' => cn_sid( 'website' ) ),
+		'inLanguage' => 'he-IL',
+		'breadcrumb' => array( '@id' => $url . '#breadcrumb' ),
+	);
+	$desc = cn_seo_description();
+	if ( $desc ) {
+		$page['description'] = $desc;
+	}
+
+	if ( is_singular() ) {
+		$post  = get_queried_object();
+		$title = cn_schema_text( get_the_title( $post ) );
+		$slug  = urldecode( $post->post_name );
+		$page['datePublished'] = get_post_time( 'c', true, $post );
+		$page['dateModified']  = get_post_modified_time( 'c', true, $post );
+		if ( is_front_page() ) {
+			$page['about'] = array( '@id' => cn_sid( 'localbusiness' ) );
+		} elseif ( preg_match( '/צור-קשר/u', $slug ) ) {
+			$page['@type'] = 'ContactPage';
+		} elseif ( preg_match( '/אודות/u', $slug ) ) {
+			$page['@type'] = 'AboutPage';
+			$page['about'] = array( '@id' => cn_sid( 'localbusiness' ) );
+		} elseif ( preg_match( '/^(אזורים|בלוג|שירותים-נוספים)$/u', $slug ) ) {
+			$page['@type'] = 'CollectionPage';
+		}
+		$img = get_post_thumbnail_id( $post );
+		if ( ! $img && preg_match( '/<img[^>]+(?:data-lazy-src|src)="([^"]+\/uploads\/[^"]+)"/', $post->post_content, $im ) ) {
+			$img = $im[1];
+		}
+		if ( $img && ( $io = cn_schema_image( $img, $url . '#primaryimage' ) ) ) {
+			$graph[]                     = $io;
+			$page['primaryImageOfPage'] = array( '@id' => $url . '#primaryimage' );
+			$page['image']              = array( '@id' => $url . '#primaryimage' );
+		}
+		$check = get_post_meta( $post->ID, 'show_author_info', true );
+		$check = maybe_unserialize( $check );
+		$hide  = is_array( $check ) && in_array( 'yes', $check, true );
+		if ( $person && ! $hide && ! is_front_page() ) {
+			$page['author']   = array( '@id' => cn_sid( 'author' ) );
+			$page['reviewedBy'] = array( '@id' => cn_sid( 'author' ) );
+		}
+		if ( is_singular( 'post' ) ) {
+			$art = array(
+				'@type'            => 'BlogPosting',
+				'@id'              => $url . '#article',
+				'headline'         => mb_substr( $title, 0, 110 ),
+				'isPartOf'         => array( '@id' => $url ),
+				'mainEntityOfPage' => array( '@id' => $url ),
+				'datePublished'    => $page['datePublished'],
+				'dateModified'     => $page['dateModified'],
+				'author'           => $person ? array( '@id' => cn_sid( 'author' ) ) : array( '@id' => cn_sid( 'organization' ) ),
+				'publisher'        => array( '@id' => cn_sid( 'organization' ) ),
+				'inLanguage'       => 'he-IL',
+				'wordCount'        => count( preg_split( '/\s+/u', cn_schema_text( $post->post_content ) ) ),
+			);
+			if ( isset( $page['image'] ) ) {
+				$art['image'] = $page['image'];
+			}
+			$graph[] = $art;
+		}
+		$service = cn_schema_service( $post, $url, $title );
+		if ( $service ) {
+			$graph[]       = $service;
+			$page['mainEntity'] = array( '@id' => $url . '#service' );
+		}
+		$faq = cn_schema_faq( $post->ID, $url );
+		if ( $faq ) {
+			$graph[] = $faq;
+			$page['hasPart'][] = array( '@id' => $url . '#faq' );
+		}
+		$howto = cn_schema_howto( $post->ID, $url );
+		if ( $howto ) {
+			$graph[] = $howto;
+			$page['hasPart'][] = array( '@id' => $url . '#howto' );
+		}
+		$page['potentialAction'] = array( array( '@type' => 'ReadAction', 'target' => array( $url ) ) );
+	} elseif ( is_home() || is_archive() ) {
+		$page['@type'] = 'CollectionPage';
+	}
+	$graph[] = $page;
+	$graph[] = cn_schema_breadcrumbs( $url );
+	return array_values( array_filter( $graph ) );
+}
+
+add_action( 'wp_head', function () {
+	$graph = cn_schema_graph();
+	if ( ! $graph ) {
+		return;
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@graph' => $graph ), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+}, 20 );

@@ -3,19 +3,7 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="profile" href="http://gmpg.org/xfn/11">
-	<link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>">
-    <link href="<?php bloginfo( 'template_directory' ); ?>/images/favicon.png" rel="shortcut icon" type="image/png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@100;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 	<?php wp_head(); ?>
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
 </head>
 <body>
 <section class="header-area <?php if(is_front_page()): ?>home-headre-area<?php endif; ?>">
@@ -28,7 +16,7 @@
                 <div class="contactno-area">
                   
                     <div id="myPhone" class="contactno">
-                        <a href="tel:<?php echo $phone_number_txt; ?>"><?php echo $phone_number_txt; ?></a>
+                        <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', (string) $phone_number_txt ) ); ?>"><?php echo $phone_number_txt; ?></a>
                     </div>
                 </div>
             </div>
@@ -36,13 +24,13 @@
                 <div class="logo">
                     <?php $logo_url = get_field('logo', 'option'); ?>
                     <?php if($logo_url != ''): ?>
-                    <a href="<?php bloginfo('url'); ?>/"><img src="<?php echo $logo_url; ?>" alt=""></a>
+                    <a href="<?php bloginfo('url'); ?>/"><img src="<?php echo esc_url( $logo_url ); ?>" alt="נקי כמו חדש - חברת ניקיון"<?php echo cn_img_dims( $logo_url ); ?> fetchpriority="high"></a>
                     <?php else: ?>
-                    <a href="<?php bloginfo('url'); ?>/"><img src="<?php bloginfo('template_directory'); ?>/images/logo.png" alt=""></a>
+                    <a href="<?php bloginfo('url'); ?>/"><img src="<?php bloginfo('template_directory'); ?>/images/logo.png" alt="נקי כמו חדש - חברת ניקיון" width="600" height="151"></a>
                     <?php endif; ?>
                 </div>
                 <div class="menuicon">
-                    <img src="<?php bloginfo('template_directory'); ?>/images/menu-icon.png" alt="">
+                    <img src="<?php bloginfo('template_directory'); ?>/images/menu-icon.webp" alt="תפריט" width="40" height="34" role="button" tabindex="0">
                 </div>
             </div>
         </div>
@@ -54,10 +42,10 @@
 <section class="floatingnav">
     <div class="mobilemenuheader">
         <div class="mobilelogo">
-            <img src="<?php bloginfo('template_directory'); ?>/images/logo-mobile.png" alt="">
+            <img src="<?php bloginfo('template_directory'); ?>/images/logo-mobile.webp" alt="נקי כמו חדש" width="547" height="151" loading="lazy" decoding="async">
         </div>
         <div class="closemenu">
-            <img src="<?php bloginfo('template_directory'); ?>/images/menu-close-icon.png" alt="">
+            <img src="<?php bloginfo('template_directory'); ?>/images/menu-close-icon.webp" alt="סגירת התפריט" width="19" height="25" role="button" tabindex="0" loading="lazy">
         </div>
     </div>
     <div class="menubox">

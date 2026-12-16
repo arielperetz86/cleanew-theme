@@ -1,0 +1,122 @@
+
+    .cf7tc-wrapper {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #e0e0e0;
+        clear: both;
+    }
+    
+    .cf7tc-label {
+        display: flex;
+        align-items: flex-start;
+        cursor: pointer;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    
+    .cf7tc-checkbox {
+        margin-left: 8px;
+        margin-top: 3px;
+        cursor: pointer;
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+    }
+    
+    .cf7tc-checkbox.cf7tc-error-state {
+        border: 2px solid #dc3232;
+        outline: 2px solid rgba(220, 50, 50, 0.1);
+    }
+    
+    .cf7tc-text {
+        margin-right: 10px;
+        color: #333;
+    }
+    
+    .cf7tc-text a {
+        color: #0073aa;
+        text-decoration: underline;
+        font-weight: 600;
+        transition: opacity 0.3s ease;
+    }
+    
+    .cf7tc-text a:hover {
+        opacity: 0.8;
+        text-decoration: none;
+    }
+    
+    .cf7tc-error {
+        display: block;
+        color: #dc3232;
+        font-size: 13px;
+        margin-top: 8px;
+        margin-right: 28px;
+        animation: cf7tc-shake 0.5s;
+    }
+    
+    /* וידוא שהודעת ההצלחה של CF7 נראית */
+    .wpcf7-response-output.wpcf7-mail-sent-ok {
+        display: block !important;
+        border-color: #46b450;
+        background-color: #f0f8ff;
+        color: #46b450;
+    }
+    
+    @keyframes cf7tc-shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+    
+    /* RTL Support */
+    .rtl .cf7tc-checkbox {
+        margin-right: 8px;
+        margin-left: 0;
+    }
+    
+    .rtl .cf7tc-text {
+        margin-left: 10px;
+        margin-right: 0;
+    }
+    
+    .rtl .cf7tc-error {
+        margin-left: 28px;
+        margin-right: 0;
+    }
+    
+    /* Responsive */
+    @media (max-width: 480px) {
+        .cf7tc-label {
+            font-size: 13px;
+        }
+        
+        .cf7tc-checkbox {
+            width: 16px;
+            height: 16px;
+        }
+    }
+    
+    .cf7tc-label {
+  direction: rtl!important;
+}
+.cf7tc-checkbox {
+  min-width: 20px !important;
+  height: 20px !important;
+  width: 20px !important;
+}
+.cf7tc-text {
+  text-align: right !important;
+  color: #000!important;
+font-size:15px;
+}
+.cf7tc-text a {
+  color: #000;
+}
+.cf7tc-wrapper {
+  border-top: 0!important;
+margin: 0!important;
+padding:0;
+}
+.page-content .cf7tc-wrapper {
+  padding: 0 29px;
+}    
