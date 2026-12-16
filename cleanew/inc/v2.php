@@ -1091,6 +1091,9 @@ function cn_v2_check() {
 		$o .= '</ul>';
 		$i++;
 	}
-	$o .= '<div class="chk__foot"><p data-chk-msg>נשארו הרבה משימות. רוצים שנעשה את זה בשבילכם?</p>' . cn_v2_ctas( 'ctas--chk', 'השאר לנו בוואטסאפ' ) . '</div></div>';
+	$o .= '<div class="chk__foot"><p data-chk-msg>נשארו הרבה משימות. רוצים שנעשה את זה בשבילכם?</p>' . '';
+	ob_start();
+	cn_v2_ctas( 'ctas--chk', 'את השאר נעשה אנחנו' );
+	$o .= ob_get_clean() . '</div></div>';
 	return $o;
 }
