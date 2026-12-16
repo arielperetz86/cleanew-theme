@@ -438,3 +438,56 @@ add_action( 'wp_ajax_cn_v2_key', function () {
 	}
 	wp_send_json( array( 'key' => cn_v2_key() ) );
 } );
+
+/**
+ * Sidebar of inner pages: calculator, form, the site's own testimonials (page 34),
+ * Google reviews and "new on the site". Same blocks as the old sidebar.php, plus the calculator.
+ */
+function cn_v2_sidebar( $calc = true ) {
+	echo '<aside class="layout__side">';
+	if ( $calc ) {
+		cn_v2_calc( 'calc--side' );
+	}
+	?>
+		<?php $cn_sf = get_field( 'sidebar_contact_form', 'option' ); ?>
+		<?php if ( $cn_sf ) : ?>
+		<div class="card side-form">
+			<h2 class="card__t"><?php echo wp_kses_post( get_field( 'sidebar_form_heading', 'option' ) ); ?></h2>
+			<p class="card__s"><?php echo wp_kses_post( get_field( 'sidebar_form_number', 'option' ) ); ?></p>
+			<?php echo $cn_sf; // phpcs:ignore ?>
+		</div>
+		<?php endif; ?>
+		<?php if ( have_rows( 'testimonial', 34 ) ) : ?>
+		<div class="card side-tst">
+			<h2 class="card__t">לקוחות ממליצים</h2>
+			<div class="tst" tabindex="0" aria-label="המלצות לקוחות, גללו לצדדים">
+			<?php
+			while ( have_rows( 'testimonial', 34 ) ) :
+				the_row();
+				$cn_pic = get_sub_field( 'author_picture' );
+				?>
+				<figure class="tst__i">
+					<blockquote><?php echo wp_kses_post( get_sub_field( 'author_feedback' ) ); ?></blockquote>
+					<figcaption><?php if ( $cn_pic ) : ?><img src="<?php echo esc_url( bfi_thumb( $cn_pic, array( 'width' => 115, 'height' => 115 ) ) ); ?>" alt="" width="44" height="44" loading="lazy"><?php endif; ?><b><?php echo esc_html( wp_strip_all_tags( (string) get_sub_field( 'author_name' ) ) ); ?></b></figcaption>
+				</figure>
+			<?php endwhile; ?>
+			</div>
+		</div>
+		<?php endif; ?>
+		<div class="card side-rev"><h2 class="card__t">חוות דעת</h2><?php echo apply_shortcodes( '[google_reviews]' ); // phpcs:ignore ?></div>
+		<?php
+		$cn_new = get_posts( array( 'post_type' => 'page', 'posts_per_page' => 5, 'orderby' => 'modified', 'order' => 'DESC' ) );
+		if ( $cn_new ) :
+			?>
+		<div class="card side-new">
+			<h2 class="card__t">חדש באתר</h2>
+			<ul>
+			<?php foreach ( $cn_new as $cn_n ) : ?>
+				<li><a href="<?php echo esc_url( get_permalink( $cn_n ) ); ?>"><?php echo esc_html( get_the_title( $cn_n ) ); ?></a><small>עודכן ב <?php echo esc_html( get_the_modified_date( 'd/m/y G:i', $cn_n ) ); ?></small></li>
+			<?php endforeach; ?>
+			</ul>
+		</div>
+		<?php endif; ?>
+	<?php
+	echo '</aside>';
+}

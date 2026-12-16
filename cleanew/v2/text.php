@@ -31,7 +31,10 @@ $cn_kind = cn_v2_kind();
 	</div>
 </section>
 <?php else : ?>
-<div class="wrap narrow prose entry"><?php the_content(); ?></div>
+<div class="wrap layout">
+	<article class="layout__main prose entry"><?php the_content(); ?></article>
+	<?php cn_v2_sidebar( false ); ?>
+</div>
 <?php endif; ?>
 <?php
 cn_v2_cta_band();

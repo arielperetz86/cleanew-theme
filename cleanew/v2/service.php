@@ -101,31 +101,7 @@ $cn_desc = wp_strip_all_tags( cn_seo_description() );
 		<?php endif; ?>
 	</article>
 
-	<aside class="layout__side">
-		<?php cn_v2_calc( 'calc--side' ); ?>
-		<?php $cn_sf = get_field( 'sidebar_contact_form', 'option' ); ?>
-		<?php if ( $cn_sf ) : ?>
-		<div class="card side-form">
-			<h2 class="card__t"><?php echo wp_kses_post( get_field( 'sidebar_form_heading', 'option' ) ); ?></h2>
-			<p class="card__s"><?php echo wp_kses_post( get_field( 'sidebar_form_number', 'option' ) ); ?></p>
-			<?php echo $cn_sf; // phpcs:ignore ?>
-		</div>
-		<?php endif; ?>
-		<div class="card side-rev"><h2 class="card__t">חוות דעת</h2><?php echo apply_shortcodes( '[google_reviews]' ); // phpcs:ignore ?></div>
-		<?php
-		$cn_new = get_posts( array( 'post_type' => 'page', 'posts_per_page' => 5, 'orderby' => 'modified', 'order' => 'DESC' ) );
-		if ( $cn_new ) :
-			?>
-		<div class="card side-new">
-			<h2 class="card__t">חדש באתר</h2>
-			<ul>
-			<?php foreach ( $cn_new as $cn_n ) : ?>
-				<li><a href="<?php echo esc_url( get_permalink( $cn_n ) ); ?>"><?php echo esc_html( get_the_title( $cn_n ) ); ?></a><small>עודכן ב <?php echo esc_html( get_the_modified_date( 'd/m/y G:i', $cn_n ) ); ?></small></li>
-			<?php endforeach; ?>
-			</ul>
-		</div>
-		<?php endif; ?>
-	</aside>
+	<?php cn_v2_sidebar(); ?>
 </div>
 
 <section class="sec sec--soft">

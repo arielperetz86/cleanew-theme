@@ -372,3 +372,9 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 
 @media(max-width:1100px){.hd{position:sticky;top:0}}
 @media(min-width:1101px) and (max-width:1300px){.hd__nav .menu a{font-size:14.5px;padding:9px 6px}}
+/* Site testimonials (page 34) in the sidebar */
+.tst{display:grid;grid-auto-flow:column;grid-auto-columns:100%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.tst__i{scroll-snap-align:start;margin:0;background:var(--mintbg);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.tst__i blockquote{margin:0;font-size:15px;line-height:1.6;color:var(--ink)}.tst__i blockquote p{margin:0}
+.tst__i figcaption{display:flex;align-items:center;gap:10px;margin-top:auto}
+.tst__i img{width:44px;height:44px;border-radius:50%;object-fit:cover}
