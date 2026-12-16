@@ -60,21 +60,7 @@ $cn_desc = wp_strip_all_tags( cn_seo_description() );
 		</section>
 		<?php endif; ?>
 
-		<?php
-		$cn_hide_author = get_field( 'show_author_info' );
-		if ( 'post' !== get_post_type() && ! ( $cn_hide_author && in_array( 'yes', (array) $cn_hide_author, true ) ) ) :
-			$cn_apic = get_field( 'author_picture', 'option' );
-			?>
-		<aside class="author">
-			<?php if ( $cn_apic ) : ?><img src="<?php echo esc_url( bfi_thumb( $cn_apic, array( 'width' => 190, 'height' => 190 ) ) ); ?>" alt="<?php echo esc_attr( wp_strip_all_tags( get_field( 'author_name', 'option' ) ) ); ?>" width="120" height="120" loading="lazy"><?php endif; ?>
-			<div>
-				<span class="eyebrow"><?php echo wp_kses_post( get_field( 'author_sub_heading', 'option' ) ); ?></span>
-				<h3><?php echo wp_kses_post( get_field( 'author_name', 'option' ) ); ?></h3>
-				<?php echo get_field( 'author_description', 'option' ); // phpcs:ignore ?>
-				<p class="author__job"><?php echo wp_kses_post( get_field( 'author_job_position', 'option' ) ); ?></p>
-			</div>
-		</aside>
-		<?php endif; ?>
+		<?php cn_v2_author(); ?>
 
 		<?php
 		$cn_cubes = get_field( 'choose_cubes' );
