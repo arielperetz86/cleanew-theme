@@ -64,6 +64,7 @@ $cn_uri = get_template_directory_uri();
 				}
 			}
 			$cn_used[] = $cn_ph;
+			$cn_seen[] = $cn_pid;
 			?>
 			<a class="svc" href="<?php echo esc_url( $cn_link ); ?>">
 				<span class="svc__img"><?php echo $cn_ph ? wp_get_attachment_image( $cn_ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></span>
@@ -75,7 +76,31 @@ $cn_uri = get_template_directory_uri();
 				<?php
 			endwhile;
 		endif;
-		?>
+		// Ariel 17.12 00:02: add "ניקיון דירה אחרי שיפוץ" to the service grid (render only; ACF list untouched).
+		$cn_xp = get_page_by_path( 'ניקיון-דירה-אחרי-שיפוץ' );
+		if ( ! $cn_xp && function_exists( 'cn_custom_permalinks_map' ) ) {
+			$cn_map = cn_custom_permalinks_map();
+			$cn_xid = $cn_map['ניקיון-דירה-אחרי-שיפוץ/'] ?? ( $cn_map['ניקיון-דירה-אחרי-שיפוץ'] ?? 0 );
+			$cn_xp  = $cn_xid ? get_post( $cn_xid ) : null;
+		}
+		if ( $cn_xp && ! in_array( $cn_xp->ID, $cn_seen ?? array(), true ) ) :
+			$cn_ph = cn_v2_photo( $cn_xp->ID, $cn_used ?? array() );
+			if ( ! $cn_ph ) {
+				$cn_ph = (int) get_post_thumbnail_id( $cn_xp->ID );
+			}
+			if ( ! $cn_ph && preg_match( '/wp-image-(\d+)/', (string) $cn_xp->post_content, $cn_m ) ) {
+				$cn_ph = (int) $cn_m[1];
+			}
+			$cn_desc = wp_trim_words( wp_strip_all_tags( cn_seo_vars( (string) get_post_meta( $cn_xp->ID, '_yoast_wpseo_metadesc', true ), $cn_xp ) ), 14, '…' );
+			?>
+			<a class="svc" href="<?php echo esc_url( get_permalink( $cn_xp ) ); ?>">
+				<span class="svc__img"><?php echo $cn_ph ? wp_get_attachment_image( $cn_ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></span>
+				<span class="svc__ic"><?php if ( ! empty( $cn_icon ) ) : ?><img src="<?php echo esc_url( $cn_icon ); ?>" alt="" loading="lazy" width="40" height="40"><?php endif; ?></span>
+				<span class="svc__t">ניקיון דירה אחרי שיפוץ</span>
+				<?php if ( $cn_desc ) : ?><span class="svc__d"><?php echo esc_html( $cn_desc ); ?></span><?php endif; ?>
+				<span class="svc__more">לפרטים נוספים <?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></span>
+			</a>
+		<?php endif; ?>
 		</div>
 	</div>
 </section>
