@@ -917,10 +917,11 @@ function cn_v2_side_extra( $form = false ) {
 			</div>
 		</div>
 		<?php endif; ?>
-		<div class="card side-rev"><h2 class="card__t">חוות דעת</h2><?php echo apply_shortcodes( '[google_reviews]' ); // phpcs:ignore ?></div>
+		<div class="card side-rev"><h2 class="card__t">חוות דעת</h2><?php echo cn_v2_reviews_card(); // phpcs:ignore -- styled card instead of the raw old shortcode list (bug 17.12) ?></div>
 		<?php
 		$cn_new = get_posts( array( 'post_type' => 'page', 'posts_per_page' => 5, 'orderby' => 'modified', 'order' => 'DESC' ) );
-		if ( $cn_new ) :
+		// "חדש באתר" now sits in the side column under the form; show it here only where there is no side column.
+		if ( $cn_new && $form ) :
 			?>
 		<div class="card side-new">
 			<h2 class="card__t">חדש באתר</h2>

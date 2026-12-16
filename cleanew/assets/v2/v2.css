@@ -1155,3 +1155,4 @@ html body{overflow-x:clip!important;overflow-y:visible!important}
 .entry .promo p:has(a[href^="tel"]){grid-column:1/-1;justify-content:center;background:none;padding:6px 0 0}
 .entry .promo p:has(a[href^="tel"])::before{display:none}
 .entry .promo a[href^="tel"]{background:#2ed3a0;color:#0f2c4c!important;text-decoration:none;padding:12px 28px;font-size:18px}
+.side-rev .rvc{box-shadow:none;padding:0;max-width:none;background:none}
