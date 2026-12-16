@@ -77,7 +77,7 @@ if ( ! $cn_ba ) {
 
 		<?php if ( have_rows( 'faq' ) ) : ?>
 		<section class="faq" aria-labelledby="faq-t">
-			<h2 class="h2" id="faq-t">שאלות נפוצות</h2>
+			<div class="faq__head"><span class="faq__ic" aria-hidden="true">?</span><h2 class="h2" id="faq-t"><?php echo esc_html( ! empty( $GLOBALS['cn_faq_h'] ) ? $GLOBALS['cn_faq_h'] : 'שאלות נפוצות' ); ?></h2></div>
 			<div id="faqs" class="accordion-content">
 			<?php
 			while ( have_rows( 'faq' ) ) :

@@ -1126,3 +1126,17 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .calc-inline .calc__go{height:58px;background:#2ed3a0;color:#0f2c4c;font-size:18px;font-weight:900;border-radius:14px;box-shadow:0 10px 24px rgba(46,211,160,.35)}
 .calc-inline .calc__go:hover{background:#fff}
 .calc-inline .calc__out,.calc-inline .calc__msg{color:#fff}
+/* FAQ v2 design (Ariel 17.12 00:13) */
+.faq{margin-top:44px;background:#f3f7fb;border-radius:24px;padding:28px}
+.faq__head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.faq__head .h2{margin:0;font-size:clamp(22px,2.4vw,28px)}
+.faq__ic{flex:0 0 48px;height:48px;border-radius:14px;background:#0f2c4c;color:#2ed3a0;display:grid;place-items:center;font-size:26px;font-weight:900}
+#faqs{counter-reset:faq}
+#faqs .faq__i{counter-increment:faq;border:0;border-radius:16px;margin-bottom:10px;background:#fff;box-shadow:0 6px 18px rgba(15,44,76,.06);transition:box-shadow .2s}
+#faqs .faq__i:hover{box-shadow:0 10px 26px rgba(15,44,76,.12)}
+#faqs .faq-title{display:flex;align-items:center;gap:12px;padding:18px 20px 18px 56px;font-size:17px;font-weight:800;color:#0f2c4c}
+#faqs .faq-title::before{content:counter(faq,decimal-leading-zero);flex:0 0 auto;font-size:14px;font-weight:900;color:#14a37a;background:#eafaf4;border-radius:8px;padding:3px 8px}
+#faqs .faq-title::after{left:18px;width:30px;height:30px;border-radius:10px;background:#0f2c4c;color:#fff;font-size:18px}
+#faqs .faq-title.active{color:#14a37a}#faqs .faq-title.active::after{background:#2ed3a0;color:#0f2c4c}
+#faqs .faq-content,#faqs .faq__a{padding:0 20px 18px 20px;color:#3b4f66;line-height:1.75;border-top:1px dashed #e1e9f1}
+@media (max-width:700px){.faq{padding:18px;border-radius:18px}#faqs .faq-title{font-size:15px;padding:14px 14px 14px 50px}}

@@ -795,6 +795,13 @@ function cn_v2_sidebar( $calc = true ) {
  */
 function cn_v2_content( $calc = true ) {
 	$html = apply_filters( 'the_content', get_the_content() );
+	// Ariel 17.12 00:13: a trailing FAQ heading at the end of the content belongs above the FAQ list,
+	// after the sub-page links. Move it there (same heading text, so SEO is unchanged).
+	$GLOBALS['cn_faq_h'] = '';
+	if ( preg_match( '#<h2[^>]*>((?:(?!</h2>).)*שאלות(?:(?!</h2>).)*)</h2>\s*(?:<p>\s*(?:&nbsp;)?\s*</p>\s*)*$#su', $html, $cn_fm ) ) {
+		$GLOBALS['cn_faq_h'] = wp_strip_all_tags( $cn_fm[1] );
+		$html = substr( $html, 0, - strlen( $cn_fm[0] ) );
+	}
 	$html = preg_replace_callback( '#(?:<a[^>]*>\s*)?<img[^>]*\bwidth="768"[^>]*\bheight="392"[^>]*>(?:\s*</a>)?#i', function ( $m ) {
 		$alt = preg_match( '#\balt="([^"]*)"#', $m[0], $a ) ? html_entity_decode( $a[1] ) : '';
 		return cn_v2_banner( $alt );
