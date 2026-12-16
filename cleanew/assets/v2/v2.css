@@ -1088,3 +1088,7 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .sec--navy .eyebrow::before,.eyebrow--light::before,.sec--lead .lead__txt .eyebrow::before,.stats .eyebrow::before{background:#fff}
 .calc--side .eyebrow{font-size:12px;padding:0}.calc--side .eyebrow::before{width:16px}
 .chk__eyebrow{background:none;padding:0;color:#3b5573}
+/* home services: all cards in a grid, no slider (Ariel 16.12 23:52) */
+.svc-grid--all{display:grid!important;grid-template-columns:repeat(4,1fr);gap:18px}
+@media (max-width:1100px){.svc-grid--all{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.svc-grid--all{grid-template-columns:1fr 1fr;gap:10px}.svc-grid--all .svc__d{display:none}.svc-grid--all .svc__t{font-size:15px}.svc-grid--all .svc__more{font-size:13px}}
