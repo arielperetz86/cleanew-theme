@@ -748,3 +748,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .v2 .cn-gr--rail .cn-gr__card{width:auto!important;max-width:none!important;margin:0!important;padding:22px}
 @media(max-width:1100px){.svc-grid--rail{grid-auto-columns:calc((100% - 2*16px)/3)}.v2 .cn-gr--rail .cn-gr__list{grid-auto-columns:calc((100% - 20px)/2)}.rail__btn--prev{right:-6px}.rail__btn--next{left:-6px}}
 @media(max-width:640px){.svc-grid--rail{grid-auto-columns:78%}.v2 .cn-gr--rail .cn-gr__list{grid-auto-columns:88%}.rail__btn{display:none}}
+/* Accessibility button: bottom corner, away from the menu and logo */
+.v2 #acwp-toolbar-btn-wrap{top:auto!important;bottom:20px!important;left:16px!important;right:auto!important;margin-top:0!important}
+@media(max-width:1100px){.v2 #acwp-toolbar-btn-wrap{bottom:84px!important;left:10px!important}.v2 #acwp-toolbar-btn{width:42px;height:42px}}
