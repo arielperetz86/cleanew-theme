@@ -1147,3 +1147,11 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 /* sticky fix: overflow hidden on body/.sbox makes them scroll containers and kills sticky; clip does not */
 html body{overflow-x:clip!important;overflow-y:visible!important}
 .layout__side .sbox{overflow:visible!important}
+/* promo lines v2 (Ariel 17.12 00:18: totally different): navy card, lines as tiles with a check */
+.entry .promo{background:#0f2c4c;border:0;border-radius:22px;padding:22px;margin:28px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;text-align:right;box-shadow:0 16px 36px rgba(15,44,76,.2)}
+.entry .promo p{display:flex;align-items:center;gap:10px;margin:0;padding:14px 16px;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:#fff!important;font-size:16px!important;font-weight:800;text-align:right!important;line-height:1.35}
+.entry .promo p::before{content:"";flex:0 0 22px;height:22px;border-radius:7px;background:#2ed3a0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230f2c4c' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/16px no-repeat}
+.entry .promo p a{color:#2ed3a0!important;text-decoration:underline}
+.entry .promo p:has(a[href^="tel"]){grid-column:1/-1;justify-content:center;background:none;padding:6px 0 0}
+.entry .promo p:has(a[href^="tel"])::before{display:none}
+.entry .promo a[href^="tel"]{background:#2ed3a0;color:#0f2c4c!important;text-decoration:none;padding:12px 28px;font-size:18px}
