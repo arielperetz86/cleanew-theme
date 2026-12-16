@@ -820,3 +820,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .stats__more{display:table;margin:26px auto 0;color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid var(--mint);padding-bottom:2px}
 .stats__more svg{width:16px;height:16px;vertical-align:middle;fill:currentColor}
 @media (max-width:900px){.stats__list{grid-template-columns:repeat(2,1fr);gap:12px}.stats__list li{padding:20px 10px}.stats__t{font-size:16px}}
+.blk--rev{grid-template-columns:.85fr 1.15fr}
+.stats a.stats__more,.stats a.stats__more:hover{color:#fff}
+@media (max-width:900px){.blk--rev{grid-template-columns:1fr}}
