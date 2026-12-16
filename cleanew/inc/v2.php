@@ -851,6 +851,12 @@ function cn_v2_children( $pid ) {
 	$used = array();
 	foreach ( $kids as $k ) {
 		$ph     = cn_v2_photo( $k->ID, $used );
+		if ( ! $ph ) {
+			$ph = (int) get_post_thumbnail_id( $k->ID );
+		}
+		if ( ! $ph && preg_match( '/wp-image-(\d+)/', (string) $k->post_content, $km ) ) {
+			$ph = (int) $km[1];
+		}
 		$used[] = $ph;
 		$d      = wp_trim_words( wp_strip_all_tags( cn_seo_vars( (string) get_post_meta( $k->ID, '_yoast_wpseo_metadesc', true ), $k ) ), 18, '…' );
 		if ( ! $d ) {
