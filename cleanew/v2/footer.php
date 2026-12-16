@@ -8,7 +8,7 @@
 				<?php if ( $cn_flogo ) : ?><img src="<?php echo esc_url( $cn_flogo ); ?>" alt="נקי כמו חדש - חברת ניקיון"<?php echo cn_img_dims( $cn_flogo ); // phpcs:ignore ?> loading="lazy" decoding="async"><?php endif; ?>
 				<div class="ft__small"><?php echo get_field( 'smalltext', 'option' ); // phpcs:ignore ?></div>
 				<div class="ft__contact">
-					<a href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?><?php echo esc_html( CN_PHONE ); ?></a>
+					<a href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?><?php echo esc_html( CN_PHONE_TXT ); ?></a>
 					<a href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?>וואטסאפ</a>
 				</div>
 				<div class="ft__social">

@@ -21,7 +21,7 @@
 		</nav>
 		<div class="hd__act">
 			<a class="pill pill--wa" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?><span>וואטסאפ מהיר</span></a>
-			<a class="hd__tel" href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?><span><b><?php echo esc_html( CN_PHONE ); ?></b><small>ייעוץ והצעת מחיר</small></span></a>
+			<a class="hd__tel" href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?><span><b><?php echo esc_html( CN_PHONE_TXT ); ?></b><small>ייעוץ והצעת מחיר</small></span></a>
 			<button class="hd__burger" type="button" aria-controls="v2nav" aria-expanded="false" aria-label="פתיחת התפריט"><?php echo cn_v2_svg( 'menu' ); // phpcs:ignore ?></button>
 		</div>
 	</div>

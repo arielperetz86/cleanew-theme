@@ -14,7 +14,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-const CN_PHONE      = '053-3525-195';
+const CN_PHONE_TXT  = '053-3525-195';
 const CN_PHONE_TEL  = '0533525195';
 const CN_WA_URL     = 'https://wa.me/972506098880';
 const CN_AREAS_PAGE = 23;
@@ -361,7 +361,7 @@ function cn_v2_breadcrumb() {
 /** Call + WhatsApp buttons. */
 function cn_v2_ctas( $variant = '' ) {
 	echo '<div class="ctas ' . esc_attr( $variant ) . '">';
-	echo '<a class="btn btn--mint" href="tel:' . esc_attr( CN_PHONE_TEL ) . '">' . cn_v2_svg( 'phone' ) . '<span>' . esc_html( CN_PHONE ) . '</span></a>'; // phpcs:ignore
+	echo '<a class="btn btn--mint" href="tel:' . esc_attr( CN_PHONE_TEL ) . '">' . cn_v2_svg( 'phone' ) . '<span>' . esc_html( CN_PHONE_TXT ) . '</span></a>'; // phpcs:ignore
 	echo '<a class="btn btn--wa" href="' . esc_url( CN_WA_URL ) . '" target="_blank" rel="noopener">' . cn_v2_svg( 'wa' ) . '<span>וואטסאפ</span></a>'; // phpcs:ignore
 	echo '</div>';
 }
