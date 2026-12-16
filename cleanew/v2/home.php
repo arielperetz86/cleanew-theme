@@ -7,13 +7,18 @@ require CN_DIR . '/v2/header.php';
 $cn_uri = get_template_directory_uri();
 ?>
 <section class="hero hero--home">
-	<img class="hero__photo" src="<?php echo esc_url( cn_v2_hero_photo() ); ?>" alt="" width="650" height="424" fetchpriority="high">
 	<div class="wrap hero__in">
 		<div class="hero__txt">
-			<span class="eyebrow eyebrow--line">נקי כמו חדש</span>
+			<span class="brand-tag"><?php echo cn_v2_svg( 'spark' ); // phpcs:ignore ?>נקי כמו חדש</span>
 			<div class="hero__info"><?php echo get_field( 'top_info' ); // phpcs:ignore ?></div>
 			<?php cn_v2_ctas( 'ctas--hero', 'קבלו הצעת מחיר לניקיון' ); ?>
 		</div>
+		<?php
+		// Ariel 16.12 23:19: an authentic picture instead of the stock photo: a real job, before and after.
+		$cn_hba = cn_v2_before_after();
+		$cn_hba = $cn_hba ? ( $cn_hba[4] ?? $cn_hba[0] ) : null;
+		?>
+		<?php if ( $cn_hba ) : ?><div class="hero__ba"><?php cn_v2_ba( $cn_hba, 'ba--home' ); ?><span class="hero__ba-tag"><?php echo cn_v2_svg( 'spark' ); // phpcs:ignore ?>עבודה אמיתית שלנו</span></div><?php endif; ?>
 	</div>
 </section>
 <div class="wrap trust-wrap"><?php cn_v2_trust_home(); ?></div>

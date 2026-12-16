@@ -946,3 +946,19 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .entry table.t-ok tr.t-group td{background:var(--navy)!important;color:#fff!important;font-weight:800}
 .entry table.t-ok tr.t-group td *{color:#fff!important}
 @media (max-width:700px){.entry table.t-ok tr.t-group{display:block;border-radius:14px;margin:16px 0 8px}.entry table.t-ok tr.t-group td{display:block;padding:12px 14px;border-radius:14px}.entry table.t-ok tr.t-group td::before{display:none}}
+/* Home hero with a real before/after job (Ariel 16.12 23:19) */
+.hero--home{background:linear-gradient(160deg,#f3faf7 0%,#fff 45%,#eef4fb 100%)!important;min-height:0!important}
+.hero--home::after,.hero--home::before{display:none!important}
+.hero--home .hero__in{display:grid!important;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:56px!important;padding-bottom:110px!important}
+.hero__ba{position:relative}
+.hero__ba .ba{border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(15,44,76,.22);border:6px solid #fff}
+.hero__ba .ba figcaption{display:none}
+.hero__ba-tag{position:absolute;top:18px;right:18px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;display:inline-flex;gap:6px;align-items:center}
+.hero__ba-tag svg{width:14px;height:14px;fill:var(--mint)}
+.brand-tag{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;font-weight:900;font-size:19px;padding:8px 18px;border-radius:999px;letter-spacing:.2px}
+.brand-tag svg{width:18px;height:18px;fill:var(--mint)}
+@media (max-width:900px){
+.hero--home .hero__in{grid-template-columns:1fr;gap:26px;padding-top:26px!important;padding-bottom:70px!important;margin-top:0!important}
+.hero__ba .ba{border-width:4px;border-radius:20px}
+.brand-tag{font-size:16px;padding:7px 15px}
+}
