@@ -981,3 +981,8 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .v2 .entry .wpcf7 [type=submit]{min-height:58px;font-size:20px;font-weight:900;border-radius:14px;background:var(--navy)!important;color:#fff!important}
 .stats--feat .feat img{filter:none!important;background:#fff;border-radius:50%;padding:12px;width:68px;height:68px;box-shadow:0 0 0 6px rgba(46,211,160,.25)}
 .hero__ba-tag{top:auto;bottom:16px;right:50%;transform:translateX(50%)}
+/* Round 7: features strip line icons (Ariel 16.12) */
+.stats--feat .feat__ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#2ed3a0;background:linear-gradient(145deg,rgba(46,211,160,.22),rgba(46,211,160,.06));border:1px solid rgba(46,211,160,.35);margin-bottom:6px}
+.stats--feat .feat li:hover .feat__ico{background:#2ed3a0;color:#0f2c4c}
+.stats--feat .feat__ico svg{width:30px;height:30px}
+@media (max-width:900px){.stats--feat .feat__ico{width:52px;height:52px;border-radius:14px}.stats--feat .feat__ico svg{width:26px;height:26px}}

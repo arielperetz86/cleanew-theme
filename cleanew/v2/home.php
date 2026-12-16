@@ -119,7 +119,7 @@ $cn_uri = get_template_directory_uri();
 		while ( have_rows( 'featured_list' ) ) :
 			the_row();
 			?>
-			<li><img src="<?php echo esc_url( get_sub_field( 'feature_icon' ) ); ?>" alt="" loading="lazy" width="56" height="56"><b><?php echo wp_kses_post( get_sub_field( 'feature_title' ) ); ?></b><p><?php echo wp_kses_post( get_sub_field( 'feature_info' ) ); ?></p></li>
+			<li><?php echo cn_v2_feat_icon( get_sub_field( 'feature_title' ) ); // phpcs:ignore ?><b><?php echo wp_kses_post( get_sub_field( 'feature_title' ) ); ?></b><p><?php echo wp_kses_post( get_sub_field( 'feature_info' ) ); ?></p></li>
 		<?php endwhile; ?>
 		</ul>
 	</div>

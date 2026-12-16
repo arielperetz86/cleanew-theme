@@ -1041,3 +1041,25 @@ add_action( 'template_redirect', function () {
 	<?php
 	exit;
 }, 1 );
+
+/**
+ * Home features strip icon (Ariel 16.12: did not like the old image icons).
+ * Picks a line icon by the feature title; the ACF image is no longer shown in v2.
+ */
+function cn_v2_feat_icon( $title ) {
+	$t = wp_strip_all_tags( (string) $title );
+	$map = array(
+		'מחיר'  => '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/><path d="M10 15.5l5-5"/>',
+		'ירוק'  => '<path d="M11 20A7 7 0 0 1 4 13c0-6 5-9 16-9 0 11-3 16-9 16z"/><path d="M4 21c3-6 7-9 11-11"/>',
+		'פריסה' => '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+		'מקצוע' => '<circle cx="12" cy="9" r="6"/><path d="M9 14.5 7.5 22 12 19.5 16.5 22 15 14.5"/><path d="m9.5 9 1.7 1.7L14.5 7.5"/>',
+	);
+	$p = '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>';
+	foreach ( $map as $k => $v ) {
+		if ( false !== mb_strpos( $t, $k ) ) {
+			$p = $v;
+			break;
+		}
+	}
+	return '<span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . $p . '</svg></span>';
+}
