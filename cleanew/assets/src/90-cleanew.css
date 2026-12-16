@@ -15,3 +15,16 @@
 .cumbtrail-info p,.cumbtrail-info p span,.cumbtrail-info .breadcrumb_last{color:#fff}
 .wpcf7-form .short a{color:#006fa8}
 .lwptoc_toggle_label,.lwptoc-light .lwptoc_i A{color:#2a66cc}
+/* expert answer box (content pages) */
+.cn-expert{background:#fff;border:1px solid #cfe3f7;border-right:4px solid #1976d2;border-radius:8px;padding:16px 18px;margin:0 0 24px;line-height:1.6}
+.cn-expert__head{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.cn-expert__pic{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 56px}
+.cn-expert__by{margin:0;display:flex;flex-direction:column;line-height:1.3}
+.cn-expert__by strong{color:#004adf;font-size:17px}
+.cn-expert__by span{color:#444;font-size:14px}
+.cn-expert__text{margin:0 0 10px;font-size:17px}
+.cn-expert__label{margin:0 0 6px;font-weight:700}
+.cn-expert__list{margin:0;padding:0 20px 0 0;columns:2;column-gap:24px}
+.cn-expert__list li{margin:0 0 4px;break-inside:avoid}
+@media (max-width:600px){.cn-expert__list{columns:1}}
+.cn-expert .cn-expert__pic{width:56px!important;height:56px!important;max-width:56px!important;margin:0!important;display:block}.cn-expert__by{text-align:right}

@@ -113,6 +113,12 @@ function cn_toc_filter( $content ) {
 		return $content;
 	}
 	$toc = cn_toc_render( $items, $s );
+	// An expert answer box at the top of the content stays above the TOC.
+	$box_end = strpos( $out, '<!--/cn-expert-->' );
+	if ( false !== $box_end ) {
+		$box_end += strlen( '<!--/cn-expert-->' );
+		return substr( $out, 0, $box_end ) . $toc . substr( $out, $box_end );
+	}
 	if ( 'top' === $s['position'] || 'beforefirstheading' !== $s['position'] ) {
 		return $toc . $out;
 	}
