@@ -1,0 +1,123 @@
+/* Cleanew redesign (v2): menu, before/after, price calculator, city finder, availability. No dependencies. */
+(function () {
+	'use strict';
+	var d = document, C = window.cnV2 || {};
+	function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
+	function fmt(n) { return Math.round(n).toLocaleString('he-IL'); }
+
+	/* Keep the preview on while browsing (secret key links only). */
+	if (C.pv || C.pva) {
+		var k = C.pv ? ['cnv2', C.pv] : ['cnpv', '1'];
+		$$('a[href]').forEach(function (a) {
+			try {
+				var u = new URL(a.href, location.href);
+				if (u.origin !== location.origin || /wp-(admin|login)/.test(u.pathname) || (u.hash && u.pathname === location.pathname)) { return; }
+				u.searchParams.set(k[0], k[1]); a.href = u.toString();
+			} catch (e) {}
+		});
+	}
+
+	/* Menu */
+	var nav = d.getElementById('v2nav'), burger = d.querySelector('.hd__burger');
+	function setNav(open) {
+		if (!nav) { return; }
+		nav.classList.toggle('is-open', open); d.body.classList.toggle('nav-open', open);
+		if (burger) { burger.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+		if (open) { var f = nav.querySelector('button'); if (f) { f.focus(); } } else if (burger) { burger.focus(); }
+	}
+	if (burger) { burger.addEventListener('click', function () { setNav(true); }); }
+	$$('[data-nav-close]').forEach(function (b) { b.addEventListener('click', function () { setNav(false); }); });
+	d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav && nav.classList.contains('is-open')) { setNav(false); } });
+	d.addEventListener('click', function (e) {
+		if (nav && burger && nav.classList.contains('is-open') && !nav.contains(e.target) && !burger.contains(e.target)) { setNav(false); }
+	});
+	$$('.hd__nav .menu-item-has-children > a').forEach(function (a) {
+		a.addEventListener('click', function (e) {
+			if (window.matchMedia('(max-width:1100px)').matches) {
+				var li = a.parentNode;
+				if (!li.classList.contains('is-open')) { e.preventDefault(); li.classList.add('is-open'); }
+			}
+		});
+	});
+
+	/* Before / after */
+	$$('.ba').forEach(function (f) {
+		var st = f.querySelector('.ba__stage'), r = f.querySelector('.ba__range');
+		if (!st || !r) { return; }
+		function set() { st.style.setProperty('--x', (100 - r.value) + '%'); }
+		r.addEventListener('input', set); set();
+	});
+	$$('.ba-thumbs button').forEach(function (b) {
+		b.addEventListener('click', function () {
+			var f = d.querySelector('.ba--switch'); if (!f) { return; }
+			f.style.setProperty('--ba-img', 'url("' + b.getAttribute('data-ba-src') + '")');
+			var cap = f.querySelector('figcaption'), alt = b.getAttribute('data-ba-alt');
+			if (cap) { cap.textContent = alt; }
+			$$('.ba__side', f).forEach(function (s) { s.setAttribute('aria-label', (s.classList.contains('ba__side--after') ? 'אחרי: ' : 'לפני: ') + alt); });
+			$$('.ba-thumbs button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+		});
+	});
+
+	/* Price calculator (real price list) */
+	$$('.calc').forEach(function (f) {
+		var P; try { P = JSON.parse(f.getAttribute('data-prices')); } catch (e) { return; }
+		var out = f.querySelector('.calc__price'), wa = f.querySelector('.calc__wa');
+		function show(sel, on) { var el = f.querySelector(sel); if (el) { el.hidden = !on; } }
+		function calc() {
+			var s = P[f.svc.value], lo = 0, hi = 0, desc = s.label;
+			show('.calc__rooms', s.by === 'rooms'); show('.calc__floor', s.by === 'm2'); show('.calc__m2', s.by === 'm2'); show('.calc__biz', s.by === 'size');
+			if (s.by === 'rooms') {
+				var n = f.rooms.value, row = s.rows[n];
+				desc += ', ' + (n === '1' ? 'חדר אחד' : n + ' חדרים');
+				if (row) { lo = row[0]; hi = row[1]; }
+			} else if (s.by === 'm2') {
+				var m = Math.max(5, Math.min(2000, parseFloat(f.m2.value) || 0)), r = s.rows[f.floor.value];
+				desc += ', ' + f.floor.value + ', ' + m + ' מ"ר';
+				if (r) { lo = r[0] * m; hi = r[1] * m; }
+			} else {
+				var b = s.rows[f.biz.value]; desc += ', ' + f.biz.value;
+				if (b) { lo = b[0]; hi = b[1]; }
+			}
+			out.textContent = hi ? fmt(lo) + ' - ' + fmt(hi) + ' ₪' : 'לפי הצעת מחיר';
+			if (wa && C.wa) { wa.href = C.wa + '?text=' + encodeURIComponent('שלום, אשמח להצעת מחיר: ' + desc + (hi ? ' (במחשבון: ' + fmt(lo) + '-' + fmt(hi) + ' ₪)' : '')); }
+		}
+		f.addEventListener('change', calc); f.addEventListener('input', calc); calc();
+	});
+
+	/* City finder (areas page) */
+	var fd = d.querySelector('.finder');
+	if (fd) {
+		var list = []; try { list = JSON.parse(fd.getAttribute('data-cities')); } catch (e) {}
+		var q = fd.querySelector('input'), res = fd.querySelector('.finder__out');
+		var norm = function (s) { return (s || '').replace(/["'״׳\-\s]/g, ''); };
+		var find = function () {
+			var v = norm(q.value), hit = null;
+			if (v) { list.forEach(function (c) { var n = norm(c.n); if (!hit && (n === v || n.indexOf(v) === 0)) { hit = c; } }); }
+			$$('.map__pin').forEach(function (p) { p.classList.toggle('is-hit', !!hit && p.getAttribute('href').split('?')[0] === hit.u); });
+			if (!v) { res.textContent = ''; }
+			return hit;
+		};
+		q.addEventListener('input', find);
+		fd.addEventListener('submit', function () {
+			var hit = find();
+			if (hit) {
+				res.textContent = 'יש לנו צוות פעיל ב' + hit.n + ' (' + hit.r + '). ';
+				var a = d.createElement('a');
+				a.href = hit.u + (C.pv ? (hit.u.indexOf('?') < 0 ? '?' : '&') + 'cnv2=' + C.pv : '');
+				a.textContent = 'לעמוד של ' + hit.n;
+				res.appendChild(a);
+			} else if (q.value.trim()) {
+				res.textContent = 'לא מצאנו את ' + q.value.trim() + ' ברשימה, אבל ייתכן שנגיע. שלחו לנו הודעה בוואטסאפ ונבדוק.';
+			}
+		});
+	}
+
+	/* Availability -> WhatsApp message */
+	$$('.avail').forEach(function (f) {
+		f.addEventListener('submit', function () {
+			var city = f.city.value.trim(); if (!city) { f.city.focus(); return; }
+			var msg = 'שלום, אשמח לבדוק זמינות צוות. עיר: ' + city + '. שירות: ' + f.svc.value + (f.date.value ? '. תאריך מבוקש: ' + f.date.value.split('-').reverse().join('/') : '') + '.';
+			window.open((C.wa || 'https://wa.me/972506098880') + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+		});
+	});
+})();

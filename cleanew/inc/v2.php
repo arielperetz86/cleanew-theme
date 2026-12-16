@@ -1,0 +1,440 @@
+<?php
+/**
+ * Redesign 2026 ("v2"): navy, mint and white, Heebo, RTL.
+ *
+ * Visitors keep seeing the current design. The new one is served only when:
+ *  - the URL carries ?cnv2=<key> (secret preview key, option cn_v2_key), or
+ *  - a logged-in admin adds ?cnpv=1.
+ * Each page can then be switched on for everyone once Ariel approves it
+ * (option cn_v2_live: list of page/post IDs, or 'all').
+ *
+ * Preview responses are never cached and are noindex. URLs, titles, meta,
+ * schema and page content stay the same: the templates only wrap the
+ * existing content and ACF fields in the new layout.
+ */
+defined( 'ABSPATH' ) || exit;
+
+const CN_PHONE      = '053-3525-195';
+const CN_PHONE_TEL  = '0533525195';
+const CN_WA_URL     = 'https://wa.me/972506098880';
+const CN_AREAS_PAGE = 23;
+
+/** Secret preview key (created once, kept in the DB, never in git). */
+function cn_v2_key() {
+	$k = get_option( 'cn_v2_key' );
+	if ( ! $k ) {
+		$k = wp_generate_password( 16, false, false );
+		update_option( 'cn_v2_key', $k, false );
+	}
+	return (string) $k;
+}
+
+/** True when the request asks for the preview with a valid key. */
+function cn_v2_preview() {
+	static $v = null;
+	if ( null === $v ) {
+		$q = isset( $_GET['cnv2'] ) ? sanitize_text_field( wp_unslash( $_GET['cnv2'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$v = ( '' !== $q && hash_equals( cn_v2_key(), $q ) ) || cn_pv();
+	}
+	return $v;
+}
+
+/** Pages approved for everyone. */
+function cn_v2_is_live( $id = 0 ) {
+	$live = get_option( 'cn_v2_live', array() );
+	if ( 'all' === $live ) {
+		return true;
+	}
+	$id = $id ? (int) $id : (int) get_queried_object_id();
+	if ( is_front_page() && ! $id ) {
+		$id = (int) get_option( 'page_on_front' );
+	}
+	return $id && is_array( $live ) && in_array( $id, array_map( 'intval', $live ), true );
+}
+
+/** Should this request render the new design? */
+function cn_v2() {
+	static $v = null;
+	if ( null !== $v ) {
+		return $v;
+	}
+	if ( ! did_action( 'wp' ) ) {
+		return cn_v2_preview();
+	}
+	$v = cn_v2_preview() || cn_v2_is_live();
+	return $v;
+}
+
+/** What kind of page this is, for the template and the review list. */
+function cn_v2_kind( $post = null ) {
+	$post = get_post( $post );
+	if ( ! $post ) {
+		return 'other';
+	}
+	if ( 'post' === $post->post_type ) {
+		return 'post';
+	}
+	if ( (int) get_option( 'page_on_front' ) === $post->ID ) {
+		return 'home';
+	}
+	if ( CN_AREAS_PAGE === $post->ID ) {
+		return 'areas';
+	}
+	if ( CN_AREAS_PAGE === (int) $post->post_parent ) {
+		return 'city';
+	}
+	$tpl = get_page_template_slug( $post );
+	if ( 'contact-template.php' === $tpl ) {
+		return 'contact';
+	}
+	if ( 'testimonial-template.php' === $tpl ) {
+		return 'reviews';
+	}
+	// Legal, system and about pages keep a plain text layout.
+	if ( in_array( $post->ID, array( 1953, 1542, 817, 2243, 30, 32 ), true ) ) {
+		return 'text';
+	}
+	return 'service';
+}
+
+/* ---------- Routing ---------- */
+
+add_action( 'template_redirect', function () {
+	if ( ! cn_v2() ) {
+		return;
+	}
+	if ( cn_v2_preview() ) {
+		nocache_headers();
+		header( 'Cache-Control: private, no-store, max-age=0' );
+		header( 'X-Robots-Tag: noindex, nofollow', true );
+	}
+	// The old CSS is replaced by the new one.
+	remove_action( 'wp_head', 'cn_inline_css', 8 );
+	add_action( 'wp_head', 'cn_v2_inline_css', 8 );
+}, 1 );
+
+add_filter( 'template_include', function ( $template ) {
+	if ( isset( $_GET['cnv2hub'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$k = sanitize_text_field( wp_unslash( $_GET['cnv2hub'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		if ( hash_equals( cn_v2_key(), $k ) || current_user_can( 'manage_options' ) ) {
+			nocache_headers();
+			header( 'X-Robots-Tag: noindex, nofollow', true );
+			return CN_DIR . '/v2/hub.php';
+		}
+	}
+	if ( ! cn_v2() ) {
+		return $template;
+	}
+	if ( is_404() ) {
+		return CN_DIR . '/v2/404.php';
+	}
+	if ( is_singular() ) {
+		$kind = cn_v2_kind();
+		$map  = array(
+			'home'    => 'home',
+			'areas'   => 'areas',
+			'city'    => 'service',
+			'service' => 'service',
+			'contact' => 'text',
+			'reviews' => 'text',
+			'text'    => 'text',
+			'post'    => 'service',
+			'other'   => 'text',
+		);
+		return CN_DIR . '/v2/' . $map[ $kind ] . '.php';
+	}
+	if ( is_home() || is_archive() || is_search() ) {
+		return CN_DIR . '/v2/archive.php';
+	}
+	return $template;
+}, 99 );
+
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( cn_v2_preview() ) {
+		$robots = array( 'noindex' => true, 'nofollow' => true );
+	}
+	return $robots;
+}, 99 );
+
+add_filter( 'body_class', function ( $c ) {
+	if ( cn_v2() ) {
+		$c[] = 'v2';
+		$c[] = 'v2-' . ( is_singular() ? cn_v2_kind() : 'list' );
+	}
+	return $c;
+} );
+
+/** New CSS, inlined like the old one. */
+function cn_v2_inline_css() {
+	$file = CN_DIR . '/assets/css/v2.min.css';
+	if ( ! is_readable( $file ) ) {
+		return;
+	}
+	$css = str_replace( '%THEME%', get_template_directory_uri(), (string) file_get_contents( $file ) ); // phpcs:ignore
+	echo '<style id="cn-v2-css">' . $css . '</style>' . "\n"; // phpcs:ignore
+}
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! cn_v2() ) {
+		return;
+	}
+	$f = CN_DIR . '/assets/js/v2.min.js';
+	wp_enqueue_script( 'cleanew-v2', get_template_directory_uri() . '/assets/js/v2.min.js', array(), CN_VER . '.' . ( is_readable( $f ) ? filemtime( $f ) : 0 ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$data = array(
+		'wa'  => CN_WA_URL,
+		'tel' => CN_PHONE_TEL,
+	);
+	if ( cn_v2_preview() && isset( $_GET['cnv2'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$data['pv'] = cn_v2_key(); // keeps the preview on while browsing
+	} elseif ( cn_pv() ) {
+		$data['pva'] = 1;
+	}
+	wp_add_inline_script( 'cleanew-v2', 'window.cnV2=' . wp_json_encode( $data ) . ';', 'before' );
+}, 20 );
+
+/* ---------- Shared data ---------- */
+
+/** Real prices from the price list page (מחירון). Ranges in ₪. */
+function cn_v2_prices() {
+	return array(
+		'reno'   => array(
+			'label' => 'ניקיון אחרי שיפוץ',
+			'by'    => 'rooms',
+			'rows'  => array( 1 => array( 400, 600 ), 2 => array( 600, 1200 ), 3 => array( 800, 1600 ), 4 => array( 1200, 1900 ), 5 => array( 1600, 2200 ), 6 => array( 2000, 2700 ) ),
+		),
+		'polish' => array(
+			'label' => 'ניקיון דירה כולל פוליש',
+			'by'    => 'rooms',
+			'rows'  => array( 1 => array( 500, 800 ), 2 => array( 800, 1400 ), 3 => array( 1400, 2100 ), 4 => array( 1700, 2500 ), 5 => array( 1800, 2700 ) ),
+		),
+		'floor'  => array(
+			'label' => 'ליטוש רצפה (מחיר למ"ר)',
+			'by'    => 'm2',
+			'rows'  => array(
+				'שיש'           => array( 60, 90 ),
+				'טרצו'          => array( 10, 20 ),
+				'גרניט פורצלן'  => array( 10, 15 ),
+				'בטון'          => array( 30, 80 ),
+				'פרקט ודק'      => array( 70, 85 ),
+				'קרמיקה'        => array( 10, 15 ),
+				'אבן טבעית'     => array( 10, 20 ),
+			),
+		),
+		'biz'    => array(
+			'label' => 'פוליש לעסקים',
+			'by'    => 'size',
+			'rows'  => array(
+				'חנות קטנה (עד 15 מ"ר)'          => array( 180, 450 ),
+				'חנות בינונית (20-30 מ"ר)'       => array( 300, 900 ),
+				'חנות גדולה (40-50 מ"ר)'         => array( 600, 1500 ),
+				'מסעדה קטנה (30-50 מ"ר)'         => array( 450, 1500 ),
+				'מסעדה בינונית (50-100 מ"ר)'     => array( 750, 3000 ),
+				'מסעדה גדולה (100-150 מ"ר)'      => array( 1500, 4500 ),
+				'משרד קטן (50-70 מ"ר)'           => array( 750, 2100 ),
+				'משרד בינוני (80-100 מ"ר)'       => array( 1200, 3000 ),
+				'משרד גדול (120-150 מ"ר)'        => array( 1800, 4500 ),
+				'משרד ענק (200-250 מ"ר)'         => array( 3000, 7500 ),
+				'אולם אירועים קטן (200-300 מ"ר)'  => array( 3000, 9000 ),
+				'אולם אירועים בינוני (400-700 מ"ר)' => array( 6000, 21000 ),
+				'אולם אירועים גדול (800-1,000 מ"ר)' => array( 12000, 30000 ),
+			),
+		),
+	);
+}
+
+/** Service area cities: page ID => region, map point (lat, lng). */
+function cn_v2_cities() {
+	$pts = array(
+		251  => array( 'north', 32.79, 34.99 ), 2429 => array( 'north', 32.84, 35.08 ), 2523 => array( 'north', 33.01, 35.10 ),
+		1653 => array( 'north', 32.46, 35.05 ), 1754 => array( 'north', 32.47, 34.97 ), 1887 => array( 'north', 32.51, 34.92 ),
+		1339 => array( 'north', 32.44, 34.92 ),
+		267  => array( 'center', 32.32, 34.86 ), 1717 => array( 'center', 32.32, 34.93 ), 1760 => array( 'center', 32.25, 34.92 ),
+		269  => array( 'center', 32.18, 34.87 ), 260 => array( 'center', 32.18, 34.91 ), 2346 => array( 'center', 32.15, 34.89 ),
+		287  => array( 'center', 32.16, 34.84 ), 810 => array( 'center', 32.08, 34.78 ), 543 => array( 'center', 32.07, 34.82 ),
+		1353 => array( 'center', 32.07, 34.81 ), 1318 => array( 'center', 32.08, 34.83 ), 1207 => array( 'center', 32.09, 34.88 ),
+		1359 => array( 'center', 32.10, 34.96 ), 1518 => array( 'center', 32.06, 34.86 ), 1744 => array( 'center', 32.03, 34.89 ),
+		1144 => array( 'center', 32.01, 34.78 ), 1325 => array( 'center', 32.02, 34.75 ), 2337 => array( 'center', 32.10, 35.17 ),
+		490  => array( 'shfela', 31.97, 34.80 ), 1217 => array( 'shfela', 31.89, 34.81 ), 1376 => array( 'shfela', 31.93, 34.87 ),
+		1346 => array( 'shfela', 31.95, 34.89 ), 1307 => array( 'shfela', 31.90, 35.01 ),
+		314  => array( 'jlm', 31.77, 35.21 ), 1367 => array( 'jlm', 31.75, 34.99 ),
+		1067 => array( 'south', 31.80, 34.65 ), 1299 => array( 'south', 31.67, 34.57 ), 2511 => array( 'south', 31.73, 34.75 ),
+		2494 => array( 'south', 31.61, 34.77 ), 278 => array( 'south', 31.25, 34.79 ),
+	);
+	$out = array();
+	foreach ( $pts as $id => $p ) {
+		$post = get_post( $id );
+		if ( ! $post || 'publish' !== $post->post_status ) {
+			continue;
+		}
+		$name = preg_replace( '/^חברת ניקיון ב/u', '', get_the_title( $id ) );
+		$out[ $id ] = array(
+			'id'     => $id,
+			'name'   => $name,
+			'title'  => get_the_title( $id ),
+			'url'    => get_permalink( $id ),
+			'region' => $p[0],
+			'lat'    => $p[1],
+			'lng'    => $p[2],
+		);
+	}
+	return $out;
+}
+
+function cn_v2_regions() {
+	return array(
+		'north'  => 'חיפה והצפון',
+		'center' => 'מרכז והשרון',
+		'shfela' => 'השפלה',
+		'jlm'    => 'ירושלים והסביבה',
+		'south'  => 'אשדוד, אשקלון והדרום',
+	);
+}
+
+/** Before/after photos already on the site (one image: before on the right, after on the left). */
+function cn_v2_before_after() {
+	$ids = array( 2660, 1670, 1990, 2008, 2704 );
+	$out = array();
+	foreach ( $ids as $id ) {
+		$src = wp_get_attachment_url( $id );
+		if ( ! $src ) {
+			continue;
+		}
+		$alt   = get_post_meta( $id, '_wp_attachment_image_alt', true );
+		$out[] = array(
+			'src' => $src,
+			'alt' => $alt ? $alt : get_the_title( $id ),
+		);
+	}
+	return $out;
+}
+
+/** A before/after image used in this page's own content, if any. */
+function cn_v2_page_before_after( $content ) {
+	if ( preg_match( '/<img[^>]+src="([^"]*(?:%d7%9c%d7%a4%d7%a0%d7%99-%d7%95%d7%90%d7%97%d7%a8%d7%99|לפני-ואחרי|lifnei-aharei)[^"]*)"[^>]*>/iu', $content, $m ) ) {
+		$alt = preg_match( '/alt="([^"]*)"/u', $m[0], $a ) ? $a[1] : '';
+		return array( 'src' => $m[1], 'alt' => $alt );
+	}
+	return null;
+}
+
+/* ---------- Small view helpers ---------- */
+
+function cn_v2_svg( $name, $cls = '' ) {
+	$p = array(
+		'phone' => '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',
+		'wa'    => '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.63.8-.78.96-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33a.45.45 0 0 0-.02-.43c-.06-.12-.55-1.33-.76-1.82s-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.85 2.03 4.76 4.76 0 0 0 1 2.53 10.9 10.9 0 0 0 4.17 3.68c1.55.67 2.16.73 2.93.61a2.5 2.5 0 0 0 1.64-1.16 2 2 0 0 0 .14-1.16c-.06-.1-.22-.16-.47-.28z"/>',
+		'arrow' => '<path d="M14.7 6.3 9 12l5.7 5.7-1.4 1.4L6.2 12l7.1-7.1z"/>',
+		'check' => '<path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/>',
+		'pin'   => '<path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>',
+		'calc'  => '<path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v4h10V4zm0 6v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm-8 4v2h2v-2zm4 0v2h2v-2zm4 0v6h2v-6zm-8 4v2h2v-2zm4 0v2h2v-2z"/>',
+		'star'  => '<path d="m12 17.3 6.2 3.7-1.6-7 5.4-4.7-7.2-.6L12 2 9.2 8.7 2 9.3l5.4 4.7-1.6 7z"/>',
+		'shield'=> '<path d="M12 2 4 5v6c0 5.5 3.4 10.3 8 11.6 4.6-1.3 8-6.1 8-11.6V5zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4z"/>',
+		'clock' => '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.5 2.1-.8 1.3L11 13V7h2z"/>',
+		'team'  => '<path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .05 1.2.85 2 2 2 3.45V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/>',
+		'search'=> '<path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/>',
+		'menu'  => '<path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/>',
+		'close' => '<path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/>',
+		'van'   => '<path d="M3 5h11v3h4l3 4v5h-2a3 3 0 0 1-6 0H9a3 3 0 0 1-6 0H1V7a2 2 0 0 1 2-2zm13 5v3h3.5L17.6 10zM6 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm10 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>',
+		'spark' => '<path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/>',
+	);
+	if ( ! isset( $p[ $name ] ) ) {
+		return '';
+	}
+	return '<svg class="ic ' . esc_attr( $cls ) . '" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">' . $p[ $name ] . '</svg>';
+}
+
+/** Breadcrumb in the new style (same items and schema as before). */
+function cn_v2_breadcrumb() {
+	$items = cn_breadcrumb_items();
+	$last  = count( $items ) - 1;
+	echo '<nav class="bc" aria-label="פירורי לחם"><ol>';
+	foreach ( $items as $i => $it ) {
+		if ( $i === $last ) {
+			echo '<li aria-current="page">' . esc_html( $it[0] ) . '</li>';
+		} else {
+			echo '<li><a href="' . esc_url( $it[1] ) . '">' . esc_html( $it[0] ) . '</a></li>';
+		}
+	}
+	echo '</ol></nav>';
+}
+
+/** Call + WhatsApp buttons. */
+function cn_v2_ctas( $variant = '' ) {
+	echo '<div class="ctas ' . esc_attr( $variant ) . '">';
+	echo '<a class="btn btn--mint" href="tel:' . esc_attr( CN_PHONE_TEL ) . '">' . cn_v2_svg( 'phone' ) . '<span>' . esc_html( CN_PHONE ) . '</span></a>'; // phpcs:ignore
+	echo '<a class="btn btn--wa" href="' . esc_url( CN_WA_URL ) . '" target="_blank" rel="noopener">' . cn_v2_svg( 'wa' ) . '<span>וואטסאפ</span></a>'; // phpcs:ignore
+	echo '</div>';
+}
+
+/** Trust strip with real numbers only. */
+function cn_v2_trust() {
+	$r      = cn_reviews_data();
+	$rate   = rtrim( rtrim( number_format( (float) $r['rating'], 1, '.', '' ), '0' ), '.' );
+	$cities = count( cn_v2_cities() );
+	?>
+<ul class="trust">
+	<li><?php echo cn_v2_svg( 'star' ); // phpcs:ignore ?><div><b><?php echo esc_html( $rate ); ?> בגוגל</b><span>לפי <?php echo (int) $r['total']; ?> ביקורות</span></div></li>
+	<li><?php echo cn_v2_svg( 'shield' ); // phpcs:ignore ?><div><b>20 שנות ניסיון</b><span>אסף יחזקאל, בעלים ומנהל עבודה</span></div></li>
+	<li><?php echo cn_v2_svg( 'pin' ); // phpcs:ignore ?><div><b>פריסה ארצית</b><span>צוותים ב-<?php echo (int) $cities; ?> ערים</span></div></li>
+	<li><?php echo cn_v2_svg( 'team' ); // phpcs:ignore ?><div><b>צוות שלם עם ציוד</b><span>מגיעים עם כל הציוד והחומרים</span></div></li>
+</ul>
+	<?php
+}
+
+/** Before/after drag slider for one combined image (before = right half, after = left half). */
+function cn_v2_ba( $img, $cls = '' ) {
+	if ( ! $img ) {
+		return;
+	}
+	$src = esc_url( $img['src'] );
+	?>
+<figure class="ba <?php echo esc_attr( $cls ); ?>" style="--ba-img:url('<?php echo $src; // phpcs:ignore ?>')">
+	<div class="ba__stage">
+		<div class="ba__side ba__side--after" role="img" aria-label="<?php echo esc_attr( 'אחרי: ' . $img['alt'] ); ?>"></div>
+		<div class="ba__side ba__side--before" role="img" aria-label="<?php echo esc_attr( 'לפני: ' . $img['alt'] ); ?>"></div>
+		<span class="ba__handle" aria-hidden="true"><?php echo cn_v2_svg( 'arrow' ) . cn_v2_svg( 'arrow', 'flip' ); // phpcs:ignore ?></span>
+		<input class="ba__range" type="range" min="0" max="100" value="50" aria-label="הזיזו כדי להשוות לפני ואחרי">
+	</div>
+	<figcaption><?php echo esc_html( $img['alt'] ); ?></figcaption>
+</figure>
+	<?php
+}
+
+/** Price calculator, fed by the real price list. */
+function cn_v2_calc( $variant = '' ) {
+	$data = cn_v2_prices();
+	?>
+<form class="calc <?php echo esc_attr( $variant ); ?>" data-prices="<?php echo esc_attr( wp_json_encode( $data ) ); ?>" onsubmit="return false">
+	<div class="calc__head"><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?><div><span class="eyebrow">מחשבון מחיר</span><b>כמה זה יעלה?</b></div></div>
+	<div class="calc__grid">
+		<label>סוג השירות<select name="svc"><?php foreach ( $data as $k => $s ) : ?><option value="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $s['label'] ); ?></option><?php endforeach; ?></select></label>
+		<label class="calc__rooms">מספר חדרים<select name="rooms"><?php for ( $i = 1; $i <= 6; $i++ ) : ?><option value="<?php echo (int) $i; ?>"<?php selected( 3, $i ); ?>><?php echo 1 === $i ? 'חדר אחד' : (int) $i . ' חדרים'; ?></option><?php endfor; ?></select></label>
+		<label class="calc__floor" hidden>סוג הרצפה<select name="floor"><?php foreach ( $data['floor']['rows'] as $k => $r ) : ?><option><?php echo esc_html( $k ); ?></option><?php endforeach; ?></select></label>
+		<label class="calc__m2" hidden>שטח במ"ר<input name="m2" type="number" inputmode="numeric" min="5" max="2000" value="80"></label>
+		<label class="calc__biz" hidden>גודל העסק<select name="biz"><?php foreach ( $data['biz']['rows'] as $k => $r ) : ?><option><?php echo esc_html( $k ); ?></option><?php endforeach; ?></select></label>
+	</div>
+	<div class="calc__out" aria-live="polite"><span>הערכת מחיר</span><b class="calc__price">—</b><small>לפי המחירון באתר. המחיר הסופי נקבע אחרי שיחה קצרה.</small></div>
+	<a class="btn btn--wa btn--block calc__wa" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?><span>שלחו לנו בוואטסאפ וקבלו מחיר מדויק</span></a>
+</form>
+	<?php
+}
+
+/** Dark CTA band. */
+function cn_v2_cta_band( $title = 'רוצים מחיר מדויק? מדברים עם אסף' ) {
+	?>
+<section class="band">
+	<div class="wrap band__in">
+		<div><h2 class="band__t"><?php echo esc_html( $title ); ?></h2><p>מתקשרים או שולחים הודעה, מקבלים הצעת מחיר בלי התחייבות.</p></div>
+		<?php cn_v2_ctas( 'ctas--band' ); ?>
+	</div>
+</section>
+	<?php
+}
+
+/** Admin helper: the preview key, so the review link can be shared with Ariel. */
+add_action( 'wp_ajax_cn_v2_key', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( '', 403 );
+	}
+	wp_send_json( array( 'key' => cn_v2_key() ) );
+} );

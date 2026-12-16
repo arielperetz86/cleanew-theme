@@ -9,7 +9,7 @@ define( 'CN_VER', '1.0.0' );
 define( 'CN_DIR', get_template_directory() );
 
 require_once CN_DIR . '/BFI_Thumb.php';
-foreach ( array( 'fields', 'permalinks', 'redirects', 'seo', 'toc', 'forms', 'reviews', 'widgets', 'schema', 'performance', 'images', 'admin' ) as $cn_mod ) {
+foreach ( array( 'fields', 'permalinks', 'redirects', 'seo', 'toc', 'forms', 'reviews', 'widgets', 'schema', 'performance', 'images', 'admin', 'v2' ) as $cn_mod ) {
 	require_once CN_DIR . '/inc/' . $cn_mod . '.php';
 }
 
