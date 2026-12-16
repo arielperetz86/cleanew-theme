@@ -1,0 +1,289 @@
+[
+ {
+  "id": "wp_inactive_widgets",
+  "name": "וידג'טים לא פעילים",
+  "description": "",
+  "class": "",
+  "before_widget": "",
+  "after_widget": "",
+  "before_title": "",
+  "after_title": "",
+  "status": "inactive",
+  "widgets": [
+   "nav_menu-2",
+   "block-2",
+   "block-3",
+   "block-4",
+   "block-5",
+   "block-6"
+  ],
+  "_links": {
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars"
+    }
+   ],
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/wp_inactive_widgets",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH"
+      ]
+     }
+    }
+   ],
+   "wp:widget": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets?sidebar=wp_inactive_widgets"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "footer-menu-1",
+  "name": "Footer Menu 1",
+  "description": "Footer Menu 1",
+  "class": "",
+  "before_widget": "",
+  "after_widget": "",
+  "before_title": "<div id=\"footername\">",
+  "after_title": "</div>",
+  "status": "active",
+  "widgets": [
+   "nav_menu-5"
+  ],
+  "_links": {
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars"
+    }
+   ],
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/footer-menu-1",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH"
+      ]
+     }
+    }
+   ],
+   "wp:widget": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets?sidebar=footer-menu-1"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "footer-menu-2",
+  "name": "Footer Menu 2",
+  "description": "Footer Menu 2",
+  "class": "",
+  "before_widget": "",
+  "after_widget": "",
+  "before_title": "<div id=\"footername\">",
+  "after_title": "</div>",
+  "status": "active",
+  "widgets": [
+   "nav_menu-3"
+  ],
+  "_links": {
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars"
+    }
+   ],
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/footer-menu-2",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH"
+      ]
+     }
+    }
+   ],
+   "wp:widget": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets?sidebar=footer-menu-2"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "footer-menu-3",
+  "name": "Footer Menu 3",
+  "description": "Footer Menu 3",
+  "class": "",
+  "before_widget": "",
+  "after_widget": "",
+  "before_title": "<div id=\"footername\">",
+  "after_title": "</div>",
+  "status": "active",
+  "widgets": [
+   "nav_menu-4"
+  ],
+  "_links": {
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars"
+    }
+   ],
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/footer-menu-3",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH"
+      ]
+     }
+    }
+   ],
+   "wp:widget": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets?sidebar=footer-menu-3"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "footer-menu-4",
+  "name": "Footer Menu 4",
+  "description": "Footer Menu 4",
+  "class": "",
+  "before_widget": "",
+  "after_widget": "",
+  "before_title": "<div id=\"footername\">",
+  "after_title": "</div>",
+  "status": "active",
+  "widgets": [
+   "nav_menu-6"
+  ],
+  "_links": {
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars"
+    }
+   ],
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/footer-menu-4",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH"
+      ]
+     }
+    }
+   ],
+   "wp:widget": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets?sidebar=footer-menu-4"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "footer-menu-5",
+  "name": "Footer Menu 5",
+  "description": "Footer Menu 5",
+  "class": "",
+  "before_widget": "",
+  "after_widget": "",
+  "before_title": "<div id=\"footername\">",
+  "after_title": "</div>",
+  "status": "active",
+  "widgets": [
+   "nav_menu-7"
+  ],
+  "_links": {
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars"
+    }
+   ],
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/footer-menu-5",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH"
+      ]
+     }
+    }
+   ],
+   "wp:widget": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets?sidebar=footer-menu-5"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,591 @@
+[
+ {
+  "id": "nav_menu-2",
+  "id_base": "nav_menu",
+  "sidebar": "wp_inactive_widgets",
+  "rendered": "",
+  "rendered_form": "<p class=\"nav-menu-widget-no-menus-message\"  style=\"display:none\" >\n\t\t\tאין כאן <a href=\"https://cleanew.co.il/wp-admin/nav-menus.php\">תפריטים</a> שאפשר להשתמש בהם.\t\t</p>\n\t\t<div class=\"nav-menu-widget-form-controls\" >\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-2-title\">כותרת:</label>\n\t\t\t\t<input type=\"text\" class=\"widefat\" id=\"widget-nav_menu-2-title\" name=\"widget-nav_menu[2][title]\" value=\"חברת ניקיון\" />\n\t\t\t</p>\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-2-nav_menu\">תפריט:</label>\n\t\t\t\t<select id=\"widget-nav_menu-2-nav_menu\" name=\"widget-nav_menu[2][nav_menu]\">\n\t\t\t\t\t<option value=\"0\">&mdash; בחירה &mdash;</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"3\"  selected='selected'>\n\t\t\t\t\t\t\tFooter Menu 1\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"4\" >\n\t\t\t\t\t\t\tFooter Menu 2\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"5\" >\n\t\t\t\t\t\t\tFooter Menu 3\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"2\" >\n\t\t\t\t\t\t\tHeader Menu\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"6\" >\n\t\t\t\t\t\t\tפוטר 4\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"7\" >\n\t\t\t\t\t\t\tפוטר 5\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t</select>\n\t\t\t</p>\n\t\t\t\t\t</div>",
+  "instance": {
+   "encoded": "YToyOntzOjU6InRpdGxlIjtzOjIxOiLXl9eR16jXqiDXoNeZ16fXmdeV158iO3M6ODoibmF2X21lbnUiO2k6Mzt9",
+   "hash": "0d11b353dd01eb249aad15586ed728a0",
+   "raw": {
+    "title": "חברת ניקיון",
+    "nav_menu": 3
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets/nav_menu-2",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets"
+    }
+   ],
+   "about": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widget-types/nav_menu"
+    }
+   ],
+   "wp:sidebar": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/wp_inactive_widgets/"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "block-2",
+  "id_base": "block",
+  "sidebar": "wp_inactive_widgets",
+  "rendered": "",
+  "rendered_form": "<p>\n\t\t\t<label for=\"widget-block-2-content\">\n\t\t\t\tHTML של הבלוק:\t\t\t</label>\n\t\t\t<textarea id=\"widget-block-2-content\" name=\"widget-block[2][content]\" rows=\"6\" cols=\"50\" class=\"widefat code\">&lt;!-- wp:search /--&gt;</textarea>\n\t\t</p>",
+  "instance": {
+   "encoded": "YToxOntzOjc6ImNvbnRlbnQiO3M6MTk6IjwhLS0gd3A6c2VhcmNoIC8tLT4iO30=",
+   "hash": "a6db69b7e3ba147a26ccd6a50e64240b",
+   "raw": {
+    "content": "<!-- wp:search /-->"
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets/block-2",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets"
+    }
+   ],
+   "about": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widget-types/block"
+    }
+   ],
+   "wp:sidebar": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/wp_inactive_widgets/"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "block-3",
+  "id_base": "block",
+  "sidebar": "wp_inactive_widgets",
+  "rendered": "",
+  "rendered_form": "<p>\n\t\t\t<label for=\"widget-block-3-content\">\n\t\t\t\tHTML של הבלוק:\t\t\t</label>\n\t\t\t<textarea id=\"widget-block-3-content\" name=\"widget-block[3][content]\" rows=\"6\" cols=\"50\" class=\"widefat code\">&lt;!-- wp:group --&gt;&lt;div class=&quot;wp-block-group&quot;&gt;&lt;!-- wp:heading --&gt;&lt;h2&gt;Recent Posts&lt;/h2&gt;&lt;!-- /wp:heading --&gt;&lt;!-- wp:latest-posts /--&gt;&lt;/div&gt;&lt;!-- /wp:group --&gt;</textarea>\n\t\t</p>",
+  "instance": {
+   "encoded": "YToxOntzOjc6ImNvbnRlbnQiO3M6MTU0OiI8IS0tIHdwOmdyb3VwIC0tPjxkaXYgY2xhc3M9IndwLWJsb2NrLWdyb3VwIj48IS0tIHdwOmhlYWRpbmcgLS0+PGgyPlJlY2VudCBQb3N0czwvaDI+PCEtLSAvd3A6aGVhZGluZyAtLT48IS0tIHdwOmxhdGVzdC1wb3N0cyAvLS0+PC9kaXY+PCEtLSAvd3A6Z3JvdXAgLS0+Ijt9",
+   "hash": "996d9bda8f5e3c64494c11248843aedf",
+   "raw": {
+    "content": "<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Recent Posts</h2><!-- /wp:heading --><!-- wp:latest-posts /--></div><!-- /wp:group -->"
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets/block-3",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets"
+    }
+   ],
+   "about": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widget-types/block"
+    }
+   ],
+   "wp:sidebar": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/wp_inactive_widgets/"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "block-4",
+  "id_base": "block",
+  "sidebar": "wp_inactive_widgets",
+  "rendered": "",
+  "rendered_form": "<p>\n\t\t\t<label for=\"widget-block-4-content\">\n\t\t\t\tHTML של הבלוק:\t\t\t</label>\n\t\t\t<textarea id=\"widget-block-4-content\" name=\"widget-block[4][content]\" rows=\"6\" cols=\"50\" class=\"widefat code\">&lt;!-- wp:group --&gt;&lt;div class=&quot;wp-block-group&quot;&gt;&lt;!-- wp:heading --&gt;&lt;h2&gt;Recent Comments&lt;/h2&gt;&lt;!-- /wp:heading --&gt;&lt;!-- wp:latest-comments {&quot;displayAvatar&quot;:false,&quot;displayDate&quot;:false,&quot;displayExcerpt&quot;:false} /--&gt;&lt;/div&gt;&lt;!-- /wp:group --&gt;</textarea>\n\t\t</p>",
+  "instance": {
+   "encoded": "YToxOntzOjc6ImNvbnRlbnQiO3M6MjI3OiI8IS0tIHdwOmdyb3VwIC0tPjxkaXYgY2xhc3M9IndwLWJsb2NrLWdyb3VwIj48IS0tIHdwOmhlYWRpbmcgLS0+PGgyPlJlY2VudCBDb21tZW50czwvaDI+PCEtLSAvd3A6aGVhZGluZyAtLT48IS0tIHdwOmxhdGVzdC1jb21tZW50cyB7ImRpc3BsYXlBdmF0YXIiOmZhbHNlLCJkaXNwbGF5RGF0ZSI6ZmFsc2UsImRpc3BsYXlFeGNlcnB0IjpmYWxzZX0gLy0tPjwvZGl2PjwhLS0gL3dwOmdyb3VwIC0tPiI7fQ==",
+   "hash": "5dffcd6abdacd3023fcd73c1b8508663",
+   "raw": {
+    "content": "<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Recent Comments</h2><!-- /wp:heading --><!-- wp:latest-comments {\"displayAvatar\":false,\"displayDate\":false,\"displayExcerpt\":false} /--></div><!-- /wp:group -->"
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets/block-4",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets"
+    }
+   ],
+   "about": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widget-types/block"
+    }
+   ],
+   "wp:sidebar": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/wp_inactive_widgets/"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "block-5",
+  "id_base": "block",
+  "sidebar": "wp_inactive_widgets",
+  "rendered": "",
+  "rendered_form": "<p>\n\t\t\t<label for=\"widget-block-5-content\">\n\t\t\t\tHTML של הבלוק:\t\t\t</label>\n\t\t\t<textarea id=\"widget-block-5-content\" name=\"widget-block[5][content]\" rows=\"6\" cols=\"50\" class=\"widefat code\">&lt;!-- wp:group --&gt;&lt;div class=&quot;wp-block-group&quot;&gt;&lt;!-- wp:heading --&gt;&lt;h2&gt;Archives&lt;/h2&gt;&lt;!-- /wp:heading --&gt;&lt;!-- wp:archives /--&gt;&lt;/div&gt;&lt;!-- /wp:group --&gt;</textarea>\n\t\t</p>",
+  "instance": {
+   "encoded": "YToxOntzOjc6ImNvbnRlbnQiO3M6MTQ2OiI8IS0tIHdwOmdyb3VwIC0tPjxkaXYgY2xhc3M9IndwLWJsb2NrLWdyb3VwIj48IS0tIHdwOmhlYWRpbmcgLS0+PGgyPkFyY2hpdmVzPC9oMj48IS0tIC93cDpoZWFkaW5nIC0tPjwhLS0gd3A6YXJjaGl2ZXMgLy0tPjwvZGl2PjwhLS0gL3dwOmdyb3VwIC0tPiI7fQ==",
+   "hash": "28a6dc4d12c3a6642cf59f95b55f0691",
+   "raw": {
+    "content": "<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Archives</h2><!-- /wp:heading --><!-- wp:archives /--></div><!-- /wp:group -->"
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets/block-5",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets"
+    }
+   ],
+   "about": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widget-types/block"
+    }
+   ],
+   "wp:sidebar": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/wp_inactive_widgets/"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "block-6",
+  "id_base": "block",
+  "sidebar": "wp_inactive_widgets",
+  "rendered": "",
+  "rendered_form": "<p>\n\t\t\t<label for=\"widget-block-6-content\">\n\t\t\t\tHTML של הבלוק:\t\t\t</label>\n\t\t\t<textarea id=\"widget-block-6-content\" name=\"widget-block[6][content]\" rows=\"6\" cols=\"50\" class=\"widefat code\">&lt;!-- wp:group --&gt;&lt;div class=&quot;wp-block-group&quot;&gt;&lt;!-- wp:heading --&gt;&lt;h2&gt;Categories&lt;/h2&gt;&lt;!-- /wp:heading --&gt;&lt;!-- wp:categories /--&gt;&lt;/div&gt;&lt;!-- /wp:group --&gt;</textarea>\n\t\t</p>",
+  "instance": {
+   "encoded": "YToxOntzOjc6ImNvbnRlbnQiO3M6MTUwOiI8IS0tIHdwOmdyb3VwIC0tPjxkaXYgY2xhc3M9IndwLWJsb2NrLWdyb3VwIj48IS0tIHdwOmhlYWRpbmcgLS0+PGgyPkNhdGVnb3JpZXM8L2gyPjwhLS0gL3dwOmhlYWRpbmcgLS0+PCEtLSB3cDpjYXRlZ29yaWVzIC8tLT48L2Rpdj48IS0tIC93cDpncm91cCAtLT4iO30=",
+   "hash": "3009a23260b14209e9ee77b64cfda06c",
+   "raw": {
+    "content": "<!-- wp:group --><div class=\"wp-block-group\"><!-- wp:heading --><h2>Categories</h2><!-- /wp:heading --><!-- wp:categories /--></div><!-- /wp:group -->"
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets/block-6",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets"
+    }
+   ],
+   "about": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widget-types/block"
+    }
+   ],
+   "wp:sidebar": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/wp_inactive_widgets/"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "nav_menu-5",
+  "id_base": "nav_menu",
+  "sidebar": "footer-menu-1",
+  "rendered": "<div id=\"footername\"><a href = https://cleanew.co.il/>חברת ניקיון</a></div><div class=\"menu-footer-menu-1-container\"><ul id=\"menu-footer-menu-1\" class=\"menu\"><li id=\"menu-item-53\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-53\"><a href=\"https://cleanew.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/\">אודות</a></li>\n<li id=\"menu-item-56\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-56\"><a href=\"https://cleanew.co.il/%d7%90%d7%96%d7%95%d7%a8%d7%99%d7%9d/\">אזורי שירות</a></li>\n<li id=\"menu-item-51\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-51\"><a href=\"https://cleanew.co.il/%d7%94%d7%9e%d7%9c%d7%a6%d7%94/\">המלצות</a></li>\n<li id=\"menu-item-54\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-54\"><a href=\"https://cleanew.co.il/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F/\">מחירון ניקיון</a></li>\n<li id=\"menu-item-667\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-667\"><a href=\"https://cleanew.co.il/%d7%a0%d7%99%d7%a7%d7%99%d7%95%d7%9f-%d7%9e%d7%91%d7%a0%d7%99%d7%9d/\">ניקיון מבנים</a></li>\n<li id=\"menu-item-669\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-669\"><a href=\"https://cleanew.co.il/%D7%9C%D7%99%D7%98%D7%95%D7%A9-%D7%A9%D7%99%D7%A9/\">ליטוש שיש</a></li>\n<li id=\"menu-item-823\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-823\"><a href=\"https://cleanew.co.il/%D7%9C%D7%99%D7%98%D7%95%D7%A9-%D7%9E%D7%A8%D7%A6%D7%A4%D7%95%D7%AA/\">ליטוש רצפה</a></li>\n<li id=\"menu-item-2745\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-2745\"><a href=\"https://cleanew.co.il/%d0%ba%d0%bb%d0%b8%d0%bd%d0%b8%d0%bd%d0%b3-%d0%b2-%d0%b8%d0%b7%d1%80%d0%b0%d0%b8%d0%bb%d0%b5/\">Клининг в Израиле</a></li>\n<li id=\"menu-item-55\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-55\"><a href=\"https://cleanew.co.il/%d7%a9%d7%99%d7%a8%d7%95%d7%aa%d7%99%d7%9d-%d7%a0%d7%95%d7%a1%d7%a4%d7%99%d7%9d/\">שירותים נוספים</a></li>\n<li id=\"menu-item-52\" class=\"menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-52\"><a href=\"https://cleanew.co.il/%d7%91%d7%9c%d7%95%d7%92/\">בלוג</a></li>\n<li id=\"menu-item-1775\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1775\"><a href=\"https://cleanew.co.il/%d7%94%d7%a6%d7%94%d7%a8%d7%aa-%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa/\">הצהרת נגישות</a></li>\n<li id=\"menu-item-1957\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1957\"><a href=\"https://cleanew.co.il/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9/\">תנאי שימוש</a></li>\n<li id=\"menu-item-1955\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1955\"><a href=\"https://cleanew.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%a4%d7%a8%d7%98%d7%99%d7%95%d7%aa/\">מדיניות פרטיות</a></li>\n<li id=\"menu-item-670\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-670\"><a href=\"https://cleanew.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/\">צור קשר</a></li>\n</ul></div>",
+  "rendered_form": "<p class=\"nav-menu-widget-no-menus-message\"  style=\"display:none\" >\n\t\t\tאין כאן <a href=\"https://cleanew.co.il/wp-admin/nav-menus.php\">תפריטים</a> שאפשר להשתמש בהם.\t\t</p>\n\t\t<div class=\"nav-menu-widget-form-controls\" >\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-5-title\">כותרת:</label>\n\t\t\t\t<input type=\"text\" class=\"widefat\" id=\"widget-nav_menu-5-title\" name=\"widget-nav_menu[5][title]\" value=\"[link href = https://cleanew.co.il/]חברת ניקיון[/link]\" />\n\t\t\t</p>\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-5-nav_menu\">תפריט:</label>\n\t\t\t\t<select id=\"widget-nav_menu-5-nav_menu\" name=\"widget-nav_menu[5][nav_menu]\">\n\t\t\t\t\t<option value=\"0\">&mdash; בחירה &mdash;</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"3\"  selected='selected'>\n\t\t\t\t\t\t\tFooter Menu 1\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"4\" >\n\t\t\t\t\t\t\tFooter Menu 2\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"5\" >\n\t\t\t\t\t\t\tFooter Menu 3\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"2\" >\n\t\t\t\t\t\t\tHeader Menu\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"6\" >\n\t\t\t\t\t\t\tפוטר 4\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"7\" >\n\t\t\t\t\t\t\tפוטר 5\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t</select>\n\t\t\t</p>\n\t\t\t\t\t</div>",
+  "instance": {
+   "encoded": "YToyOntzOjU6InRpdGxlIjtzOjY0OiJbbGluayBocmVmID0gaHR0cHM6Ly9jbGVhbmV3LmNvLmlsL13Xl9eR16jXqiDXoNeZ16fXmdeV159bL2xpbmtdIjtzOjg6Im5hdl9tZW51IjtpOjM7fQ==",
+   "hash": "c5cee77b3ec825e9cd966a016afd68a6",
+   "raw": {
+    "title": "[link href = https://cleanew.co.il/]חברת ניקיון[/link]",
+    "nav_menu": 3
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets/nav_menu-5",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets"
+    }
+   ],
+   "about": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widget-types/nav_menu"
+    }
+   ],
+   "wp:sidebar": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/footer-menu-1/"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "nav_menu-3",
+  "id_base": "nav_menu",
+  "sidebar": "footer-menu-2",
+  "rendered": "<div id=\"footername\"><a href = https://cleanew.co.il/אזורים>אזורי שירות</a></div><div class=\"menu-footer-menu-2-container\"><ul id=\"menu-footer-menu-2\" class=\"menu\"><li id=\"menu-item-658\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-658\"><a href=\"https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%91%D7%90%D7%A8-%D7%A9%D7%91%D7%A2/\">חברת ניקיון בבאר שבע</a></li>\n<li id=\"menu-item-659\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-659\"><a href=\"https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94/\">חברת ניקיון בהרצליה</a></li>\n<li id=\"menu-item-660\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-660\"><a href=\"https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%97%D7%99%D7%A4%D7%94/\">חברת ניקיון בחיפה</a></li>\n<li id=\"menu-item-661\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-661\"><a href=\"https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D/\">חברת ניקיון בירושלים</a></li>\n<li id=\"menu-item-662\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-662\"><a href=\"https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%9B%D7%A4%D7%A8-%D7%A1%D7%91%D7%90/\">חברת ניקיון בכפר סבא</a></li>\n<li id=\"menu-item-663\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-663\"><a href=\"https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A0%D7%AA%D7%A0%D7%99%D7%94/\">חברת ניקיון בנתניה</a></li>\n<li id=\"menu-item-664\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-664\"><a href=\"https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%9C%D7%A6%D7%99%D7%95%D7%9F/\">חברת ניקיון בראשון לציון</a></li>\n<li id=\"menu-item-665\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-665\"><a href=\"https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A8%D7%9E%D7%AA-%D7%92%D7%9F/\">חברת ניקיון ברמת גן</a></li>\n<li id=\"menu-item-666\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-666\"><a href=\"https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A8%D7%A2%D7%A0%D7%A0%D7%94/\">חברת ניקיון ברעננה</a></li>\n<li id=\"menu-item-1045\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1045\"><a href=\"https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91/\">חברת ניקיון בתל אביב</a></li>\n</ul></div>",
+  "rendered_form": "<p class=\"nav-menu-widget-no-menus-message\"  style=\"display:none\" >\n\t\t\tאין כאן <a href=\"https://cleanew.co.il/wp-admin/nav-menus.php\">תפריטים</a> שאפשר להשתמש בהם.\t\t</p>\n\t\t<div class=\"nav-menu-widget-form-controls\" >\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-3-title\">כותרת:</label>\n\t\t\t\t<input type=\"text\" class=\"widefat\" id=\"widget-nav_menu-3-title\" name=\"widget-nav_menu[3][title]\" value=\"[link href = https://cleanew.co.il/אזורים]אזורי שירות[/link]\" />\n\t\t\t</p>\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-3-nav_menu\">תפריט:</label>\n\t\t\t\t<select id=\"widget-nav_menu-3-nav_menu\" name=\"widget-nav_menu[3][nav_menu]\">\n\t\t\t\t\t<option value=\"0\">&mdash; בחירה &mdash;</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"3\" >\n\t\t\t\t\t\t\tFooter Menu 1\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"4\"  selected='selected'>\n\t\t\t\t\t\t\tFooter Menu 2\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"5\" >\n\t\t\t\t\t\t\tFooter Menu 3\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"2\" >\n\t\t\t\t\t\t\tHeader Menu\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"6\" >\n\t\t\t\t\t\t\tפוטר 4\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"7\" >\n\t\t\t\t\t\t\tפוטר 5\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t</select>\n\t\t\t</p>\n\t\t\t\t\t</div>",
+  "instance": {
+   "encoded": "YToyOntzOjU6InRpdGxlIjtzOjc2OiJbbGluayBocmVmID0gaHR0cHM6Ly9jbGVhbmV3LmNvLmlsL9eQ15bXldeo15nXnV3XkNeW15XXqNeZINep15nXqNeV16pbL2xpbmtdIjtzOjg6Im5hdl9tZW51IjtpOjQ7fQ==",
+   "hash": "fd69da5acdebbb945ba77f2efe5f8e03",
+   "raw": {
+    "title": "[link href = https://cleanew.co.il/אזורים]אזורי שירות[/link]",
+    "nav_menu": 4
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets/nav_menu-3",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets"
+    }
+   ],
+   "about": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widget-types/nav_menu"
+    }
+   ],
+   "wp:sidebar": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/footer-menu-2/"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "nav_menu-4",
+  "id_base": "nav_menu",
+  "sidebar": "footer-menu-3",
+  "rendered": "<div id=\"footername\"><a href = https://cleanew.co.il/פוליש-לרצפה/>פוליש לרצפה</a></div><div class=\"menu-footer-menu-3-container\"><ul id=\"menu-footer-menu-3\" class=\"menu\"><li id=\"menu-item-1246\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1246\"><a href=\"https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%90%D7%A7%D7%A8%D7%99%D7%9C%D7%99/\">פוליש אקרילי</a></li>\n<li id=\"menu-item-1247\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1247\"><a href=\"https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%99%D7%94%D7%9C%D7%95%D7%9D/\">פוליש יהלום</a></li>\n<li id=\"menu-item-1248\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1248\"><a href=\"https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%A7%D7%A8%D7%99%D7%A1%D7%98%D7%9C/\">פוליש קריסטל</a></li>\n<li id=\"menu-item-1249\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1249\"><a href=\"https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%95%D7%95%D7%A7%D7%A1-%D7%9C%D7%A8%D7%A6%D7%A4%D7%94/\">פוליש ווקס לרצפה</a></li>\n<li id=\"menu-item-1250\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1250\"><a href=\"https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%91%D7%98%D7%95%D7%9F/\">פוליש לבטון</a></li>\n<li id=\"menu-item-1251\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1251\"><a href=\"https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%91%D7%99%D7%AA/\">פוליש לבית</a></li>\n<li id=\"menu-item-1252\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1252\"><a href=\"https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%91%D7%A0%D7%99%D7%99%D7%9F/\">פוליש לבניין</a></li>\n<li id=\"menu-item-1253\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1253\"><a href=\"https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%9E%D7%93%D7%A8%D7%92%D7%95%D7%AA/\">פוליש למדרגות</a></li>\n<li id=\"menu-item-1254\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1254\"><a href=\"https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%9E%D7%A9%D7%A8%D7%93%D7%99%D7%9D/\">פוליש למשרדים</a></li>\n<li id=\"menu-item-1255\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1255\"><a href=\"https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%A4%D7%A8%D7%A7%D7%98/\">פוליש לפרקט</a></li>\n<li id=\"menu-item-1256\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1256\"><a href=\"https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%A9%D7%99%D7%A9/\">פוליש לשיש</a></li>\n<li id=\"menu-item-1257\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-1257\"><a href=\"https://cleanew.co.il/%D7%A7%D7%A8%D7%A6%D7%95%D7%A3-%D7%A8%D7%A6%D7%A4%D7%94/\">קרצוף רצפה</a></li>\n</ul></div>",
+  "rendered_form": "<p class=\"nav-menu-widget-no-menus-message\"  style=\"display:none\" >\n\t\t\tאין כאן <a href=\"https://cleanew.co.il/wp-admin/nav-menus.php\">תפריטים</a> שאפשר להשתמש בהם.\t\t</p>\n\t\t<div class=\"nav-menu-widget-form-controls\" >\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-4-title\">כותרת:</label>\n\t\t\t\t<input type=\"text\" class=\"widefat\" id=\"widget-nav_menu-4-title\" name=\"widget-nav_menu[4][title]\" value=\"[link href = https://cleanew.co.il/פוליש-לרצפה/]פוליש לרצפה[/link]\" />\n\t\t\t</p>\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-4-nav_menu\">תפריט:</label>\n\t\t\t\t<select id=\"widget-nav_menu-4-nav_menu\" name=\"widget-nav_menu[4][nav_menu]\">\n\t\t\t\t\t<option value=\"0\">&mdash; בחירה &mdash;</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"3\" >\n\t\t\t\t\t\t\tFooter Menu 1\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"4\" >\n\t\t\t\t\t\t\tFooter Menu 2\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"5\"  selected='selected'>\n\t\t\t\t\t\t\tFooter Menu 3\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"2\" >\n\t\t\t\t\t\t\tHeader Menu\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"6\" >\n\t\t\t\t\t\t\tפוטר 4\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"7\" >\n\t\t\t\t\t\t\tפוטר 5\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t</select>\n\t\t\t</p>\n\t\t\t\t\t</div>",
+  "instance": {
+   "encoded": "YToyOntzOjU6InRpdGxlIjtzOjg2OiJbbGluayBocmVmID0gaHR0cHM6Ly9jbGVhbmV3LmNvLmlsL9ek15XXnNeZ16kt15zXqNem16TXlC9d16TXldec15nXqSDXnNeo16bXpNeUWy9saW5rXSI7czo4OiJuYXZfbWVudSI7aTo1O30=",
+   "hash": "864863a431153b3236f3049949675388",
+   "raw": {
+    "title": "[link href = https://cleanew.co.il/פוליש-לרצפה/]פוליש לרצפה[/link]",
+    "nav_menu": 5
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets/nav_menu-4",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets"
+    }
+   ],
+   "about": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widget-types/nav_menu"
+    }
+   ],
+   "wp:sidebar": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/footer-menu-3/"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "nav_menu-6",
+  "id_base": "nav_menu",
+  "sidebar": "footer-menu-4",
+  "rendered": "<div id=\"footername\"><a href = https://cleanew.co.il/ניקיון-דירות/>ניקיון דירות</a></div><div class=\"menu-%d7%a4%d7%95%d7%98%d7%a8-4-container\"><ul id=\"menu-%d7%a4%d7%95%d7%98%d7%a8-4\" class=\"menu\"><li id=\"menu-item-734\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-734\"><a href=\"https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%AA%D7%99%D7%9D/\">ניקיון בתים</a></li>\n<li id=\"menu-item-735\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-735\"><a href=\"https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%90%D7%97%D7%A8%D7%99-%D7%A9%D7%99%D7%A4%D7%95%D7%A5/\">ניקיון אחרי שיפוץ</a></li>\n<li id=\"menu-item-736\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-736\"><a href=\"https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%97%D7%93%D7%A9%D7%94/\">ניקיון דירה חדשה</a></li>\n<li id=\"menu-item-737\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-737\"><a href=\"https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%9C%D7%A4%D7%A0%D7%99-%D7%9B%D7%A0%D7%99%D7%A1%D7%94/\">ניקיון דירה לפני כניסה</a></li>\n<li id=\"menu-item-738\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-738\"><a href=\"https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%A8%D7%99%D7%A7%D7%94/\">ניקיון דירה ריקה</a></li>\n<li id=\"menu-item-739\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-739\"><a href=\"https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%A9%D7%9B%D7%95%D7%A8%D7%94/\">ניקיון דירה שכורה</a></li>\n</ul></div>",
+  "rendered_form": "<p class=\"nav-menu-widget-no-menus-message\"  style=\"display:none\" >\n\t\t\tאין כאן <a href=\"https://cleanew.co.il/wp-admin/nav-menus.php\">תפריטים</a> שאפשר להשתמש בהם.\t\t</p>\n\t\t<div class=\"nav-menu-widget-form-controls\" >\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-6-title\">כותרת:</label>\n\t\t\t\t<input type=\"text\" class=\"widefat\" id=\"widget-nav_menu-6-title\" name=\"widget-nav_menu[6][title]\" value=\"[link href = https://cleanew.co.il/ניקיון-דירות/]ניקיון דירות[/link]\" />\n\t\t\t</p>\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-6-nav_menu\">תפריט:</label>\n\t\t\t\t<select id=\"widget-nav_menu-6-nav_menu\" name=\"widget-nav_menu[6][nav_menu]\">\n\t\t\t\t\t<option value=\"0\">&mdash; בחירה &mdash;</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"3\" >\n\t\t\t\t\t\t\tFooter Menu 1\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"4\" >\n\t\t\t\t\t\t\tFooter Menu 2\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"5\" >\n\t\t\t\t\t\t\tFooter Menu 3\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"2\" >\n\t\t\t\t\t\t\tHeader Menu\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"6\"  selected='selected'>\n\t\t\t\t\t\t\tפוטר 4\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"7\" >\n\t\t\t\t\t\t\tפוטר 5\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t</select>\n\t\t\t</p>\n\t\t\t\t\t</div>",
+  "instance": {
+   "encoded": "YToyOntzOjU6InRpdGxlIjtzOjkwOiJbbGluayBocmVmID0gaHR0cHM6Ly9jbGVhbmV3LmNvLmlsL9eg15nXp9eZ15XXny3Xk9eZ16jXldeqL13XoNeZ16fXmdeV158g15PXmdeo15XXqlsvbGlua10iO3M6ODoibmF2X21lbnUiO2k6Njt9",
+   "hash": "e45ef57cf675669ae6bd0c248bff0948",
+   "raw": {
+    "title": "[link href = https://cleanew.co.il/ניקיון-דירות/]ניקיון דירות[/link]",
+    "nav_menu": 6
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets/nav_menu-6",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets"
+    }
+   ],
+   "about": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widget-types/nav_menu"
+    }
+   ],
+   "wp:sidebar": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/footer-menu-4/"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "nav_menu-7",
+  "id_base": "nav_menu",
+  "sidebar": "footer-menu-5",
+  "rendered": "<div id=\"footername\"><a href = https://cleanew.co.il/שירותים-נוספים/>שירותים נוספים</a></div><div class=\"menu-%d7%a4%d7%95%d7%98%d7%a8-5-container\"><ul id=\"menu-%d7%a4%d7%95%d7%98%d7%a8-5\" class=\"menu\"><li id=\"menu-item-730\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-730\"><a href=\"https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%97%D7%93%D7%A8%D7%99-%D7%9E%D7%93%D7%A8%D7%92%D7%95%D7%AA/\">ניקיון חדרי מדרגות</a></li>\n<li id=\"menu-item-731\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-731\"><a href=\"https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%95%D7%99-%D7%91%D7%A1%D7%A0%D7%A4%D7%9C%D7%99%D7%A0%D7%92/\">ניקוי בסנפלינג</a></li>\n<li id=\"menu-item-732\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-732\"><a href=\"https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%95%D7%99-%D7%9E%D7%A7%D7%9C%D7%98%D7%99%D7%9D/\">ניקוי מקלטים</a></li>\n<li id=\"menu-item-733\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-733\"><a href=\"https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%95%D7%99-%D7%A4%D7%90%D7%A0%D7%9C%D7%99%D7%9D/\">ניקוי פאנלים</a></li>\n<li id=\"menu-item-740\" class=\"menu-item menu-item-type-post_type menu-item-object-page menu-item-740\"><a href=\"https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%9E%D7%A1%D7%A2%D7%93%D7%95%D7%AA/\">ניקיון מסעדות</a></li>\n</ul></div>",
+  "rendered_form": "<p class=\"nav-menu-widget-no-menus-message\"  style=\"display:none\" >\n\t\t\tאין כאן <a href=\"https://cleanew.co.il/wp-admin/nav-menus.php\">תפריטים</a> שאפשר להשתמש בהם.\t\t</p>\n\t\t<div class=\"nav-menu-widget-form-controls\" >\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-7-title\">כותרת:</label>\n\t\t\t\t<input type=\"text\" class=\"widefat\" id=\"widget-nav_menu-7-title\" name=\"widget-nav_menu[7][title]\" value=\"[link href = https://cleanew.co.il/שירותים-נוספים/]שירותים נוספים[/link]\" />\n\t\t\t</p>\n\t\t\t<p>\n\t\t\t\t<label for=\"widget-nav_menu-7-nav_menu\">תפריט:</label>\n\t\t\t\t<select id=\"widget-nav_menu-7-nav_menu\" name=\"widget-nav_menu[7][nav_menu]\">\n\t\t\t\t\t<option value=\"0\">&mdash; בחירה &mdash;</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"3\" >\n\t\t\t\t\t\t\tFooter Menu 1\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"4\" >\n\t\t\t\t\t\t\tFooter Menu 2\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"5\" >\n\t\t\t\t\t\t\tFooter Menu 3\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"2\" >\n\t\t\t\t\t\t\tHeader Menu\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"6\" >\n\t\t\t\t\t\t\tפוטר 4\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t\t\t<option value=\"7\"  selected='selected'>\n\t\t\t\t\t\t\tפוטר 5\t\t\t\t\t\t</option>\n\t\t\t\t\t\t\t\t\t</select>\n\t\t\t</p>\n\t\t\t\t\t</div>",
+  "instance": {
+   "encoded": "YToyOntzOjU6InRpdGxlIjtzOjk4OiJbbGluayBocmVmID0gaHR0cHM6Ly9jbGVhbmV3LmNvLmlsL9ep15nXqNeV16rXmdedLdeg15XXodek15nXnS9d16nXmdeo15XXqteZ150g16DXldeh16TXmdedWy9saW5rXSI7czo4OiJuYXZfbWVudSI7aTo3O30=",
+   "hash": "e7472acf2e15ac2eb1b55ce1e98556dd",
+   "raw": {
+    "title": "[link href = https://cleanew.co.il/שירותים-נוספים/]שירותים נוספים[/link]",
+    "nav_menu": 7
+   }
+  },
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets/nav_menu-7",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widgets"
+    }
+   ],
+   "about": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/widget-types/nav_menu"
+    }
+   ],
+   "wp:sidebar": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/sidebars/footer-menu-5/"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

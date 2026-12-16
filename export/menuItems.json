@@ -1,0 +1,9702 @@
+[
+ {
+  "id": 734,
+  "title": {
+   "raw": "ניקיון בתים",
+   "rendered": "ניקיון בתים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%AA%D7%99%D7%9D/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 497,
+  "parent": 0,
+  "menu_order": 1,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 6,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/734",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=734"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/497"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/734"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/734"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/734"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/734"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 53,
+  "title": {
+   "raw": "אודות",
+   "rendered": "אודות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 30,
+  "parent": 0,
+  "menu_order": 1,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/53",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=53"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/30"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/53"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/53"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/53"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/53"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 658,
+  "title": {
+   "raw": "חברת ניקיון בבאר שבע",
+   "rendered": "חברת ניקיון בבאר שבע"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%91%D7%90%D7%A8-%D7%A9%D7%91%D7%A2/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 278,
+  "parent": 0,
+  "menu_order": 1,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 4,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/658",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=658"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/278"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/658"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/658"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/658"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/658"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 730,
+  "title": {
+   "raw": "ניקיון חדרי מדרגות",
+   "rendered": "ניקיון חדרי מדרגות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%97%D7%93%D7%A8%D7%99-%D7%9E%D7%93%D7%A8%D7%92%D7%95%D7%AA/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 719,
+  "parent": 0,
+  "menu_order": 1,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 7,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/730",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=730"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/719"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/730"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/730"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/730"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/730"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 36,
+  "title": {
+   "raw": "דף ראשי",
+   "rendered": "דף ראשי"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 2,
+  "parent": 0,
+  "menu_order": 1,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/36",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=36"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/2"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/36"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/36"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/36"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/36"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1246,
+  "title": {
+   "raw": "פוליש אקרילי",
+   "rendered": "פוליש אקרילי"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%90%D7%A7%D7%A8%D7%99%D7%9C%D7%99/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 855,
+  "parent": 0,
+  "menu_order": 1,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1246",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1246"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/855"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1246"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1246"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1246"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1246"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2746,
+  "title": {
+   "raw": "Клининг в Израиле",
+   "rendered": "Клининг в Израиле"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d0%ba%d0%bb%d0%b8%d0%bd%d0%b8%d0%bd%d0%b3-%d0%b2-%d0%b8%d0%b7%d1%80%d0%b0%d0%b8%d0%bb%d0%b5/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 2733,
+  "parent": 36,
+  "menu_order": 2,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/2746",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=2746"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/2733"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/2746"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/2746"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/2746"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/2746"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 731,
+  "title": {
+   "raw": "ניקוי בסנפלינג",
+   "rendered": "ניקוי בסנפלינג"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%95%D7%99-%D7%91%D7%A1%D7%A0%D7%A4%D7%9C%D7%99%D7%A0%D7%92/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 501,
+  "parent": 0,
+  "menu_order": 2,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 7,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/731",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=731"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/501"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/731"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/731"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/731"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/731"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 659,
+  "title": {
+   "raw": "חברת ניקיון בהרצליה",
+   "rendered": "חברת ניקיון בהרצליה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 287,
+  "parent": 0,
+  "menu_order": 2,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 4,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/659",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=659"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/287"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/659"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/659"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/659"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/659"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 735,
+  "title": {
+   "raw": "ניקיון אחרי שיפוץ",
+   "rendered": "ניקיון אחרי שיפוץ"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%90%D7%97%D7%A8%D7%99-%D7%A9%D7%99%D7%A4%D7%95%D7%A5/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 231,
+  "parent": 0,
+  "menu_order": 2,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 6,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/735",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=735"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/231"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/735"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/735"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/735"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/735"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 56,
+  "title": {
+   "raw": "אזורי שירות",
+   "rendered": "אזורי שירות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%90%d7%96%d7%95%d7%a8%d7%99%d7%9d/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 23,
+  "parent": 0,
+  "menu_order": 2,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/56",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=56"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/23"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/56"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/56"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/56"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/56"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1247,
+  "title": {
+   "raw": "פוליש יהלום",
+   "rendered": "פוליש יהלום"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%99%D7%94%D7%9C%D7%95%D7%9D/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 382,
+  "parent": 0,
+  "menu_order": 2,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1247",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1247"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/382"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1247"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1247"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1247"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1247"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1248,
+  "title": {
+   "raw": "פוליש קריסטל",
+   "rendered": "פוליש קריסטל"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%A7%D7%A8%D7%99%D7%A1%D7%98%D7%9C/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1087,
+  "parent": 0,
+  "menu_order": 3,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1248",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1248"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1087"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1248"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1248"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1248"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1248"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 51,
+  "title": {
+   "raw": "המלצות",
+   "rendered": "המלצות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%94%d7%9e%d7%9c%d7%a6%d7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 34,
+  "parent": 0,
+  "menu_order": 3,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/51",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=51"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/34"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/51"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/51"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/51"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/51"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 37,
+  "title": {
+   "raw": "אודות",
+   "rendered": "אודות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%90%d7%95%d7%93%d7%95%d7%aa/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 30,
+  "parent": 0,
+  "menu_order": 3,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/37",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=37"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/30"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/37"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/37"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/37"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/37"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 736,
+  "title": {
+   "raw": "ניקיון דירה חדשה",
+   "rendered": "ניקיון דירה חדשה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%97%D7%93%D7%A9%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 223,
+  "parent": 0,
+  "menu_order": 3,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 6,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/736",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=736"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/223"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/736"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/736"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/736"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/736"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 732,
+  "title": {
+   "raw": "ניקוי מקלטים",
+   "rendered": "ניקוי מקלטים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%95%D7%99-%D7%9E%D7%A7%D7%9C%D7%98%D7%99%D7%9D/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 510,
+  "parent": 0,
+  "menu_order": 3,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 7,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/732",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=732"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/510"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/732"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/732"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/732"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/732"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 660,
+  "title": {
+   "raw": "חברת ניקיון בחיפה",
+   "rendered": "חברת ניקיון בחיפה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%97%D7%99%D7%A4%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 251,
+  "parent": 0,
+  "menu_order": 3,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 4,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/660",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=660"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/251"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/660"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/660"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/660"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/660"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 661,
+  "title": {
+   "raw": "חברת ניקיון בירושלים",
+   "rendered": "חברת ניקיון בירושלים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 314,
+  "parent": 0,
+  "menu_order": 4,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 4,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/661",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=661"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/314"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/661"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/661"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/661"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/661"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1249,
+  "title": {
+   "raw": "פוליש ווקס לרצפה",
+   "rendered": "פוליש ווקס לרצפה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%95%D7%95%D7%A7%D7%A1-%D7%9C%D7%A8%D7%A6%D7%A4%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 296,
+  "parent": 0,
+  "menu_order": 4,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1249",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1249"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/296"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1249"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1249"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1249"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1249"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 54,
+  "title": {
+   "raw": "מחירון ניקיון",
+   "rendered": "מחירון ניקיון"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 27,
+  "parent": 0,
+  "menu_order": 4,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/54",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=54"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/27"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/54"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/54"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/54"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/54"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 737,
+  "title": {
+   "raw": "ניקיון דירה לפני כניסה",
+   "rendered": "ניקיון דירה לפני כניסה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%9C%D7%A4%D7%A0%D7%99-%D7%9B%D7%A0%D7%99%D7%A1%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 234,
+  "parent": 0,
+  "menu_order": 4,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 6,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/737",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=737"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/234"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/737"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/737"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/737"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/737"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 42,
+  "title": {
+   "raw": "ניקיון דירות",
+   "rendered": "ניקיון דירות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%a0%d7%99%d7%a7%d7%99%d7%95%d7%9f-%d7%93%d7%99%d7%a8%d7%95%d7%aa/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 17,
+  "parent": 0,
+  "menu_order": 4,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/42",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=42"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/17"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/42"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/42"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/42"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/42"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 733,
+  "title": {
+   "raw": "ניקוי פאנלים",
+   "rendered": "ניקוי פאנלים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%95%D7%99-%D7%A4%D7%90%D7%A0%D7%9C%D7%99%D7%9D/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 273,
+  "parent": 0,
+  "menu_order": 4,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 7,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/733",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=733"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/273"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/733"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/733"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/733"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/733"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 662,
+  "title": {
+   "raw": "חברת ניקיון בכפר סבא",
+   "rendered": "חברת ניקיון בכפר סבא"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%9B%D7%A4%D7%A8-%D7%A1%D7%91%D7%90/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 260,
+  "parent": 0,
+  "menu_order": 5,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 4,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/662",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=662"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/260"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/662"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/662"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/662"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/662"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 667,
+  "title": {
+   "raw": "ניקיון מבנים",
+   "rendered": "ניקיון מבנים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%a0%d7%99%d7%a7%d7%99%d7%95%d7%9f-%d7%9e%d7%91%d7%a0%d7%99%d7%9d/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 19,
+  "parent": 0,
+  "menu_order": 5,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/667",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=667"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/19"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/667"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/667"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/667"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/667"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 740,
+  "title": {
+   "raw": "ניקיון מסעדות",
+   "rendered": "ניקיון מסעדות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%9E%D7%A1%D7%A2%D7%93%D7%95%D7%AA/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 255,
+  "parent": 0,
+  "menu_order": 5,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 7,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/740",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=740"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/255"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/740"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/740"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/740"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/740"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 738,
+  "title": {
+   "raw": "ניקיון דירה ריקה",
+   "rendered": "ניקיון דירה ריקה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%A8%D7%99%D7%A7%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 526,
+  "parent": 0,
+  "menu_order": 5,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 6,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/738",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=738"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/526"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/738"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/738"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/738"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/738"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1250,
+  "title": {
+   "raw": "פוליש לבטון",
+   "rendered": "פוליש לבטון"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%91%D7%98%D7%95%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 379,
+  "parent": 0,
+  "menu_order": 5,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1250",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1250"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/379"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1250"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1250"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1250"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1250"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 568,
+  "title": {
+   "raw": "ניקיון אחרי שיפוץ",
+   "rendered": "ניקיון אחרי שיפוץ"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%90%D7%97%D7%A8%D7%99-%D7%A9%D7%99%D7%A4%D7%95%D7%A5/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 231,
+  "parent": 42,
+  "menu_order": 5,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/568",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=568"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/231"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/568"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/568"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/568"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/568"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 669,
+  "title": {
+   "raw": "ליטוש שיש",
+   "rendered": "ליטוש שיש"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%9C%D7%99%D7%98%D7%95%D7%A9-%D7%A9%D7%99%D7%A9/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 245,
+  "parent": 0,
+  "menu_order": 6,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/669",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=669"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/245"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/669"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/669"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/669"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/669"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 663,
+  "title": {
+   "raw": "חברת ניקיון בנתניה",
+   "rendered": "חברת ניקיון בנתניה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A0%D7%AA%D7%A0%D7%99%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 267,
+  "parent": 0,
+  "menu_order": 6,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 4,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/663",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=663"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/267"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/663"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/663"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/663"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/663"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 739,
+  "title": {
+   "raw": "ניקיון דירה שכורה",
+   "rendered": "ניקיון דירה שכורה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%A9%D7%9B%D7%95%D7%A8%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 289,
+  "parent": 0,
+  "menu_order": 6,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 6,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/739",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=739"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/289"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/739"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/739"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/739"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/739"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 569,
+  "title": {
+   "raw": "ניקיון דירה חדשה",
+   "rendered": "ניקיון דירה חדשה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%97%D7%93%D7%A9%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 223,
+  "parent": 42,
+  "menu_order": 6,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/569",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=569"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/223"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/569"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/569"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/569"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/569"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1251,
+  "title": {
+   "raw": "פוליש לבית",
+   "rendered": "פוליש לבית"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%91%D7%99%D7%AA/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 283,
+  "parent": 0,
+  "menu_order": 6,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1251",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1251"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/283"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1251"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1251"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1251"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1251"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 664,
+  "title": {
+   "raw": "חברת ניקיון בראשון לציון",
+   "rendered": "חברת ניקיון בראשון לציון"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%9C%D7%A6%D7%99%D7%95%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 490,
+  "parent": 0,
+  "menu_order": 7,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 4,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/664",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=664"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/490"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/664"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/664"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/664"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/664"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1252,
+  "title": {
+   "raw": "פוליש לבניין",
+   "rendered": "פוליש לבניין"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%91%D7%A0%D7%99%D7%99%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 871,
+  "parent": 0,
+  "menu_order": 7,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1252",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1252"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/871"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1252"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1252"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1252"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1252"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 823,
+  "title": {
+   "raw": "ליטוש רצפה",
+   "rendered": "ליטוש רצפה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%9C%D7%99%D7%98%D7%95%D7%A9-%D7%9E%D7%A8%D7%A6%D7%A4%D7%95%D7%AA/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 240,
+  "parent": 0,
+  "menu_order": 7,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/823",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=823"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/240"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/823"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/823"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/823"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/823"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 570,
+  "title": {
+   "raw": "ניקיון דירה לפני כניסה",
+   "rendered": "ניקיון דירה לפני כניסה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%9C%D7%A4%D7%A0%D7%99-%D7%9B%D7%A0%D7%99%D7%A1%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 234,
+  "parent": 42,
+  "menu_order": 7,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/570",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=570"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/234"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/570"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/570"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/570"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/570"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2745,
+  "title": {
+   "raw": "Клининг в Израиле",
+   "rendered": "Клининг в Израиле"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d0%ba%d0%bb%d0%b8%d0%bd%d0%b8%d0%bd%d0%b3-%d0%b2-%d0%b8%d0%b7%d1%80%d0%b0%d0%b8%d0%bb%d0%b5/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 2733,
+  "parent": 0,
+  "menu_order": 8,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/2745",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=2745"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/2733"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/2745"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/2745"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/2745"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/2745"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 571,
+  "title": {
+   "raw": "ניקיון דירה שכורה",
+   "rendered": "ניקיון דירה שכורה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%A9%D7%9B%D7%95%D7%A8%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 289,
+  "parent": 42,
+  "menu_order": 8,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/571",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=571"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/289"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/571"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/571"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/571"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/571"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1253,
+  "title": {
+   "raw": "פוליש למדרגות",
+   "rendered": "פוליש למדרגות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%9E%D7%93%D7%A8%D7%92%D7%95%D7%AA/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 849,
+  "parent": 0,
+  "menu_order": 8,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1253",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1253"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/849"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1253"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1253"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1253"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1253"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 665,
+  "title": {
+   "raw": "חברת ניקיון ברמת גן",
+   "rendered": "חברת ניקיון ברמת גן"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A8%D7%9E%D7%AA-%D7%92%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 543,
+  "parent": 0,
+  "menu_order": 8,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 4,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/665",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=665"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/543"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/665"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/665"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/665"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/665"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 666,
+  "title": {
+   "raw": "חברת ניקיון ברעננה",
+   "rendered": "חברת ניקיון ברעננה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A8%D7%A2%D7%A0%D7%A0%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 269,
+  "parent": 0,
+  "menu_order": 9,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 4,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/666",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=666"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/269"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/666"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/666"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/666"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/666"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1254,
+  "title": {
+   "raw": "פוליש למשרדים",
+   "rendered": "פוליש למשרדים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%9E%D7%A9%D7%A8%D7%93%D7%99%D7%9D/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 921,
+  "parent": 0,
+  "menu_order": 9,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1254",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1254"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/921"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1254"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1254"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1254"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1254"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 622,
+  "title": {
+   "raw": "ניקיון בתים",
+   "rendered": "ניקיון בתים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%AA%D7%99%D7%9D/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 497,
+  "parent": 42,
+  "menu_order": 9,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/622",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=622"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/497"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/622"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/622"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/622"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/622"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 55,
+  "title": {
+   "raw": "שירותים נוספים",
+   "rendered": "שירותים נוספים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%a9%d7%99%d7%a8%d7%95%d7%aa%d7%99%d7%9d-%d7%a0%d7%95%d7%a1%d7%a4%d7%99%d7%9d/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 25,
+  "parent": 0,
+  "menu_order": 9,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/55",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=55"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/25"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/55"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/55"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/55"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/55"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 623,
+  "title": {
+   "raw": "ניקיון דירה ריקה",
+   "rendered": "ניקיון דירה ריקה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%93%D7%99%D7%A8%D7%94-%D7%A8%D7%99%D7%A7%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 526,
+  "parent": 42,
+  "menu_order": 10,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/623",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=623"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/526"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/623"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/623"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/623"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/623"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1045,
+  "title": {
+   "raw": "חברת ניקיון בתל אביב",
+   "rendered": "חברת ניקיון בתל אביב"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 810,
+  "parent": 0,
+  "menu_order": 10,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 4,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1045",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1045"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/810"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1045"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1045"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1045"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1045"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1255,
+  "title": {
+   "raw": "פוליש לפרקט",
+   "rendered": "פוליש לפרקט"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%A4%D7%A8%D7%A7%D7%98/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 844,
+  "parent": 0,
+  "menu_order": 10,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1255",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1255"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/844"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1255"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1255"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1255"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1255"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 52,
+  "title": {
+   "raw": "בלוג",
+   "rendered": "בלוג"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%91%d7%9c%d7%95%d7%92/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 32,
+  "parent": 0,
+  "menu_order": 10,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/52",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=52"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/32"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/52"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/52"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/52"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/52"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 44,
+  "title": {
+   "raw": "ניקיון משרדים",
+   "rendered": "ניקיון משרדים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%a0%d7%99%d7%a7%d7%99%d7%95%d7%9f-%d7%9e%d7%a9%d7%a8%d7%93%d7%99%d7%9d/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 15,
+  "parent": 0,
+  "menu_order": 11,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/44",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=44"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/15"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/44"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/44"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/44"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/44"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1775,
+  "title": {
+   "raw": "הצהרת נגישות",
+   "rendered": "הצהרת נגישות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%94%d7%a6%d7%94%d7%a8%d7%aa-%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1542,
+  "parent": 0,
+  "menu_order": 11,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1775",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1775"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1542"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1775"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1775"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1775"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1775"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1256,
+  "title": {
+   "raw": "פוליש לשיש",
+   "rendered": "פוליש לשיש"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%A9%D7%99%D7%A9/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1075,
+  "parent": 0,
+  "menu_order": 11,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1256",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1256"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1075"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1256"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1256"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1256"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1256"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1957,
+  "title": {
+   "raw": "תנאי שימוש",
+   "rendered": "תנאי שימוש"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%aa%d7%a0%d7%90%d7%99-%d7%a9%d7%99%d7%9e%d7%95%d7%a9/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 817,
+  "parent": 0,
+  "menu_order": 12,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1957",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1957"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/817"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1957"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1957"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1957"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1957"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 642,
+  "title": {
+   "raw": "ניקיון משרדים בחיפה",
+   "rendered": "ניקיון משרדים בחיפה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%9E%D7%A9%D7%A8%D7%93%D7%99%D7%9D-%D7%91%D7%97%D7%99%D7%A4%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 598,
+  "parent": 44,
+  "menu_order": 12,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/642",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=642"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/598"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/642"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/642"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/642"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/642"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1257,
+  "title": {
+   "raw": "קרצוף רצפה",
+   "rendered": "קרצוף רצפה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A7%D7%A8%D7%A6%D7%95%D7%A3-%D7%A8%D7%A6%D7%A4%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1130,
+  "parent": 0,
+  "menu_order": 12,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 5,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1257",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1257"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1130"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1257"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1257"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1257"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1257"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1955,
+  "title": {
+   "raw": "מדיניות פרטיות",
+   "rendered": "מדיניות פרטיות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%a4%d7%a8%d7%98%d7%99%d7%95%d7%aa/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1953,
+  "parent": 0,
+  "menu_order": 13,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1955",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1955"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1953"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1955"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1955"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1955"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1955"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 644,
+  "title": {
+   "raw": "ניקיון משרדים בחולון",
+   "rendered": "ניקיון משרדים בחולון"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%9E%D7%A9%D7%A8%D7%93%D7%99%D7%9D-%D7%91%D7%97%D7%95%D7%9C%D7%95%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 592,
+  "parent": 44,
+  "menu_order": 13,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/644",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=644"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/592"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/644"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/644"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/644"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/644"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 645,
+  "title": {
+   "raw": "ניקיון משרדים בירושלים",
+   "rendered": "ניקיון משרדים בירושלים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%9E%D7%A9%D7%A8%D7%93%D7%99%D7%9D-%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 518,
+  "parent": 44,
+  "menu_order": 14,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/645",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=645"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/518"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/645"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/645"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/645"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/645"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 670,
+  "title": {
+   "raw": "צור קשר",
+   "rendered": "צור קשר"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%a6%d7%95%d7%a8-%d7%a7%d7%a9%d7%a8/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 21,
+  "parent": 0,
+  "menu_order": 14,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 3,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/670",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=670"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/21"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/670"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/670"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/670"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/670"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 647,
+  "title": {
+   "raw": "ניקיון משרדים בבאר שבע",
+   "rendered": "ניקיון משרדים בבאר שבע"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%9E%D7%A9%D7%A8%D7%93%D7%99%D7%9D-%D7%91%D7%91%D7%90%D7%A8-%D7%A9%D7%91%D7%A2/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 554,
+  "parent": 44,
+  "menu_order": 15,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/647",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=647"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/554"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/647"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/647"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/647"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/647"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 643,
+  "title": {
+   "raw": "ניקיון משרדים ברמת גן",
+   "rendered": "ניקיון משרדים ברמת גן"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%9E%D7%A9%D7%A8%D7%93%D7%99%D7%9D-%D7%91%D7%A8%D7%9E%D7%AA-%D7%92%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 609,
+  "parent": 44,
+  "menu_order": 16,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/643",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=643"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/609"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/643"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/643"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/643"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/643"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 641,
+  "title": {
+   "raw": "ניקיון משרדים בבני ברק",
+   "rendered": "ניקיון משרדים בבני ברק"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%9E%D7%A9%D7%A8%D7%93%D7%99%D7%9D-%D7%91%D7%91%D7%A0%D7%99-%D7%91%D7%A8%D7%A7/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 578,
+  "parent": 44,
+  "menu_order": 17,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/641",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=641"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/578"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/641"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/641"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/641"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/641"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 648,
+  "title": {
+   "raw": "ניקיון משרדים בהרצליה",
+   "rendered": "ניקיון משרדים בהרצליה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%9E%D7%A9%D7%A8%D7%93%D7%99%D7%9D-%D7%91%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 557,
+  "parent": 44,
+  "menu_order": 18,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/648",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=648"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/557"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/648"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/648"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/648"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/648"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 646,
+  "title": {
+   "raw": "ניקיון משרדים בכפר סבא",
+   "rendered": "ניקיון משרדים בכפר סבא"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%9E%D7%A9%D7%A8%D7%93%D7%99%D7%9D-%D7%91%D7%9B%D7%A4%D7%A8-%D7%A1%D7%91%D7%90/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 548,
+  "parent": 44,
+  "menu_order": 19,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/646",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=646"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/548"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/646"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/646"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/646"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/646"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 45,
+  "title": {
+   "raw": "פוליש לרצפה",
+   "rendered": "פוליש לרצפה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%a4%d7%95%d7%9c%d7%99%d7%a9-%d7%9c%d7%a8%d7%a6%d7%a4%d7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 12,
+  "parent": 0,
+  "menu_order": 20,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/45",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=45"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/12"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/45"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/45"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/45"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/45"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 685,
+  "title": {
+   "raw": "הברקת רצפה",
+   "rendered": "הברקת רצפה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%94%D7%91%D7%A8%D7%A7%D7%AA-%D7%A8%D7%A6%D7%A4%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 302,
+  "parent": 45,
+  "menu_order": 21,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/685",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=685"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/302"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/685"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/685"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/685"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/685"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 689,
+  "title": {
+   "raw": "פוליש לבית",
+   "rendered": "פוליש לבית"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%91%D7%99%D7%AA/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 283,
+  "parent": 45,
+  "menu_order": 22,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/689",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=689"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/283"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/689"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/689"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/689"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/689"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 688,
+  "title": {
+   "raw": "פוליש לבטון",
+   "rendered": "פוליש לבטון"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%91%D7%98%D7%95%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 379,
+  "parent": 45,
+  "menu_order": 23,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/688",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=688"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/379"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/688"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/688"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/688"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/688"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1240,
+  "title": {
+   "raw": "פוליש אקרילי",
+   "rendered": "פוליש אקרילי"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%90%D7%A7%D7%A8%D7%99%D7%9C%D7%99/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 855,
+  "parent": 45,
+  "menu_order": 24,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1240",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1240"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/855"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1240"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1240"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1240"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1240"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1241,
+  "title": {
+   "raw": "פוליש קריסטל",
+   "rendered": "פוליש קריסטל"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%A7%D7%A8%D7%99%D7%A1%D7%98%D7%9C/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1087,
+  "parent": 45,
+  "menu_order": 25,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1241",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1241"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1087"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1241"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1241"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1241"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1241"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1242,
+  "title": {
+   "raw": "פוליש למדרגות",
+   "rendered": "פוליש למדרגות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%9E%D7%93%D7%A8%D7%92%D7%95%D7%AA/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 849,
+  "parent": 45,
+  "menu_order": 26,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1242",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1242"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/849"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1242"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1242"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1242"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1242"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1243,
+  "title": {
+   "raw": "פוליש למשרדים",
+   "rendered": "פוליש למשרדים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%9E%D7%A9%D7%A8%D7%93%D7%99%D7%9D/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 921,
+  "parent": 45,
+  "menu_order": 27,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1243",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1243"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/921"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1243"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1243"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1243"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1243"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1244,
+  "title": {
+   "raw": "פוליש לשיש",
+   "rendered": "פוליש לשיש"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%9C%D7%A9%D7%99%D7%A9/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1075,
+  "parent": 45,
+  "menu_order": 28,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1244",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1244"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1075"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1244"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1244"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1244"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1244"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1245,
+  "title": {
+   "raw": "קרצוף רצפה",
+   "rendered": "קרצוף רצפה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A7%D7%A8%D7%A6%D7%95%D7%A3-%D7%A8%D7%A6%D7%A4%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1130,
+  "parent": 45,
+  "menu_order": 29,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1245",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1245"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1130"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1245"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1245"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1245"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1245"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 874,
+  "title": {
+   "raw": "סוגי פוליש",
+   "rendered": "סוגי פוליש"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%a1%d7%95%d7%92%d7%99-%d7%a4%d7%95%d7%9c%d7%99%d7%a9/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 248,
+  "parent": 0,
+  "menu_order": 30,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/874",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=874"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/248"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/874"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/874"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/874"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/874"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 687,
+  "title": {
+   "raw": "פוליש יהלום",
+   "rendered": "פוליש יהלום"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%99%D7%94%D7%9C%D7%95%D7%9D/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 382,
+  "parent": 874,
+  "menu_order": 31,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/687",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=687"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/382"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/687"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/687"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/687"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/687"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 686,
+  "title": {
+   "raw": "פוליש ווקס לרצפה",
+   "rendered": "פוליש ווקס לרצפה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%A4%D7%95%D7%9C%D7%99%D7%A9-%D7%95%D7%95%D7%A7%D7%A1-%D7%9C%D7%A8%D7%A6%D7%A4%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 296,
+  "parent": 874,
+  "menu_order": 32,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/686",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=686"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/296"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/686"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/686"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/686"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/686"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 691,
+  "title": {
+   "raw": "ליטוש מרצפות",
+   "rendered": "ליטוש מרצפות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%9C%D7%99%D7%98%D7%95%D7%A9-%D7%9E%D7%A8%D7%A6%D7%A4%D7%95%D7%AA/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 240,
+  "parent": 0,
+  "menu_order": 33,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/691",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=691"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/240"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/691"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/691"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/691"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/691"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1014,
+  "title": {
+   "raw": "ליטוש מדרגות",
+   "rendered": "ליטוש מדרגות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%9C%D7%99%D7%98%D7%95%D7%A9-%D7%9E%D7%93%D7%A8%D7%92%D7%95%D7%AA/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1005,
+  "parent": 691,
+  "menu_order": 34,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1014",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1014"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1005"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1014"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1014"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1014"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1014"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 619,
+  "title": {
+   "raw": "ליטוש שיש",
+   "rendered": "ליטוש שיש"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%9C%D7%99%D7%98%D7%95%D7%A9-%D7%A9%D7%99%D7%A9/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 245,
+  "parent": 691,
+  "menu_order": 35,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/619",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=619"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/245"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/619"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/619"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/619"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/619"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 620,
+  "title": {
+   "raw": "ליטוש שיש חברון",
+   "rendered": "ליטוש שיש חברון"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%9C%D7%99%D7%98%D7%95%D7%A9-%D7%A9%D7%99%D7%A9-%D7%97%D7%91%D7%A8%D7%95%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 291,
+  "parent": 619,
+  "menu_order": 36,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/620",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=620"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/291"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/620"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/620"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/620"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/620"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 621,
+  "title": {
+   "raw": "ליטוש שיש קיסר",
+   "rendered": "ליטוש שיש קיסר"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%9C%D7%99%D7%98%D7%95%D7%A9-%D7%A9%D7%99%D7%A9-%D7%A7%D7%99%D7%A1%D7%A8/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 293,
+  "parent": 619,
+  "menu_order": 37,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/621",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=621"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/293"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/621"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/621"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/621"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/621"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1279,
+  "title": {
+   "raw": "ליטוש רצפת עץ",
+   "rendered": "ליטוש רצפת עץ"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%9C%D7%99%D7%98%D7%95%D7%A9-%D7%A8%D7%A6%D7%A4%D7%AA-%D7%A2%D7%A5/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1096,
+  "parent": 691,
+  "menu_order": 38,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1279",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1279"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1096"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1279"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1279"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1279"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1279"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 38,
+  "title": {
+   "raw": "אזורי שירות",
+   "rendered": "אזורי שירות"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%d7%90%d7%96%d7%95%d7%a8%d7%99%d7%9d/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 23,
+  "parent": 0,
+  "menu_order": 39,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/38",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=38"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/23"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/38"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/38"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/38"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/38"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 632,
+  "title": {
+   "raw": "באר שבע",
+   "rendered": "באר שבע"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%91%D7%90%D7%A8-%D7%A9%D7%91%D7%A2/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 278,
+  "parent": 38,
+  "menu_order": 40,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/632",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=632"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/278"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/632"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/632"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/632"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/632"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 633,
+  "title": {
+   "raw": "הרצליה",
+   "rendered": "הרצליה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%94%D7%A8%D7%A6%D7%9C%D7%99%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 287,
+  "parent": 38,
+  "menu_order": 41,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/633",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=633"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/287"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/633"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/633"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/633"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/633"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 634,
+  "title": {
+   "raw": "חיפה",
+   "rendered": "חיפה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%97%D7%99%D7%A4%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 251,
+  "parent": 38,
+  "menu_order": 42,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/634",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=634"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/251"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/634"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/634"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/634"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/634"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 635,
+  "title": {
+   "raw": "ירושלים",
+   "rendered": "ירושלים"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 314,
+  "parent": 38,
+  "menu_order": 43,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/635",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=635"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/314"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/635"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/635"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/635"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/635"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 636,
+  "title": {
+   "raw": "כפר סבא",
+   "rendered": "כפר סבא"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%9B%D7%A4%D7%A8-%D7%A1%D7%91%D7%90/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 260,
+  "parent": 38,
+  "menu_order": 44,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/636",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=636"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/260"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/636"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/636"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/636"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/636"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 637,
+  "title": {
+   "raw": "נתניה",
+   "rendered": "נתניה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A0%D7%AA%D7%A0%D7%99%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 267,
+  "parent": 38,
+  "menu_order": 45,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/637",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=637"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/267"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/637"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/637"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/637"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/637"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 638,
+  "title": {
+   "raw": "ראשון לציון",
+   "rendered": "ראשון לציון"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%9C%D7%A6%D7%99%D7%95%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 490,
+  "parent": 38,
+  "menu_order": 46,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/638",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=638"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/490"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/638"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/638"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/638"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/638"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 640,
+  "title": {
+   "raw": "רעננה",
+   "rendered": "רעננה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A8%D7%A2%D7%A0%D7%A0%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 269,
+  "parent": 38,
+  "menu_order": 47,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/640",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=640"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/269"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/640"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/640"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/640"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/640"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 639,
+  "title": {
+   "raw": "רמת גן",
+   "rendered": "רמת גן"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A8%D7%9E%D7%AA-%D7%92%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 543,
+  "parent": 38,
+  "menu_order": 48,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/639",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=639"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/543"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/639"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/639"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/639"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/639"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 816,
+  "title": {
+   "raw": "תל אביב",
+   "rendered": "תל אביב"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 810,
+  "parent": 38,
+  "menu_order": 49,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/816",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=816"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/810"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/816"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/816"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/816"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/816"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1274,
+  "title": {
+   "raw": "פתח תקווה",
+   "rendered": "פתח תקווה"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%A4%D7%AA%D7%97-%D7%AA%D7%A7%D7%95%D7%95%D7%94/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1207,
+  "parent": 38,
+  "menu_order": 50,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1274",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1274"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1207"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1274"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1274"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1274"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1274"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1275,
+  "title": {
+   "raw": "חולון",
+   "rendered": "חולון"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%97%D7%95%D7%9C%D7%95%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1144,
+  "parent": 38,
+  "menu_order": 51,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1275",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1275"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1144"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1275"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1275"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1275"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1275"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 1276,
+  "title": {
+   "raw": "אשדוד",
+   "rendered": "אשדוד"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%97%D7%91%D7%A8%D7%AA-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F-%D7%91%D7%90%D7%A9%D7%93%D7%95%D7%93/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 1067,
+  "parent": 38,
+  "menu_order": 52,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1276",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=1276"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/1067"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1276"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1276"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1276"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/1276"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 41,
+  "title": {
+   "raw": "מחירון ניקיון",
+   "rendered": "מחירון ניקיון"
+  },
+  "status": "publish",
+  "url": "https://cleanew.co.il/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F-%D7%A0%D7%99%D7%A7%D7%99%D7%95%D7%9F/",
+  "attr_title": "",
+  "description": "",
+  "type": "post_type",
+  "type_label": "עמוד",
+  "object": "page",
+  "object_id": 27,
+  "parent": 0,
+  "menu_order": 53,
+  "target": "",
+  "classes": [
+   ""
+  ],
+  "xfn": [
+   ""
+  ],
+  "invalid": false,
+  "meta": {
+   "_acf_changed": false
+  },
+  "menus": 2,
+  "acf": [],
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/41",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/types/nav_menu_item"
+    }
+   ],
+   "wp:term": [
+    {
+     "taxonomy": "nav_menu",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus?post=41"
+    }
+   ],
+   "wp:menu-item-object": [
+    {
+     "post_type": "page",
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/pages/27"
+    }
+   ],
+   "wp:action-publish": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/41"
+    }
+   ],
+   "wp:action-unfiltered-html": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/41"
+    }
+   ],
+   "wp:action-create-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/41"
+    }
+   ],
+   "wp:action-assign-menus": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items/41"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

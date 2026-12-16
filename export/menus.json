@@ -1,0 +1,298 @@
+[
+ {
+  "id": 3,
+  "description": "",
+  "name": "Footer Menu 1",
+  "slug": "footer-menu-1",
+  "meta": [],
+  "acf": [],
+  "locations": [],
+  "auto_add": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus/3",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/taxonomies/nav_menu"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items?menus=3"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 4,
+  "description": "",
+  "name": "Footer Menu 2",
+  "slug": "footer-menu-2",
+  "meta": [],
+  "acf": [],
+  "locations": [],
+  "auto_add": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus/4",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/taxonomies/nav_menu"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items?menus=4"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 5,
+  "description": "",
+  "name": "Footer Menu 3",
+  "slug": "footer-menu-3",
+  "meta": [],
+  "acf": [],
+  "locations": [],
+  "auto_add": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus/5",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/taxonomies/nav_menu"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items?menus=5"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 2,
+  "description": "",
+  "name": "Header Menu",
+  "slug": "header-menu",
+  "meta": [],
+  "acf": [],
+  "locations": [
+   "primary"
+  ],
+  "auto_add": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus/2",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/taxonomies/nav_menu"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items?menus=2"
+    }
+   ],
+   "wp:menu-location": [
+    {
+     "embeddable": true,
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-locations/primary"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 6,
+  "description": "",
+  "name": "פוטר 4",
+  "slug": "%d7%a4%d7%95%d7%98%d7%a8-4",
+  "meta": [],
+  "acf": [],
+  "locations": [],
+  "auto_add": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus/6",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/taxonomies/nav_menu"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items?menus=6"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ },
+ {
+  "id": 7,
+  "description": "",
+  "name": "פוטר 5",
+  "slug": "%d7%a4%d7%95%d7%98%d7%a8-5",
+  "meta": [],
+  "acf": [],
+  "locations": [],
+  "auto_add": false,
+  "_links": {
+   "self": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus/7",
+     "targetHints": {
+      "allow": [
+       "GET",
+       "POST",
+       "PUT",
+       "PATCH",
+       "DELETE"
+      ]
+     }
+    }
+   ],
+   "collection": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menus"
+    }
+   ],
+   "about": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/taxonomies/nav_menu"
+    }
+   ],
+   "wp:post_type": [
+    {
+     "href": "https://cleanew.co.il/wp-json/wp/v2/menu-items?menus=7"
+    }
+   ],
+   "curies": [
+    {
+     "name": "wp",
+     "href": "https://api.w.org/{rel}",
+     "templated": true
+    }
+   ]
+  }
+ }
+]

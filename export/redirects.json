@@ -1,0 +1,31 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "url": "/פוליש-לרצפת-גרניט-פורצלן/",
+   "match_url": "/%d7%a4%d7%95%d7%9c%d7%99%d7%a9-%d7%9c%d7%a8%d7%a6%d7%a4%d7%aa-%d7%92%d7%a8%d7%a0%d7%99%d7%98-%d7%a4%d7%95%d7%a8%d7%a6%d7%9c%d7%9f",
+   "match_data": {
+    "source": {
+     "flag_query": "exact",
+     "flag_case": true,
+     "flag_trailing": true,
+     "flag_regex": false
+    }
+   },
+   "action_code": 301,
+   "action_type": "url",
+   "action_data": {
+    "url": "/פוליש-לגרניט-פורצלן/"
+   },
+   "match_type": "url",
+   "title": "",
+   "hits": 353,
+   "regex": false,
+   "group_id": 1,
+   "position": 0,
+   "last_access": "דצמבר 16, 2026",
+   "enabled": true
+  }
+ ],
+ "total": 1
+}
