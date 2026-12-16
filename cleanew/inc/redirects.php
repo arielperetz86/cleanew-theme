@@ -21,6 +21,12 @@ add_action(
 	function () {
 		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '';
 		$path = rawurldecode( (string) wp_parse_url( $uri, PHP_URL_PATH ) );
+		// Short link for customers: opens the Google "write a review" box for the business.
+		if ( in_array( rtrim( $path, '/' ), array( '/review', '/ביקורת' ), true ) ) {
+			nocache_headers();
+			wp_redirect( 'https://search.google.com/local/writereview?placeid=' . CN_REVIEWS_PLACE, 302, 'cleanew' ); // phpcs:ignore WordPress.Security.SafeRedirect
+			exit;
+		}
 		foreach ( cn_redirect_list() as $from => $to ) {
 			if ( $path === $from || rtrim( $path, '/' ) === rtrim( $from, '/' ) ) {
 				wp_safe_redirect( home_url( $to ), 301, 'cleanew' );

@@ -111,6 +111,7 @@ function cn_schema_business() {
 			'@type'           => 'PostalAddress',
 			'streetAddress'   => 'דפנה 5',
 			'addressLocality' => 'תל אביב',
+			'postalCode'      => '6492601',
 			'addressCountry'  => 'IL',
 		),
 		'openingHoursSpecification' => array(
