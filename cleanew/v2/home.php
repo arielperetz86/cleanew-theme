@@ -40,6 +40,10 @@ $cn_uri = get_template_directory_uri();
 				$cn_title = get_sub_field( 'service_title' );
 				$cn_icon  = get_sub_field( 'service_icon' );
 				$cn_pid   = $cn_link ? url_to_postid( $cn_link ) : 0;
+				if ( ! $cn_pid && $cn_link ) {
+					$cn_pg  = get_page_by_path( trim( urldecode( (string) wp_parse_url( $cn_link, PHP_URL_PATH ) ), '/' ) );
+					$cn_pid = $cn_pg ? $cn_pg->ID : 0;
+				}
 				$cn_desc  = $cn_pid ? wp_trim_words( wp_strip_all_tags( cn_seo_vars( (string) get_post_meta( $cn_pid, '_yoast_wpseo_metadesc', true ), get_post( $cn_pid ) ) ), 14, '…' ) : '';
 				if ( ! $cn_desc && $cn_pid ) {
 					$cn_desc = wp_trim_words( wp_strip_all_tags( strip_shortcodes( (string) get_post_field( 'post_content', $cn_pid ) ) ), 14, '…' );
