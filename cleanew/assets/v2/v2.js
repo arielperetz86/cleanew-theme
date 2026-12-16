@@ -101,6 +101,44 @@
 			if (wa && C.wa) { wa.href = C.wa + '?text=' + encodeURIComponent('שלום, אשמח להצעת מחיר: ' + desc + (hi ? ' (במחשבון: ' + fmt(lo) + '-' + fmt(hi) + ' ₪)' : '')); }
 		}
 		f.addEventListener('change', calc); f.addEventListener('input', calc); calc();
+
+		/* Price is shown only after a name and phone are sent (lead first). */
+		var lead; try { lead = JSON.parse(f.getAttribute('data-lead') || 'null'); } catch (e) { lead = null; }
+		var t0 = Date.now(), msg = f.querySelector('.calc__msg'), go = f.querySelector('.calc__go');
+		function reveal() {
+			var o = f.querySelector('.calc__out'); if (o) { o.hidden = false; }
+			if (wa) { wa.hidden = false; }
+			$$('.calc__grid,.calc__terms,.calc__go', f).forEach(function (el) { el.hidden = true; });
+		}
+		f.addEventListener('submit', function (e) {
+			e.preventDefault();
+			if (!lead) { return; }
+			var nm = f.cname.value.trim(), tl = f.ctel.value.trim(), ok = true;
+			[f.cname, f.ctel].forEach(function (el) { var bad = !el.value.trim(); el.classList.toggle('is-bad', bad); if (bad) { ok = false; } });
+			if (tl && !/^[+]?[0-9() -]{9,}$/.test(tl)) { f.ctel.classList.add('is-bad'); ok = false; }
+			f.cterms.parentNode.classList.toggle('is-bad', !f.cterms.checked);
+			if (!ok || !f.cterms.checked) { msg.textContent = 'נא למלא שם, טלפון תקין ולאשר את התנאים'; return; }
+			if (f.getAttribute('data-busy')) { return; }
+			f.setAttribute('data-busy', '1'); go.disabled = true; msg.textContent = 'שולח...';
+			var desc = f.svc.options[f.svc.selectedIndex].text;
+			var s = P[f.svc.value];
+			if (s.by === 'rooms') { desc += ', ' + f.rooms.options[f.rooms.selectedIndex].text; } else if (s.by === 'm2') { desc += ', ' + f.floor.value + ', ' + f.m2.value + ' מ"ר'; } else { desc += ', ' + f.biz.value; }
+			var fd = new FormData();
+			fd.append('action', 'cn_form'); fd.append('_wpcf7', lead.id); fd.append('_wpcf7_unit_tag', 'calc'); fd.append('_wpcf7_container_post', '0');
+			fd.append('cn_t', String(t0)); fd.append('cn_website', '');
+			fd.append(lead.name, nm); fd.append(lead.tel, tl); fd.append(lead.note, 'מחשבון מחיר: ' + desc + ' | ' + out.textContent);
+			fd.append('cf7tc_terms_accepted', '1');
+			fetch(C.ajax, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (res) {
+				if (res.status === 'mail_sent') {
+					msg.textContent = 'תודה ' + nm + '! קיבלנו את הפרטים ונחזור אליכם בהקדם.';
+					if (window.dataLayer) { window.dataLayer.push({ event: 'lead_form_sent', form_id: String(lead.id), form_place: 'calculator' }); }
+				} else {
+					msg.textContent = 'לא הצלחנו לשלוח כרגע. אפשר להתקשר או לשלוח וואטסאפ.';
+				}
+				reveal();
+			}).catch(function () { msg.textContent = 'לא הצלחנו לשלוח כרגע. אפשר להתקשר או לשלוח וואטסאפ.'; reveal(); })
+				.then(function () { f.removeAttribute('data-busy'); go.disabled = false; });
+		});
 	});
 
 	/* City finder (areas page) */
@@ -138,5 +176,29 @@
 			var msg = 'שלום, אשמח לבדוק זמינות צוות. עיר: ' + city + '. שירות: ' + f.svc.value + (f.date.value ? '. תאריך מבוקש: ' + f.date.value.split('-').reverse().join('/') : '') + '.';
 			window.open((C.wa || 'https://wa.me/972506098880') + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
 		});
+	});
+
+	/* Sidebar box: calculator / call-me tabs */
+	$$('.sbox--tabs').forEach(function (box) {
+		var tabs = $$('[data-tab]', box);
+		tabs.forEach(function (t) {
+			t.addEventListener('click', function () {
+				tabs.forEach(function (o) { o.setAttribute('aria-selected', o === t ? 'true' : 'false'); });
+				$$('[data-panel]', box).forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t.getAttribute('data-tab'); });
+			});
+		});
+	});
+
+	/* Content tables: first row is the header; on phones each row becomes a card with labels */
+	$$('.entry table').forEach(function (t) {
+		var rows = t.rows; if (!rows.length) { return; }
+		var head = rows[0], labels = [];
+		head.classList.add('t-head');
+		Array.prototype.forEach.call(head.cells, function (c) { labels.push(c.textContent.replace(/\s+/g, ' ').trim()); });
+		for (var i = 1; i < rows.length; i++) {
+			Array.prototype.forEach.call(rows[i].cells, function (c, j) { if (labels[j]) { c.setAttribute('data-label', labels[j]); } });
+		}
+		t.classList.add('t-ok');
+		if (!t.parentNode.classList.contains('t-wrap')) { var w = d.createElement('div'); w.className = 't-wrap'; t.parentNode.insertBefore(w, t); w.appendChild(t); }
 	});
 })();

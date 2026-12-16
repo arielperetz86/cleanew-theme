@@ -191,6 +191,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	$data = array(
 		'wa'  => CN_WA_URL,
 		'tel' => CN_PHONE_TEL,
+		'ajax' => admin_url( 'admin-ajax.php' ),
+		'ty'  => defined( 'CN_FORM_TY' ) ? home_url( CN_FORM_TY ) : '',
 	);
 	if ( cn_v2_preview() && isset( $_GET['cnv2'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 		$data['pv'] = cn_v2_key(); // keeps the preview on while browsing
@@ -566,11 +568,41 @@ function cn_v2_ba( $img, $cls = '' ) {
 	<?php
 }
 
-/** Price calculator, fed by the real price list. */
+/**
+ * Lead form behind the calculator: the sidebar form (CF7 id 97, same mail as before).
+ * Returns the field names of its first three fields (name, phone, area) or null.
+ */
+function cn_v2_calc_form() {
+	static $out = false;
+	if ( false !== $out ) {
+		return $out;
+	}
+	$out = null;
+	if ( ! function_exists( 'cn_form_tags' ) || 'wpcf7_contact_form' !== get_post_type( 97 ) ) {
+		return $out;
+	}
+	$names = array();
+	foreach ( cn_form_tags( (string) get_post_meta( 97, '_form', true ) ) as $t ) {
+		if ( 'submit' !== $t['type'] && '' !== $t['name'] ) {
+			$names[] = $t['name'];
+		}
+	}
+	if ( count( $names ) >= 3 ) {
+		$out = array( 'id' => 97, 'name' => $names[0], 'tel' => $names[1], 'note' => $names[2] );
+	}
+	return $out;
+}
+
+/**
+ * Price calculator, fed by the real price list. The price stays hidden until the visitor
+ * leaves a name and phone (sent as a normal lead, same mail as the sidebar form).
+ */
 function cn_v2_calc( $variant = '' ) {
 	$data = cn_v2_prices();
+	$lf   = cn_v2_calc_form();
+	$uid  = 'calc' . wp_rand( 100, 999999 );
 	?>
-<form class="calc <?php echo esc_attr( $variant ); ?>" data-prices="<?php echo esc_attr( wp_json_encode( $data ) ); ?>" onsubmit="return false">
+<form class="calc <?php echo esc_attr( $variant ); ?>" data-prices="<?php echo esc_attr( wp_json_encode( $data ) ); ?>"<?php if ( $lf ) : ?> data-lead="<?php echo esc_attr( wp_json_encode( $lf ) ); ?>"<?php endif; ?> novalidate>
 	<div class="calc__head"><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?><div><span class="eyebrow">מחשבון מחיר</span><b>כמה זה יעלה?</b></div></div>
 	<div class="calc__grid">
 		<label>סוג השירות<select name="svc"><?php foreach ( $data as $k => $s ) : ?><option value="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $s['label'] ); ?></option><?php endforeach; ?></select></label>
@@ -578,9 +610,18 @@ function cn_v2_calc( $variant = '' ) {
 		<label class="calc__floor" hidden>סוג הרצפה<select name="floor"><?php foreach ( $data['floor']['rows'] as $k => $r ) : ?><option><?php echo esc_html( $k ); ?></option><?php endforeach; ?></select></label>
 		<label class="calc__m2" hidden>שטח במ"ר<input name="m2" type="number" inputmode="numeric" min="5" max="2000" value="80"></label>
 		<label class="calc__biz" hidden>גודל העסק<select name="biz"><?php foreach ( $data['biz']['rows'] as $k => $r ) : ?><option><?php echo esc_html( $k ); ?></option><?php endforeach; ?></select></label>
+		<?php if ( $lf ) : ?>
+		<label class="calc__name">שם מלא<input name="cname" type="text" autocomplete="name" required placeholder="השם שלכם"></label>
+		<label class="calc__tel">טלפון<input name="ctel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="050-0000000"></label>
+		<?php endif; ?>
 	</div>
-	<div class="calc__out" aria-live="polite"><span>הערכת מחיר</span><b class="calc__price">—</b><small>לפי המחירון באתר. המחיר הסופי נקבע אחרי שיחה קצרה.</small></div>
-	<a class="btn btn--wa btn--block calc__wa" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?><span>שלחו לנו בוואטסאפ וקבלו מחיר מדויק</span></a>
+	<?php if ( $lf ) : ?>
+	<label class="calc__terms"><input type="checkbox" name="cterms" required> <span>אני מאשר/ת את <a href="<?php echo esc_url( home_url( '/' . rawurlencode( 'תנאי-שימוש' ) . '/' ) ); ?>" target="_blank">תנאי השימוש</a> ו<a href="<?php echo esc_url( home_url( '/' . rawurlencode( 'מדיניות-פרטיות' ) . '/' ) ); ?>" target="_blank">מדיניות הפרטיות</a></span></label>
+	<button class="btn btn--mint btn--block calc__go" type="submit"><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?><span>קבלו הערכת מחיר</span></button>
+	<p class="calc__msg" role="status" aria-live="polite"></p>
+	<?php endif; ?>
+	<div class="calc__out" aria-live="polite"<?php echo $lf ? ' hidden' : ''; ?>><span>הערכת מחיר</span><b class="calc__price">—</b><small>לפי המחירון באתר. המחיר הסופי נקבע אחרי שיחה קצרה.</small></div>
+	<a class="btn btn--wa btn--block calc__wa" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"<?php echo $lf ? ' hidden' : ''; ?>><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?><span>לתיאום מהיר בוואטסאפ</span></a>
 </form>
 	<?php
 }
@@ -611,19 +652,44 @@ add_action( 'wp_ajax_cn_v2_key', function () {
  * Google reviews and "new on the site". Same blocks as the old sidebar.php, plus the calculator.
  */
 function cn_v2_sidebar( $calc = true ) {
+	$cn_sf = get_field( 'sidebar_contact_form', 'option' );
 	echo '<aside class="layout__side">';
-	if ( $calc ) {
-		cn_v2_calc( 'calc--side' );
+	?>
+		<div class="sbox<?php echo $calc && $cn_sf ? ' sbox--tabs' : ''; ?>">
+			<?php if ( $calc && $cn_sf ) : ?>
+			<div class="sbox__tabs" role="tablist">
+				<button type="button" role="tab" aria-selected="true" data-tab="calc"><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?>מחשבון מחיר</button>
+				<button type="button" role="tab" aria-selected="false" data-tab="form"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?>חזרו אליי</button>
+			</div>
+			<?php endif; ?>
+			<?php if ( $calc ) : ?>
+			<div class="sbox__p" data-panel="calc"><?php cn_v2_calc( 'calc--side' ); ?></div>
+			<?php endif; ?>
+			<?php if ( $cn_sf ) : ?>
+			<div class="sbox__p card side-form" data-panel="form"<?php echo $calc ? ' hidden' : ''; ?>>
+				<h2 class="card__t"><?php echo wp_kses_post( get_field( 'sidebar_form_heading', 'option' ) ); ?></h2>
+				<p class="card__s"><?php echo wp_kses_post( get_field( 'sidebar_form_number', 'option' ) ); ?></p>
+				<?php echo $cn_sf; // phpcs:ignore ?>
+			</div>
+			<?php endif; ?>
+		</div>
+	<?php
+	echo '</aside>';
+}
+
+/**
+ * The other sidebar blocks (testimonials, Google reviews, "new on the site"), shown as a row
+ * of cards under the page so the calculator and form can stay in view while scrolling.
+ */
+function cn_v2_side_extra( $form = false ) {
+	echo '<div class="wrap side-grid"><div class="layout__side">';
+	if ( $form ) {
+		$cn_sf = get_field( 'sidebar_contact_form', 'option' );
+		if ( $cn_sf ) {
+			echo '<div class="card side-form"><h2 class="card__t">' . wp_kses_post( get_field( 'sidebar_form_heading', 'option' ) ) . '</h2><p class="card__s">' . wp_kses_post( get_field( 'sidebar_form_number', 'option' ) ) . '</p>' . $cn_sf . '</div>'; // phpcs:ignore
+		}
 	}
 	?>
-		<?php $cn_sf = get_field( 'sidebar_contact_form', 'option' ); ?>
-		<?php if ( $cn_sf ) : ?>
-		<div class="card side-form">
-			<h2 class="card__t"><?php echo wp_kses_post( get_field( 'sidebar_form_heading', 'option' ) ); ?></h2>
-			<p class="card__s"><?php echo wp_kses_post( get_field( 'sidebar_form_number', 'option' ) ); ?></p>
-			<?php echo $cn_sf; // phpcs:ignore ?>
-		</div>
-		<?php endif; ?>
 		<?php if ( have_rows( 'testimonial', 34 ) ) : ?>
 		<div class="card side-tst">
 			<h2 class="card__t">לקוחות ממליצים</h2>
@@ -656,7 +722,7 @@ function cn_v2_sidebar( $calc = true ) {
 		</div>
 		<?php endif; ?>
 	<?php
-	echo '</aside>';
+	echo '</div></div>';
 }
 
 /** Author box (Asaf), same fields and same hide switch as the old page.php / single.php. */
@@ -678,4 +744,68 @@ function cn_v2_author() {
 		</aside>
 		<?php endif; ?>
 	<?php
+}
+
+/** The site logo (sketch: house mark + name in Heebo). One logo for every page; $light for navy backgrounds. */
+function cn_v2_logo( $light = false ) {
+	$mark = '<svg class="lg__mark" viewBox="0 0 64 58" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M43 14V4h6v14z" fill="#3ccf91"/><path d="M5 27 32 5l27 22" stroke="currentColor" stroke-width="4.2"/><path d="M12 22v30M52 22v30H33" stroke="currentColor" stroke-width="4.2"/><path d="M2 52h22" stroke="currentColor" stroke-width="4.2"/><path d="M6 45h19" stroke="#3ccf91" stroke-width="3.4"/><path d="M33 26l1.7 5.3L40 33l-5.3 1.7L33 40l-1.7-5.3L26 33l5.3-1.7z" fill="#3ccf91"/><path d="M42 39l.9 2.6 2.6.9-2.6.9L42 46l-.9-2.6-2.6-.9 2.6-.9z" fill="#3ccf91"/></svg>';
+	return '<a class="lg' . ( $light ? ' lg--light' : '' ) . '" href="' . esc_url( home_url( '/' ) ) . '" aria-label="נקי כמו חדש - חברת ניקיון, לדף הבית">' . $mark . '<span class="lg__txt"><b class="lg__name">נקי כמו חדש</b><span class="lg__sub">שירותי ניקיון מקצועיים</span></span></a>';
+}
+
+/**
+ * Hero text of the city pages: each city gets its own line with its real neighborhoods
+ * (Ariel 16.12: not the shared meta description). The meta description is unchanged.
+ */
+function cn_v2_city_intro( $id ) {
+	$n = array(
+		251  => array( 'מרכז הכרמל, אחוזה, רמת אלון, נווה שאנן, דניה, רמות רמז, בת גלים וקריית חיים', 'דירות בבניינים גבוהים עם נוף לים ובתים צמודי קרקע על הכרמל' ),
+		2429 => array( 'קריית ביאליק, קריית מוצקין, קריית אתא, קריית ים וקריית חיים', 'דירות בשכונות החדשות וגם בבניינים הוותיקים' ),
+		2523 => array( 'עין שרה, השכונות הוותיקות במרכז העיר והשכונות ליד הטיילת', 'דירות, בתים פרטיים ודירות נופש ליד הים' ),
+		1653 => array( 'שכונות גבעת נוף, גבעת רעות, גבעת אלונים וגבעת אמיר', 'דירות חדשות מקבלן, בעיר שרובה נבנתה בשנים האחרונות' ),
+		1754 => array( 'פרדס חנה, כרכור והשכונות החדשות', 'בתים פרטיים, וילות ודירות גן' ),
+		1887 => array( 'השכונות הוותיקות של אור עקיבא והשכונות החדשות במערב העיר', 'דירות חדשות מקבלן ובתים ליד הים' ),
+		1339 => array( 'בית אליעזר, גבעת אולגה, נווה חיים, נחליאל והשכונות החדשות במזרח העיר', 'דירות, בתים פרטיים ומשרדים' ),
+		267  => array( 'עיר ימים, פולג, רמת פולג, אגמים, קריית השרון, נאות גנים ומרכז העיר', 'דירות במגדלים, דירות גן ובתים פרטיים' ),
+		1717 => array( 'השכונות הוותיקות של כפר יונה ושכונות ההרחבה החדשות', 'דירות חדשות מקבלן ובתים פרטיים' ),
+		1760 => array( 'תל מונד ושכונות ההרחבה החדשות', 'בתים פרטיים ודירות גן' ),
+		269  => array( 'נווה זמר, לב הפארק ומרכז העיר', 'בתים פרטיים, קוטג\'ים ודירות במגדלים החדשים' ),
+		260  => array( 'כפר סבא הירוקה, יוספטל ומרכז העיר', 'דירות, בתים פרטיים ומשרדים' ),
+		2346 => array( 'גיל עמל, נווה נאמן, מגדיאל, הדר ונווה הדר', 'בתים פרטיים, וילות ודירות' ),
+		287  => array( 'הרצליה פיתוח, נווה עמירים, הרצליה הצעירה, נוף ים, גליל ים ומרכז העיר', 'וילות, דירות יוקרה ומשרדים באזור התעשייה' ),
+		810  => array( 'הצפון הישן והחדש, רמת אביב, פלורנטין, נווה צדק, יד אליהו, בבלי ויפו', 'דירות בבניינים ישנים, מגדלים ומשרדים' ),
+		543  => array( 'מרום נווה, הבורסה, רמת חן, תל בנימין, נחלת גנים וקריית קריניצי', 'דירות במגדלים, משרדים באזור הבורסה ובתים' ),
+		1353 => array( 'בורוכוב, שינקין, גבעת רמב"ם, ארלוזורוב, קריית יוסף והשכונה הצפונית', 'דירות בבניינים ותיקים וגם במגדלים החדשים' ),
+		1318 => array( 'פרדס כץ, ויז\'ניץ, רמת אלחנן, קריית הרצוג ומרכז העיר', 'דירות למשפחות גדולות, חדרי מדרגות ובנייני משרדים' ),
+		1207 => array( 'כפר גנים, אם המושבות, הדר גנים, קריית מטלון וקריית אריה', 'דירות, בתים ומשרדים באזורי התעסוקה' ),
+		1359 => array( 'נווה אפק, פסגת אפק, גבעת טל ומצפה אפק', 'דירות חדשות מקבלן ובתים פרטיים' ),
+		1518 => array( 'קריית אונו הוותיקה והשכונות החדשות', 'דירות ובתים פרטיים' ),
+		1744 => array( 'יהוד, נווה מונוסון ושכונות ההרחבה', 'דירות, בתים פרטיים וקוטג\'ים' ),
+		1144 => array( 'קריית שרת, נאות רחל, תל גיבורים, ג\'סי כהן, קריית בן גוריון ומרכז העיר', 'דירות, בתים ומשרדים באזור התעשייה' ),
+		1325 => array( 'רמת יוסף, רמת הנשיא, הטיילת ובת ים הוותיקה', 'דירות עם נוף לים ובניינים ותיקים' ),
+		2337 => array( 'השכונות הוותיקות והחדשות של העיר וסביב קמפוס האוניברסיטה', 'דירות, בתים פרטיים ודירות סטודנטים' ),
+		490  => array( 'נחלת יהודה, נווה ים, רמת אליהו, נאות שקמה והמערב החדש', 'דירות, בתים פרטיים ומשרדים' ),
+		1217 => array( 'רחובות ההולנדית, שעריים, קריית משה, אושיות ומרכז העיר', 'דירות, בתים ודירות חדשות מקבלן' ),
+		1376 => array( 'נאות שמיר, ג\'ואריש, רמת דן ומרכז העיר', 'דירות ובתים פרטיים' ),
+		1346 => array( 'גני יער, גני אביב, נווה נוף, רמת אשכול ומרכז העיר', 'דירות ובתים פרטיים' ),
+		1307 => array( 'מודיעין, מכבים, רעות, הכרמים, משואות, מוריה ובוכמן', 'בתים פרטיים, קוטג\'ים ודירות' ),
+		314  => array( 'רחביה, בית הכרם, ארמון הנציב, רמות, פסגת זאב, גילה, קטמון והמושבה הגרמנית', 'דירות בבנייני אבן, בתים פרטיים ומשרדים' ),
+		1367 => array( 'רמת בית שמש, גבעת שרת, נופי השמש ובית שמש הוותיקה', 'דירות למשפחות גדולות ודירות חדשות מקבלן' ),
+		1067 => array( 'רובע הסיטי, מרינה, רובע ז, רובע ט"ו, רובע ט"ז ורובע י"ז', 'דירות במגדלים חדשים, דירות גן ומשרדים' ),
+		1299 => array( 'ברנע, אפרידר, גבעת ציון, שמשון, אגמים והשכונות החדשות', 'דירות, בתים פרטיים ודירות חדשות מקבלן' ),
+		2511 => array( 'השכונות הוותיקות של קרית מלאכי ושכונות ההרחבה החדשות', 'דירות ובתים פרטיים' ),
+		2494 => array( 'כרמי גת, השכונות הוותיקות ושכונות ההרחבה', 'דירות חדשות מקבלן ובתים' ),
+		278  => array( 'רמות, נווה זאב, נחל עשן, נחל בקע ושכונה ד', 'דירות, בתים פרטיים וקוטג\'ים' ),
+	);
+	if ( ! isset( $n[ $id ] ) ) {
+		return '';
+	}
+	$city = preg_replace( '/^חברת ניקיון ב/u', '', get_the_title( $id ) );
+	$v    = $id % 3;
+	if ( 0 === $v ) {
+		return 'צוות הניקיון שלנו מגיע לכל השכונות ב' . $city . ': ' . $n[ $id ][0] . '. מנקים ' . $n[ $id ][1] . ', לפני כניסה, אחרי שיפוץ ובניקיון קבוע.';
+	}
+	if ( 1 === $v ) {
+		return 'ניקיון ב' . $city . ' עם צוות שמכיר את העיר: ' . $n[ $id ][0] . ' ועוד. ' . $n[ $id ][1] . ', עם ציוד וחומרים מקצועיים ופוליש לרצפה לפי הצורך.';
+	}
+	return 'מזמינים ניקיון ב' . $city . '? אנחנו עובדים ב' . $n[ $id ][0] . '. ' . $n[ $id ][1] . ' מקבלים ניקיון יסודי, מהרצפה ועד החלונות.';
 }

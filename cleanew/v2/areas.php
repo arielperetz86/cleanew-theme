@@ -157,8 +157,9 @@ foreach ( array_keys( $cn_regions ) as $cn_rk ) {
 	<article class="layout__main"><div class="prose entry"><?php the_content(); ?></div></article>
 	<?php cn_v2_sidebar( false ); ?>
 </div>
+<?php cn_v2_side_extra(); ?>
 <?php else : ?>
-<div class="wrap side-grid"><?php cn_v2_sidebar( false ); ?></div>
+<?php cn_v2_side_extra( true ); ?>
 <?php endif; ?>
 
 <?php if ( have_rows( 'area_list' ) ) : ?>

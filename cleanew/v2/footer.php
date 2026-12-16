@@ -4,8 +4,7 @@
 	<div class="wrap">
 		<div class="ft__grid">
 			<div class="ft__brand">
-				<?php $cn_flogo = get_field( 'footer_logo', 'option' ); ?>
-				<?php if ( $cn_flogo ) : ?><img src="<?php echo esc_url( $cn_flogo ); ?>" alt="נקי כמו חדש - חברת ניקיון"<?php echo cn_img_dims( $cn_flogo ); // phpcs:ignore ?> loading="lazy" decoding="async"><?php endif; ?>
+				<?php echo cn_v2_logo( true ); // phpcs:ignore ?>
 				<div class="ft__small"><?php echo get_field( 'smalltext', 'option' ); // phpcs:ignore ?></div>
 				<div class="ft__contact">
 					<a href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?><?php echo esc_html( CN_PHONE_TXT ); ?></a>

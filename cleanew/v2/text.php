@@ -36,6 +36,7 @@ $cn_kind = cn_v2_kind();
 	<article class="layout__main"><div class="prose entry"><?php the_content(); ?></div><?php cn_v2_author(); ?></article>
 	<?php cn_v2_sidebar( false ); ?>
 </div>
+<?php cn_v2_side_extra(); ?>
 <?php endif; ?>
 <?php
 cn_v2_cta_band();

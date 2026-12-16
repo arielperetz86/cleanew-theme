@@ -15,7 +15,10 @@ if ( 'city' === $cn_kind && isset( $cn_cities[ get_the_ID() ] ) ) {
 }
 $cn_raw  = (string) get_post_field( 'post_content', get_the_ID() );
 $cn_ba   = cn_v2_page_before_after( $cn_raw );
-$cn_desc = wp_strip_all_tags( cn_seo_description() );
+$cn_desc = ( 'city' === $cn_kind ) ? cn_v2_city_intro( get_the_ID() ) : '';
+if ( '' === $cn_desc ) {
+	$cn_desc = wp_strip_all_tags( cn_seo_description() );
+}
 ?>
 <?php
 if ( ! $cn_ba ) {
@@ -104,6 +107,7 @@ if ( ! $cn_ba ) {
 
 	<?php cn_v2_sidebar(); ?>
 </div>
+<?php cn_v2_side_extra(); ?>
 
 <section class="sec sec--steps">
 	<div class="wrap">

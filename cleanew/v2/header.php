@@ -24,9 +24,7 @@
 </div>
 <header class="hd">
 	<div class="wrap hd__in">
-		<a class="hd__logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="נקי כמו חדש, לדף הבית">
-			<img src="<?php echo esc_url( get_template_directory_uri() . '/images/logo-mobile.webp' ); ?>" alt="נקי כמו חדש - חברת ניקיון" width="547" height="151" fetchpriority="high">
-		</a>
+		<div class="hd__logo"><?php echo cn_v2_logo(); // phpcs:ignore ?></div>
 		<nav class="hd__nav" id="v2nav" aria-label="תפריט ראשי">
 			<div class="hd__navtop"><b>תפריט</b><button class="hd__x" type="button" data-nav-close aria-label="סגירת התפריט"><?php echo cn_v2_svg( 'close' ); // phpcs:ignore ?></button></div>
 			<?php add_filter( 'wp_nav_menu_objects', 'cn_v2_group_menu', 10, 2 ); ?>
