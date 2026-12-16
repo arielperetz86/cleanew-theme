@@ -28,3 +28,9 @@
 .cn-expert__list li{margin:0 0 4px;break-inside:avoid}
 @media (max-width:600px){.cn-expert__list{columns:1}}
 .cn-expert .cn-expert__pic{width:56px!important;height:56px!important;max-width:56px!important;margin:0!important;display:block}.cn-expert__by{text-align:right}
+/* Smaller cookie notice */
+#cookie-notice{font-size:12px;line-height:17px}
+#cookie-notice .cookie-notice-container{padding:6px 36px 6px 12px}
+#cookie-notice .cn-text-container{margin:0 0 0 8px}
+#cookie-notice .cn-button:not(.cn-button-custom){font-size:12px;padding:6px 10px;margin:0 0 0 6px}
+@media (max-width:900px){#cookie-notice .cn-text-container{margin:0 0 4px}#cookie-notice .cn-button:not(.cn-button-custom){margin:0 3px}}
