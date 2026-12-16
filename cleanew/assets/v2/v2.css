@@ -1064,3 +1064,20 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 }
 .blk>*,.blk__pic{min-width:0}.chk{box-sizing:border-box;min-width:0;max-width:100%}.chk__tabs,.chk__list,.chk__list li,.chk__list label{min-width:0}
 @media (max-width:700px){.chk__list label{overflow-wrap:anywhere}}
+/* "חדש באתר" side list (from the old sidebar) */
+.news{margin-top:16px;padding:18px 18px 8px;border-radius:20px;background:#fff;border:1px solid #e1e9f1;box-shadow:0 10px 26px rgba(15,44,76,.08)}
+.news__t{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;color:#0f2c4c;margin:0 0 8px}
+.news__t svg{width:18px;height:18px;fill:#2ed3a0}
+.news__l{list-style:none;margin:0;padding:0}
+.news__l li{padding:10px 0;border-top:1px solid #edf2f7}.news__l li:first-child{border-top:0}
+.news__l a{display:block;font-weight:700;color:#0f2c4c;text-decoration:none;font-size:15px;line-height:1.35}.news__l a:hover{color:#14a37a}
+.news__l time{display:block;font-size:12px;color:#6b7b8c;margin-top:3px}
+.cmap{position:relative;height:100%;min-height:360px;border-radius:24px;overflow:hidden;background:#dfe8f1 linear-gradient(135deg,#e8f0f7,#d3e1ee)}
+.cmap__map{position:absolute;inset:0}.cmap__map iframe{width:100%;height:100%;border:0;display:block;filter:saturate(.9)}
+.cmap__pin{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%)}.cmap__pin svg{width:44px;height:44px;fill:#0f2c4c}
+.cmap__map.is-on .cmap__pin{display:none}
+.cmap__card{position:absolute;right:14px;bottom:14px;left:14px;background:rgba(255,255,255,.96);border-radius:18px;padding:14px 16px;box-shadow:0 12px 30px rgba(15,44,76,.18)}
+.cmap__h{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:900;color:#0f2c4c;margin-bottom:8px}.cmap__h svg{width:18px;height:18px;fill:#2ed3a0}
+.cmap__hoods{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cmap__hoods li{background:#0f2c4c;color:#fff;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700}
+@media (max-width:900px){.cmap{min-height:320px}.cmap__hoods li{font-size:12px;padding:3px 9px}}

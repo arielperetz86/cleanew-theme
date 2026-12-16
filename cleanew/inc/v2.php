@@ -771,7 +771,19 @@ function cn_v2_sidebar( $calc = true ) {
 	$cn_sf = get_field( 'sidebar_contact_form', 'option' );
 	echo '<aside class="layout__side">';
 	if ( $cn_sf ) {
-		echo '<div class="sbox"><div class="card side-form" data-move-form><h2 class="card__t">' . wp_kses_post( get_field( 'sidebar_form_heading', 'option' ) ) . '</h2><p class="card__s">' . wp_kses_post( get_field( 'sidebar_form_number', 'option' ) ) . '</p>' . $cn_sf . '</div></div>'; // phpcs:ignore
+		echo '<div class="sbox"><div class="card side-form" data-move-form><h2 class="card__t">' . wp_kses_post( get_field( 'sidebar_form_heading', 'option' ) ) . '</h2><p class="card__s">' . wp_kses_post( get_field( 'sidebar_form_number', 'option' ) ) . '</p>' . $cn_sf . '</div>'; // phpcs:ignore
+	}
+	// "חדש באתר" (was in the old sidebar): the 5 most recently updated pages.
+	$cn_new = get_posts( array( 'post_type' => 'page', 'numberposts' => 5, 'orderby' => 'modified', 'order' => 'DESC', 'post__not_in' => array( get_the_ID() ) ) );
+	if ( $cn_new ) {
+		echo '<div class="card news"><h2 class="news__t">' . cn_v2_svg( 'spark' ) . 'חדש באתר</h2><ul class="news__l">'; // phpcs:ignore
+		foreach ( $cn_new as $cn_p ) {
+			echo '<li><a href="' . esc_url( get_permalink( $cn_p ) ) . '">' . esc_html( get_the_title( $cn_p ) ) . '</a><time datetime="' . esc_attr( get_post_modified_time( 'c', false, $cn_p ) ) . '">עודכן ב-' . esc_html( get_post_modified_time( 'd/m/y', false, $cn_p ) ) . '</time></li>';
+		}
+		echo '</ul></div>';
+	}
+	if ( $cn_sf ) {
+		echo '</div>';
 	}
 	echo '</aside>';
 }
@@ -995,6 +1007,15 @@ function cn_v2_city_intro( $id ) {
 	if ( 'count' === $id ) {
 		return count( $n );
 	}
+	if ( is_string( $id ) && 0 === strpos( $id, 'hoods:' ) ) {
+		$k = (int) substr( $id, 6 );
+		if ( ! isset( $n[ $k ] ) ) {
+			return array();
+		}
+		$t = preg_replace( '/^שכונות\s+/u', '', $n[ $k ][0] );
+		$parts = preg_split( '/,\s*|\s+ו(?=[^\s]+(?:\s[^\s]+){0,3}$)/u', $t );
+		return array_values( array_filter( array_map( 'trim', $parts ) ) );
+	}
 	if ( ! isset( $n[ $id ] ) ) {
 		return '';
 	}
@@ -1119,4 +1140,25 @@ function cn_v2_hero_claim( $html ) {
 function cn_v2_hero_acts() {
 	return '<div class="hacts"><a class="hact hact--wa" href="' . esc_url( CN_WA_URL ) . '" target="_blank" rel="noopener"><span class="hact__ico">' . cn_v2_svg( 'wa' ) . '</span><span class="hact__t"><b>הצעת מחיר בוואטסאפ</b><small>תשובה מהירה, בלי התחייבות</small></span></a>'
 		. '<a class="hact hact--tel" href="tel:' . esc_attr( CN_PHONE_TEL ) . '"><span class="hact__ico">' . cn_v2_svg( 'phone' ) . '</span><span class="hact__t"><b>חייגו עכשיו</b><small>' . esc_html( CN_PHONE_TXT ) . '</small></span></a></div>';
+}
+
+/**
+ * City hero map (Ariel 16.12 23:50): a real map of the city instead of the shared banner,
+ * with the neighbourhoods we serve as live text. The map iframe is injected after page load
+ * (data-src) so it does not hurt speed; the text is in the HTML for Google.
+ */
+function cn_v2_city_map( $id, $name ) {
+	$hoods = cn_v2_city_intro( 'hoods:' . $id );
+	$q     = rawurlencode( $name . ', ישראל' );
+	$o  = '<div class="cmap"><div class="cmap__map" data-map-src="https://maps.google.com/maps?q=' . $q . '&z=13&hl=iw&output=embed" role="img" aria-label="מפת ' . esc_attr( $name ) . '"><span class="cmap__pin">' . cn_v2_svg( 'pin' ) . '</span></div>';
+	$o .= '<div class="cmap__card"><b class="cmap__h">' . cn_v2_svg( 'pin' ) . 'מנקים בכל ' . esc_html( $name ) . '</b>';
+	if ( $hoods ) {
+		$o .= '<ul class="cmap__hoods">';
+		foreach ( $hoods as $h ) {
+			$o .= '<li>' . esc_html( $h ) . '</li>';
+		}
+		$o .= '</ul>';
+	}
+	$o .= '</div></div>';
+	return $o;
 }

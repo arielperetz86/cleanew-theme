@@ -278,3 +278,6 @@ document.querySelectorAll('[data-chk]').forEach(function(c){
  }
  boxes.forEach(function(b){b.addEventListener('change',function(){c.classList.add('is-used');upd()})});
 });
+/* City map: load the iframe after the page has loaded (keeps the page fast) */
+(function(){var m=document.querySelectorAll('[data-map-src]');if(!m.length)return;function go(){m.forEach(function(e){var f=document.createElement('iframe');f.src=e.getAttribute('data-map-src');f.loading='lazy';f.title=e.getAttribute('aria-label')||'מפה';f.referrerPolicy='no-referrer-when-downgrade';e.appendChild(f);e.classList.add('is-on')})}
+if(document.readyState==='complete')setTimeout(go,1500);else addEventListener('load',function(){setTimeout(go,1500)})})();
