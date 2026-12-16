@@ -809,3 +809,36 @@ function cn_v2_city_intro( $id ) {
 	}
 	return 'מזמינים ניקיון ב' . $city . '? אנחנו עובדים ב' . $n[ $id ][0] . '. ' . $n[ $id ][1] . ' מקבלים ניקיון יסודי, מהרצפה ועד החלונות.';
 }
+
+/**
+ * Phone viewer for the review (test copy only): every page in a phone-sized frame, with
+ * next / previous and a page list. /?cnphone=1 (optionally &p=ID). Never on the live site.
+ */
+add_action( 'template_redirect', function () {
+	if ( ! cn_v2_staging() || empty( $_GET['cnphone'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return;
+	}
+	$items = array( array( 0, 'דף הבית', home_url( '/' ) ) );
+	$q     = get_posts( array( 'post_type' => array( 'page', 'post' ), 'post_status' => 'publish', 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+	foreach ( $q as $p ) {
+		if ( (int) get_option( 'page_on_front' ) === $p->ID ) {
+			continue;
+		}
+		$items[] = array( $p->ID, get_the_title( $p ), get_permalink( $p ) );
+	}
+	$start = isset( $_GET['p'] ) ? absint( $_GET['p'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
+	nocache_headers();
+	header( 'X-Robots-Tag: noindex, nofollow' );
+	?><!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>נקי כמו חדש - תצוגת נייד</title>
+<style>body{margin:0;font:15px/1.5 Heebo,Arial,sans-serif;background:#e9eef3;color:#0f2742;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.bar{position:sticky;top:0;width:100%;background:#0f2742;color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px;flex-wrap:wrap;box-sizing:border-box;z-index:2}
+.bar select{max-width:420px;width:60vw;padding:8px;border-radius:10px;border:0;font:inherit}.bar button,.bar a{background:#6be3b0;color:#0f2742;border:0;border-radius:999px;padding:8px 16px;font:700 15px Heebo,Arial;cursor:pointer;text-decoration:none}
+.bar span{opacity:.8}.phone{margin:18px 0 30px;width:390px;height:844px;border:12px solid #0f2742;border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(15,39,66,.25)}
+.phone iframe{width:390px;height:100%;border:0;display:block}@media(max-width:440px){.phone{border:0;border-radius:0;width:100vw;height:calc(100vh - 110px);margin:0}.phone iframe{width:100%}}</style></head><body>
+<div class="bar"><button type="button" id="pv">→ הקודם</button><select id="sel"><?php foreach ( $items as $i => $it ) : ?><option value="<?php echo esc_url( $it[2] ); ?>" data-id="<?php echo (int) $it[0]; ?>"<?php selected( $start, $it[0] ); ?>><?php echo esc_html( ( $i + 1 ) . '. ' . $it[1] ); ?></option><?php endforeach; ?></select><button type="button" id="nx">הבא ←</button><span id="ct"></span><a id="op" href="#" target="_blank" rel="noopener">פתיחה בלשונית</a></div>
+<div class="phone"><iframe id="fr" title="תצוגת נייד"></iframe></div>
+<script>(function(){var s=document.getElementById('sel'),f=document.getElementById('fr'),c=document.getElementById('ct'),o=document.getElementById('op');function go(){var u=s.value;f.src=u;o.href=u;c.textContent=(s.selectedIndex+1)+' / '+s.options.length;history.replaceState(null,'','?cnphone=1&p='+s.options[s.selectedIndex].getAttribute('data-id'));}s.onchange=go;document.getElementById('nx').onclick=function(){if(s.selectedIndex<s.options.length-1){s.selectedIndex++;go();}};document.getElementById('pv').onclick=function(){if(s.selectedIndex>0){s.selectedIndex--;go();}};go();})();</script>
+</body></html>
+	<?php
+	exit;
+}, 1 );
