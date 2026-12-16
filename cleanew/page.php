@@ -95,9 +95,9 @@
                         <div class="cube-item-inner">
                             <div class="cube-thumb">
                                 <?php if($thumbnail != ''): ?>
-                                <a href="<?php the_permalink(); ?>"><img src="<?php echo $service_pic_url; ?>" alt=""></a>
+                                <a href="<?php the_permalink(); ?>"><img src="<?php echo $service_pic_url; ?>" alt="<?php the_title_attribute(); ?>"></a>
                                 <?php else: ?>
-                                <a href="<?php the_permalink(); ?>"><img src="<?php bloginfo('template_directory'); ?>/images/pest-thumb-05.png" alt=""></a>
+                                <a href="<?php the_permalink(); ?>"><img src="<?php bloginfo('template_directory'); ?>/images/pest-thumb-05.png" alt="<?php the_title_attribute(); ?>"></a>
                                 <?php endif; ?>
                             </div>
                             <h4><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
@@ -125,9 +125,9 @@
                         <div class="cube-item-inner">
                             <div class="cube-thumb">
                                 <?php if($thumbnail != ''): ?>
-                                <a href="<?php the_permalink(); ?>"><img src="<?php echo $service_pic_url; ?>" alt=""></a>
+                                <a href="<?php the_permalink(); ?>"><img src="<?php echo $service_pic_url; ?>" alt="<?php the_title_attribute(); ?>"></a>
                                 <?php else: ?>
-                                <a href="<?php the_permalink(); ?>"><img src="<?php bloginfo('template_directory'); ?>/images/pest-thumb-05.png" alt=""></a>
+                                <a href="<?php the_permalink(); ?>"><img src="<?php bloginfo('template_directory'); ?>/images/pest-thumb-05.png" alt="<?php the_title_attribute(); ?>"></a>
                                 <?php endif; ?>
                             </div>
                             <h4><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>

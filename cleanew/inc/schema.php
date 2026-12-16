@@ -8,6 +8,10 @@
  */
 defined( 'ABSPATH' ) || exit;
 
+if ( ! defined( 'CN_HOME_FROM_PRICE' ) ) {
+	define( 'CN_HOME_FROM_PRICE', 600 );
+}
+
 const CN_PHONE = '+972-53-352-5195';
 
 function cn_sid( $frag ) {
@@ -191,7 +195,11 @@ function cn_schema_service( $post, $url, $title ) {
 	}
 	$area = array( '@type' => 'Country', 'name' => 'ישראל' );
 	if ( preg_match( '/^חברת-ניקיון-ב(.+)$/u', $slug, $m ) ) {
-		$area = array( '@type' => 'City', 'name' => str_replace( '-', ' ', $m[1] ) );
+		$area = array(
+			'@type'            => 'City',
+			'name'             => str_replace( '-', ' ', $m[1] ),
+			'containedInPlace' => array( '@type' => 'Country', 'name' => 'ישראל' ),
+		);
 	}
 	$s = array(
 		'@type'       => 'Service',
@@ -207,15 +215,26 @@ function cn_schema_service( $post, $url, $title ) {
 	if ( $desc ) {
 		$s['description'] = $desc;
 	}
+	$from = 0;
 	if ( preg_match( '/(\d[\d,]*)\s*₪/u', $seo_title . ' ' . $title, $m ) ) {
+		$from = (float) str_replace( ',', '', $m[1] );
+	} elseif ( preg_match( '/^(חברת-ניקיון-ב|ניקיון-דיר|ניקיון-בתים|ניקיון-בית)/u', $slug ) ) {
+		$from = (float) CN_HOME_FROM_PRICE; // the site-wide "from" price for home / apartment cleaning.
+	}
+	if ( $from > 0 ) {
 		$s['offers'] = array(
 			'@type'              => 'Offer',
 			'url'                => $url,
+			'price'              => $from,
 			'priceCurrency'      => 'ILS',
+			'description'        => 'החל מ-' . number_format_i18n( $from ) . ' ₪',
 			'availability'       => 'https://schema.org/InStock',
+			'areaServed'         => $area,
+			'seller'             => array( '@id' => cn_sid( 'localbusiness' ) ),
 			'priceSpecification' => array(
 				'@type'         => 'PriceSpecification',
-				'minPrice'      => (float) str_replace( ',', '', $m[1] ),
+				'minPrice'      => $from,
+				'price'         => $from,
 				'priceCurrency' => 'ILS',
 			),
 		);

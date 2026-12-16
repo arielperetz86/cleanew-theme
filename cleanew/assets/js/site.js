@@ -202,14 +202,14 @@
 		var slides = $$(':scope > li', ul);
 		if (slides.length < 2) { return; }
 		var cur = 0, timer;
-		ul.classList.add('slick-initialized', 'slick-slider');
+		ul.classList.add('slick-initialized', 'slick-slider'); ul.setAttribute('role', 'region'); ul.setAttribute('aria-label', 'המלצות');
 		var list = d.createElement('div'); list.className = 'slick-list draggable';
-		var track = d.createElement('div'); track.className = 'slick-track';
+		var track = d.createElement('div'); track.className = 'slick-track'; track.setAttribute('role', 'list');
 		slides.forEach(function (s, i) { s.classList.add('slick-slide'); s.setAttribute('data-slick-index', i); track.appendChild(s); });
 		list.appendChild(track);
 		var prev = d.createElement('button'), next = d.createElement('button');
-		prev.className = 'slick-prev slick-arrow'; prev.type = 'button'; prev.setAttribute('aria-label', 'Previous'); prev.textContent = 'Previous';
-		next.className = 'slick-next slick-arrow'; next.type = 'button'; next.setAttribute('aria-label', 'Next'); next.textContent = 'Next';
+		prev.className = 'slick-prev slick-arrow'; prev.type = 'button'; prev.setAttribute('aria-label', 'הקודם'); prev.textContent = 'Previous';
+		next.className = 'slick-next slick-arrow'; next.type = 'button'; next.setAttribute('aria-label', 'הבא'); next.textContent = 'Next';
 		ul.appendChild(prev); ul.appendChild(list); ul.appendChild(next);
 		var sw = 0;
 		function size() {
