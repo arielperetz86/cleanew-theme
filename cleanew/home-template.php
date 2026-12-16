@@ -85,58 +85,12 @@ Template Name: Home Page
         </div>
     </div>
 </section>
-<?php if ( function_exists( 'cn_pv' ) && cn_pv() ) : ?>
 <section class="cn-gr-area">
     <div class="container">
         <div class="cn-gr-area__title"><span><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_sub_title' ) ) ); ?></span><strong><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_title' ) ) ); ?></strong></div>
         <?php echo cn_reviews_roller(); // phpcs:ignore ?>
     </div>
 </section>
-<?php else : ?>
-<section class="home-testimonial-area">
-    <div class="container">
-        <div class="home-testimonial-box">
-            <div class="testimonial-box-right">
-                <?php $testimonial_title_txt = get_field('testimonial_title'); ?>
-                <?php $testimonial_sub_title_txt = get_field('testimonial_sub_title'); ?>
-                <div class="home-testimonial-title">
-                    <div id="titloo"><?php echo $testimonial_sub_title_txt; ?></div>
-                    <div id="titloobelow"><?php echo $testimonial_title_txt; ?></div>
-                </div>
-            </div>
-            <div class="testimonial-box-left">
-                <?php if( have_rows('testimonial', 34) ): ?>
-                <div class="home-testimonial">
-                    <div id="sidebar-owl-demo" class="owl-carousel">
-                        <?php while ( have_rows('testimonial', 34) ) : the_row(); ?>
-                        <?php $author_picture_url = get_sub_field('author_picture'); ?>
-                        <?php $author_name_txt = get_sub_field('author_name'); ?>
-                        <?php $author_feedback_txt = get_sub_field('author_feedback'); ?>
-                        <?php 
-                            $params = array('width' => 150, 'height' => 150);
-                            $author_pic_url = bfi_thumb($author_picture_url, $params);
-                        ?>
-                        <div class="item">
-                            <div class="testimonial-item">
-                                <div class="testimonial-author-pic">
-                                    <img src="<?php echo $author_pic_url; ?>" alt="">
-                                </div>
-                                <div class="testimonial-feedback">
-                                    <?php echo $author_feedback_txt; ?>
-                                </div>
-                                <div id="titlooname"><?php echo $author_name_txt; ?></div> 
-                            </div>
-                        </div>
-                        <?php endwhile; ?>
-                    </div>
-                </div>
-                <?php endif; ?>
-                <?php wp_reset_query(); ?>
-            </div>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
 <section class="bottom-content-area">
     <div class="container">
         <?php if( have_rows('bottom_content_list') ): ?>
