@@ -201,4 +201,32 @@
 		t.classList.add('t-ok');
 		if (!t.parentNode.classList.contains('t-wrap')) { var w = d.createElement('div'); w.className = 't-wrap'; t.parentNode.insertBefore(w, t); w.appendChild(t); }
 	});
+
+	/* Rails with arrows and dots (home services: 5 in a row; Google reviews: 3 cards) */
+	$$('.cn-gr').forEach(function (g) {
+		var tr = g.querySelector('.cn-gr__track'), l = g.querySelectorAll('.cn-gr__list');
+		if (!tr || !l.length) { return; }
+		for (var i = 1; i < l.length; i++) { l[i].parentNode.removeChild(l[i]); }
+		tr.style.animation = 'none'; g.classList.add('cn-gr--rail'); l[0].setAttribute('data-rail', '');
+	});
+	$$('[data-rail]').forEach(function (r) {
+		var box = d.createElement('div'); box.className = 'rail';
+		r.parentNode.insertBefore(box, r); box.appendChild(r);
+		function step() { var c = r.firstElementChild; return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(r).columnGap || 16) : r.clientWidth; }
+		[['prev', 1, 'הקודם'], ['next', -1, 'הבא']].forEach(function (a) {
+			var b = d.createElement('button'); b.type = 'button'; b.className = 'rail__btn rail__btn--' + a[0]; b.setAttribute('aria-label', a[2]);
+			b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="' + (a[1] > 0 ? 'M9.3 6.3 15 12l-5.7 5.7 1.4 1.4L17.8 12l-7.1-7.1z' : 'M14.7 6.3 9 12l5.7 5.7-1.4 1.4L6.2 12l7.1-7.1z') + '"/></svg>';
+			b.addEventListener('click', function () { r.scrollBy({ left: a[1] * step(), behavior: 'smooth' }); });
+			box.appendChild(b);
+		});
+		var dots = d.createElement('div'); dots.className = 'rail__dots'; box.appendChild(dots);
+		function paint() {
+			var n = Math.max(1, Math.round(r.scrollWidth / r.clientWidth)), cur = Math.min(n - 1, Math.round(Math.abs(r.scrollLeft) / Math.max(1, r.scrollWidth - r.clientWidth) * (n - 1)));
+			if (dots.children.length !== n) { dots.innerHTML = ''; for (var k = 0; k < n; k++) { dots.appendChild(d.createElement('i')); } }
+			Array.prototype.forEach.call(dots.children, function (x, k) { x.className = k === cur ? 'on' : ''; });
+			box.classList.toggle('rail--static', r.scrollWidth <= r.clientWidth + 4);
+		}
+		r.addEventListener('scroll', function () { requestAnimationFrame(paint); }, { passive: true });
+		window.addEventListener('resize', paint); paint();
+	});
 })();

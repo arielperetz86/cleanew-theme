@@ -21,7 +21,7 @@ $cn_uri = get_template_directory_uri();
 <section class="sec" id="services">
 	<div class="wrap">
 		<div class="sec__head"><span class="eyebrow">השירותים שלנו</span><div class="sec__title sec__title--line"><?php echo get_field( 'service_heading' ); // phpcs:ignore ?></div></div>
-		<div class="svc-grid">
+		<div class="svc-grid svc-grid--rail" data-rail>
 		<?php
 		if ( have_rows( 'our_services' ) ) :
 			while ( have_rows( 'our_services' ) ) :
@@ -69,11 +69,6 @@ $cn_uri = get_template_directory_uri();
 			<h2 class="h2">לפני ואחרי: ההבדל ניכר</h2>
 			<p>תמונות אמיתיות מעבודות שלנו. גררו את הפס כדי לראות את ההבדל לפני הניקיון ואחריו.</p>
 			<a class="btn btn--line" href="<?php echo esc_url( get_permalink( 34 ) ); ?>"><span>צפו בעוד עבודות שלנו</span><?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></a>
-			<div class="ba-thumbs" role="tablist" aria-label="בחירת עבודה">
-				<?php foreach ( $cn_ba as $cn_i => $cn_b ) : ?>
-				<button type="button" role="tab" aria-selected="<?php echo 0 === $cn_i ? 'true' : 'false'; ?>" data-ba-src="<?php echo esc_url( $cn_b['src'] ); ?>" data-ba-alt="<?php echo esc_attr( $cn_b['alt'] ); ?>" style="background-image:url('<?php echo esc_url( $cn_b['src'] ); ?>')"><span class="sr"><?php echo esc_html( $cn_b['alt'] ); ?></span></button>
-				<?php endforeach; ?>
-			</div>
 		</div>
 		<?php cn_v2_ba( $cn_ba[0], 'ba--switch' ); ?>
 	</div>
@@ -91,7 +86,7 @@ $cn_uri = get_template_directory_uri();
 	</div></div>
 </section>
 
-<section class="sec">
+<section class="sec sec--tst">
 	<div class="wrap">
 		<div class="sec__head"><span class="eyebrow"><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_sub_title' ) ) ); ?></span><h2 class="h2 h2--line"><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_title' ) ) ); ?></h2></div>
 		<?php echo cn_reviews_roller(); // phpcs:ignore ?>
