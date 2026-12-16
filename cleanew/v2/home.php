@@ -60,6 +60,8 @@ $cn_uri = get_template_directory_uri();
 	</div>
 </section>
 
+<?php cn_v2_stats(); ?>
+
 <?php $cn_ba = cn_v2_before_after(); ?>
 <?php if ( $cn_ba ) : ?>
 <section class="sec sec--mint">
@@ -121,24 +123,21 @@ $cn_uri = get_template_directory_uri();
 
 
 <?php if ( have_rows( 'bottom_content_list' ) ) : ?>
-<section class="sec sec--soft">
+<section class="sec sec--soft sec--blk">
 	<div class="wrap">
 	<?php
-	$cn_i = 0;
+	$cn_rows = array();
 	while ( have_rows( 'bottom_content_list' ) ) :
 		the_row();
-		$cn_i++;
 		$cn_p = get_sub_field( 'bottom_content_picture' );
 		// Ariel 16.12: the 'פוליש למשרדים' promo banner is not shown on the home page.
 		if ( $cn_p && false !== strpos( rawurldecode( (string) $cn_p ), 'פוליש-למשרדים' ) ) {
 			$cn_p = '';
 		}
-		?>
-		<div class="split split--alt<?php echo 0 === $cn_i % 2 ? ' split--rev' : ''; ?>">
-			<div class="split__txt prose"><?php echo get_sub_field( 'bottom_content_info' ); // phpcs:ignore ?></div>
-			<?php if ( $cn_p ) : ?><div class="split__pic"><img src="<?php echo esc_url( $cn_p ); ?>" alt=""<?php echo cn_img_dims( $cn_p ); // phpcs:ignore ?> loading="lazy" decoding="async"></div><?php endif; ?>
-		</div>
-	<?php endwhile; ?>
+		$cn_rows[] = array( 'html' => get_sub_field( 'bottom_content_info' ), 'pic' => $cn_p );
+	endwhile;
+	cn_v2_text_blocks( $cn_rows );
+	?>
 	</div>
 </section>
 <?php endif; ?>

@@ -229,4 +229,19 @@
 		r.addEventListener('scroll', function () { requestAnimationFrame(paint); }, { passive: true });
 		window.addEventListener('resize', paint); paint();
 	});
+
+	// Numbers band: count up once when it comes into view.
+	var sn = d.querySelectorAll('[data-count]');
+	if (sn.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		var io = new IntersectionObserver(function (es) {
+			es.forEach(function (e) {
+				if (!e.isIntersecting) return;
+				io.unobserve(e.target);
+				var el = e.target, to = parseFloat(el.getAttribute('data-count')), dec = (el.getAttribute('data-count').split('.')[1] || '').length, t0 = 0;
+				function st(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1200); el.textContent = (to * (1 - Math.pow(1 - k, 3))).toFixed(dec); if (k < 1) requestAnimationFrame(st); }
+				requestAnimationFrame(st);
+			});
+		}, { threshold: .4 });
+		sn.forEach(function (el) { io.observe(el); });
+	}
 })();

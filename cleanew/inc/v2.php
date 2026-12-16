@@ -534,6 +534,68 @@ function cn_v2_group_menu( $items, $args ) {
 	return $out;
 }
 
+/**
+ * Home numbers band (Ariel 16.12: "רכיב עם נתונים שאנשים אוהבים לשמוע").
+ * Real numbers only: Google rating and review count from the cached Google data,
+ * 20 years from the site's own text, cities = city pages with their own text.
+ */
+function cn_v2_stats() {
+	$g = function_exists( 'cn_reviews_data' ) ? cn_reviews_data() : array();
+	$r = isset( $g['rating'] ) && $g['rating'] ? (float) $g['rating'] : 0;
+	$t = isset( $g['total'] ) ? (int) $g['total'] : 0;
+	$items = array( array( '20', '+', 'שנות ניסיון', 'בניקיון בתים, משרדים ופוליש' ) );
+	if ( $r ) {
+		$items[] = array( number_format( $r, 1 ), '★', 'דירוג בגוגל', 'ממוצע הביקורות של לקוחות' );
+	}
+	if ( $t ) {
+		$items[] = array( (string) $t, '+', 'ביקורות בגוגל', 'מלקוחות אמיתיים, אפשר לקרוא' );
+	}
+	$items[] = array( (string) cn_v2_city_intro( 'count' ), '+', 'ערים ויישובים', 'מחיפה ועד באר שבע' );
+	$o = '<section class="sec stats" aria-label="נקי כמו חדש במספרים"><div class="wrap"><div class="stats__head"><span class="eyebrow eyebrow--light">במספרים</span><h2 class="h2">נקי כמו חדש במספרים</h2></div><ul class="stats__list">';
+	foreach ( $items as $it ) {
+		$o .= '<li><b class="stats__n"><span data-count="' . esc_attr( $it[0] ) . '">' . esc_html( $it[0] ) . '</span><i>' . esc_html( $it[1] ) . '</i></b><span class="stats__t">' . esc_html( $it[2] ) . '</span><span class="stats__d">' . esc_html( $it[3] ) . '</span></li>';
+	}
+	$o .= '</ul><a class="stats__more" href="' . esc_url( home_url( '/review/' ) ) . '" rel="nofollow">לכל הביקורות בגוגל ' . cn_v2_svg( 'go' ) . '</a></div></section>';
+	echo $o; // phpcs:ignore
+}
+
+/**
+ * Home bottom text: each H2 section becomes its own card with a photo next to it
+ * (Ariel 16.12: a text block must have a matching photo on its other side).
+ * Photos are the site's own clean photos, picked by topic.
+ */
+function cn_v2_text_blocks( $rows ) {
+	$pool = array( 1538, 933, 1143, 885, 556, 878, 725, 1935, 717 );
+	$out  = array();
+	foreach ( $rows as $row ) {
+		$parts = preg_split( '/(?=<h2[\s>])/i', (string) $row['html'] );
+		$own   = $row['pic'];
+		foreach ( $parts as $p ) {
+			if ( '' === trim( wp_strip_all_tags( $p ) ) ) {
+				continue;
+			}
+			$p = preg_replace( '#<p>(?:\s|&nbsp;|\xC2\xA0)*</p>#u', '', $p );
+			if ( $own ) {
+				$img = '<img src="' . esc_url( $own ) . '" alt=""' . cn_img_dims( $own ) . ' loading="lazy" decoding="async">';
+				$own = '';
+			} else {
+				$id  = array_shift( $pool );
+				$img = $id ? wp_get_attachment_image( $id, 'full', false, array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ) : '';
+			}
+			$out[] = array( $p, $img );
+		}
+	}
+	$i = 0;
+	foreach ( $out as $b ) {
+		$i++;
+		echo '<div class="blk' . ( 0 === $i % 2 ? ' blk--rev' : '' ) . '"><div class="blk__txt prose">' . $b[0] . '</div>'; // phpcs:ignore
+		if ( $b[1] ) {
+			echo '<div class="blk__pic">' . $b[1] . '</div>'; // phpcs:ignore
+		}
+		echo '</div>';
+	}
+}
+
 /** Trust strip with real numbers only. */
 /** Home trust card exactly as in the sketch: 4 line icons, title and line, dividers. */
 function cn_v2_trust_home() {
@@ -818,6 +880,9 @@ function cn_v2_city_intro( $id ) {
 		2494 => array( 'כרמי גת, השכונות הוותיקות ושכונות ההרחבה', 'דירות חדשות מקבלן ובתים' ),
 		278  => array( 'רמות, נווה זאב, נחל עשן, נחל בקע ושכונה ד', 'דירות, בתים פרטיים וקוטג\'ים' ),
 	);
+	if ( 'count' === $id ) {
+		return count( $n );
+	}
 	if ( ! isset( $n[ $id ] ) ) {
 		return '';
 	}
