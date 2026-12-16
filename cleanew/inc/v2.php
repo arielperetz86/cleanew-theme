@@ -1183,7 +1183,7 @@ function cn_v2_home_areas() {
 	foreach ( $cities as $c ) {
 		$by[ $c['region'] ][] = $c;
 	}
-	$o = '<section class="sec areas-band" aria-label="אזורי שירות"><div class="wrap"><div class="areas-band__head"><div><span class="eyebrow">אזורי שירות</span><h2 class="h2">מגיעים אליכם, מחיפה ועד באר שבע</h2><p>צוותים קבועים ב-' . count( $cities ) . ' ערים ויישובים. בחרו עיר כדי לראות את השכונות ואת העבודות שלנו בה.</p></div><a class="btn btn--light" href="' . esc_url( get_permalink( CN_AREAS_PAGE ) ) . '"><span>לכל אזורי השירות</span>' . cn_v2_svg( 'go' ) . '</a></div><div class="areas-band__cols">';
+	$o = '<section class="sec areas-band" aria-label="אזורי שירות"><div class="wrap"><div class="areas-band__head"><div><span class="eyebrow eyebrow--light">אזורי שירות</span><h2 class="h2">מגיעים אליכם, מחיפה ועד באר שבע</h2><p>צוותים קבועים ב-' . count( $cities ) . ' ערים ויישובים. בחרו עיר כדי לראות את השכונות ואת העבודות שלנו בה.</p></div><a class="btn btn--light" href="' . esc_url( get_permalink( CN_AREAS_PAGE ) ) . '"><span>לכל אזורי השירות</span>' . cn_v2_svg( 'go' ) . '</a></div><div class="areas-band__cols">';
 	foreach ( cn_v2_regions() as $k => $label ) {
 		if ( empty( $by[ $k ] ) ) {
 			continue;
