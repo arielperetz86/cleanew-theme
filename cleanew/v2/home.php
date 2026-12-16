@@ -112,7 +112,7 @@ $cn_uri = get_template_directory_uri();
 </section>
 
 <?php if ( have_rows( 'featured_list' ) ) : ?>
-<section class="sec sec--soft">
+<section class="sec stats stats--feat">
 	<div class="wrap">
 		<ul class="feat">
 		<?php

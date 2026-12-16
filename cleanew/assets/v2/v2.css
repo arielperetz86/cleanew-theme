@@ -962,3 +962,10 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .hero__ba .ba{border-width:4px;border-radius:20px}
 .brand-tag{font-size:16px;padding:7px 15px}
 }
+/* Home features band like the numbers band (Ariel 16.12 23:20) */
+.stats--feat .feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stats--feat .feat li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:none}
+.stats--feat .feat img{width:56px;height:56px;filter:brightness(0) saturate(100%) invert(74%) sepia(43%) saturate(560%) hue-rotate(104deg) brightness(95%) contrast(90%)}
+.stats--feat .feat b{font-size:20px;font-weight:900;color:#fff}
+.stats--feat .feat p{margin:0;font-size:15px;color:rgba(255,255,255,.75)}
+@media (max-width:900px){.stats--feat .feat{grid-template-columns:repeat(2,1fr);gap:12px}.stats--feat .feat li{padding:18px 10px}.stats--feat .feat b{font-size:16px}.stats--feat .feat img{width:44px;height:44px}}
