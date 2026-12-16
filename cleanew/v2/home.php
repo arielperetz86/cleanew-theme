@@ -23,6 +23,8 @@ $cn_uri = get_template_directory_uri();
 </section>
 <div class="wrap trust-wrap"><?php cn_v2_trust_home(); ?></div>
 
+<?php cn_v2_stats(); // Ariel 17.12 00:02: numbers above the services. ?>
+
 <section class="sec" id="services">
 	<div class="wrap">
 		<div class="sec__head"><span class="eyebrow">השירותים שלנו</span><div class="sec__title sec__title--line"><?php echo get_field( 'service_heading' ); // phpcs:ignore ?></div></div>
@@ -79,8 +81,6 @@ $cn_uri = get_template_directory_uri();
 </section>
 
 <?php echo cn_v2_home_areas(); // phpcs:ignore ?>
-
-<?php cn_v2_stats(); ?>
 
 <?php $cn_ba = cn_v2_before_after(); ?>
 <?php if ( $cn_ba ) : ?>
