@@ -3,7 +3,6 @@
  * v2 home. Every ACF field of the current home page is kept, in the new layout.
  */
 defined( 'ABSPATH' ) || exit;
-if ( cn_v2_staging() && isset( $_GET['cndbg'] ) ) { ini_set( 'display_errors', '1' ); error_reporting( E_ALL ); while ( ob_get_level() ) { ob_end_flush(); } }
 require CN_DIR . '/v2/header.php';
 $cn_uri = get_template_directory_uri();
 ?>
@@ -61,7 +60,7 @@ $cn_uri = get_template_directory_uri();
 	</div>
 </section>
 
-<?php try { cn_v2_stats(); } catch ( \Throwable $e ) { echo '<div id="cnerr">' . esc_html( $e->getMessage() . ' @' . $e->getLine() ) . '</div>'; } ?>
+<?php cn_v2_stats(); ?>
 
 <?php $cn_ba = cn_v2_before_after(); ?>
 <?php if ( $cn_ba ) : ?>
@@ -127,7 +126,7 @@ $cn_uri = get_template_directory_uri();
 <section class="sec sec--soft sec--blk">
 	<div class="wrap">
 	<?php
-	$cn_rows = array();
+	$cn_blk = array();
 	while ( have_rows( 'bottom_content_list' ) ) :
 		the_row();
 		$cn_p = get_sub_field( 'bottom_content_picture' );
@@ -135,9 +134,9 @@ $cn_uri = get_template_directory_uri();
 		if ( $cn_p && false !== strpos( rawurldecode( (string) $cn_p ), 'פוליש-למשרדים' ) ) {
 			$cn_p = '';
 		}
-		$cn_rows[] = array( 'html' => get_sub_field( 'bottom_content_info' ), 'pic' => $cn_p );
+		$cn_blk[] = array( 'html' => get_sub_field( 'bottom_content_info' ), 'pic' => $cn_p );
 	endwhile;
-	try { cn_v2_text_blocks( $cn_rows ); } catch ( \Throwable $e ) { echo '<div id="cnerr2">' . esc_html( $e->getMessage() . ' @' . $e->getLine() ) . '</div>'; }
+	cn_v2_text_blocks( $cn_blk ); // Not $cn_rows: that name is the fields stack global.
 	?>
 	</div>
 </section>
