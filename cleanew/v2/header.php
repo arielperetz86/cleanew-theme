@@ -8,6 +8,8 @@
 </head>
 <body <?php body_class(); ?>>
 <a class="skip" href="#main">דילוג לתוכן</a>
+<?php $cn_home = is_front_page(); ?>
+<?php if ( ! $cn_home ) : ?>
 <div class="ub">
 	<div class="wrap ub__in">
 		<ul class="ub__facts">
@@ -22,9 +24,10 @@
 		</div>
 	</div>
 </div>
-<header class="hd">
+<?php endif; ?>
+<header class="hd<?php echo $cn_home ? ' hd--dark' : ''; ?>">
 	<div class="wrap hd__in">
-		<div class="hd__logo"><?php echo cn_v2_logo(); // phpcs:ignore ?></div>
+		<div class="hd__logo"><?php echo cn_v2_logo( $cn_home ); // phpcs:ignore ?></div>
 		<nav class="hd__nav" id="v2nav" aria-label="תפריט ראשי">
 			<div class="hd__navtop"><b>תפריט</b><button class="hd__x" type="button" data-nav-close aria-label="סגירת התפריט"><?php echo cn_v2_svg( 'close' ); // phpcs:ignore ?></button></div>
 			<?php add_filter( 'wp_nav_menu_objects', 'cn_v2_group_menu', 10, 2 ); ?>
@@ -33,7 +36,12 @@
 			<div class="hd__navcta"><?php cn_v2_ctas(); ?></div>
 		</nav>
 		<div class="hd__act">
+			<?php if ( $cn_home ) : ?>
+			<a class="hd__wa" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?><span>וואטסאפ מהיר</span></a>
+			<a class="hd__ph" href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>"><b><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?><?php echo esc_html( CN_PHONE_TXT ); ?></b><small>שירות ייעוץ והצעת מחיר</small></a>
+			<?php else : ?>
 			<a class="btn btn--mint hd__quote" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><span>קבלו הצעת מחיר</span><?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></a>
+			<?php endif; ?>
 			<a class="hd__tel" href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>" aria-label="חיוג <?php echo esc_attr( CN_PHONE_TXT ); ?>"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?></a>
 			<button class="hd__burger" type="button" aria-controls="v2nav" aria-expanded="false" aria-label="פתיחת התפריט"><?php echo cn_v2_svg( 'menu' ); // phpcs:ignore ?></button>
 		</div>

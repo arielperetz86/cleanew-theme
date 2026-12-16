@@ -756,3 +756,18 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .ft [style*="background"]{background:none!important;color:var(--mint)!important;padding:0!important}
 .ft [style*="color"]{color:inherit!important}
 .ft__social a{text-decoration:none;font-size:14px}
+
+/* Home header (sketch): one navy row, white logo and menu, WhatsApp pill and phone */
+.hd--dark{background:var(--navy);border-bottom:0;box-shadow:none}
+.hd--dark .hd__nav .menu>li>a{color:#fff}
+.hd--dark .hd__nav .menu>li>a:hover,.hd--dark .hd__nav .menu>li.current-menu-item>a{color:var(--mint)}
+.hd--dark .hd__nav .menu>li.current-menu-item>a::before,.hd--dark .hd__nav .menu>li.current_page_item>a::before{background:var(--mint)}
+.hd__wa{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--navy)!important;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.hd__wa .ic{width:20px;height:20px}
+.hd__ph{display:flex;flex-direction:column;color:#fff!important;text-decoration:none;line-height:1.15;white-space:nowrap}
+.hd__ph b{display:inline-flex;align-items:center;gap:6px;font-size:21px;font-weight:800;direction:ltr}
+.hd__ph b .ic{width:18px;height:18px}
+.hd__ph small{font-size:12px;color:#cfdbe6;text-align:left}
+.hd--dark .hd__burger,.hd--dark .hd__tel{color:#fff}
+.hd--dark .hd__tel{background:var(--mint);color:var(--navy)}
+@media(max-width:1100px){.hd__wa,.hd__ph{display:none}.hd--dark .hd__nav .menu>li>a{color:var(--navy)}}
