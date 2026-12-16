@@ -812,6 +812,12 @@ function cn_v2_content( $calc = true ) {
 		echo '</div>';
 		$parts[ $ends[1] ] .= ob_get_clean();
 	}
+	// Long pages get the call to action band inside the text too (Ariel 16.12 23:20).
+	if ( count( $ends ) >= 10 ) {
+		ob_start();
+		cn_v2_ctas( 'ctas--band', 'קבלו הצעת מחיר עכשיו' );
+		$parts[ $ends[ (int) floor( count( $ends ) * 0.72 ) ] ] .= '<div class="band band--in" style="--band-img:url(\'' . esc_url( cn_v2_hero_photo() ) . '\')"><div class="band__in"><b class="band__t">מחפשים שירות ניקיון מקצועי, אמין וזמין?</b><p>צרו איתנו קשר עוד היום וקבלו הצעת מחיר משתלמת, ללא התחייבות.</p>' . ob_get_clean() . '</div></div>';
+	}
 	if ( count( $ends ) >= 4 ) {
 		$mid = $ends[ (int) floor( count( $ends ) / 2 ) ];
 		$parts[ $mid ] .= '<div class="mform-slot"></div>';
