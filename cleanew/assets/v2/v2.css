@@ -389,3 +389,5 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 @media(max-width:767px){.hero__pic img{aspect-ratio:16/9}}
 .hero__pic--fit{background:#fff}.hero__pic--fit img{object-fit:contain}
 .side-grid{padding-top:10px;padding-bottom:50px}.side-grid .layout__side{position:static;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
+.hd__tel b{white-space:nowrap}
+.hero__in>*{min-width:0}.finder__row input{min-width:0;flex:1}@media(max-width:767px){.map{max-height:400px}.finder__row .btn{padding-inline:14px}}
