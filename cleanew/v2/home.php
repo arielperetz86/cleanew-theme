@@ -41,8 +41,13 @@ $cn_uri = get_template_directory_uri();
 				$cn_icon  = get_sub_field( 'service_icon' );
 				$cn_pid   = $cn_link ? url_to_postid( $cn_link ) : 0;
 				if ( ! $cn_pid && $cn_link ) {
-					$cn_pg  = get_page_by_path( trim( urldecode( (string) wp_parse_url( $cn_link, PHP_URL_PATH ) ), '/' ) );
-					$cn_pid = $cn_pg ? $cn_pg->ID : 0;
+					$cn_path = trim( rawurldecode( (string) wp_parse_url( $cn_link, PHP_URL_PATH ) ), '/' );
+					$cn_map  = cn_custom_permalinks_map();
+					$cn_pid  = $cn_map[ $cn_path . '/' ] ?? ( $cn_map[ $cn_path ] ?? 0 );
+					if ( ! $cn_pid ) {
+						$cn_pg  = get_page_by_path( $cn_path );
+						$cn_pid = $cn_pg ? $cn_pg->ID : 0;
+					}
 				}
 				$cn_desc  = $cn_pid ? wp_trim_words( wp_strip_all_tags( cn_seo_vars( (string) get_post_meta( $cn_pid, '_yoast_wpseo_metadesc', true ), get_post( $cn_pid ) ) ), 14, '…' ) : '';
 				if ( ! $cn_desc && $cn_pid ) {
