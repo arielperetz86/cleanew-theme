@@ -41,10 +41,14 @@ $cn_uri = get_template_directory_uri();
 				$cn_icon  = get_sub_field( 'service_icon' );
 				$cn_pid   = $cn_link ? url_to_postid( $cn_link ) : 0;
 				$cn_img   = $cn_pid ? get_the_post_thumbnail_url( $cn_pid, 'medium_large' ) : '';
+				if ( ! $cn_img && $cn_pid ) {
+					$cn_att = get_children( array( 'post_parent' => $cn_pid, 'post_type' => 'attachment', 'post_mime_type' => 'image', 'numberposts' => 1, 'orderby' => 'menu_order ID', 'order' => 'ASC', 'fields' => 'ids' ) );
+					$cn_img = $cn_att ? wp_get_attachment_image_url( (int) reset( $cn_att ), 'medium_large' ) : '';
+				}
 				$cn_desc  = $cn_pid ? wp_trim_words( wp_strip_all_tags( cn_seo_vars( (string) get_post_meta( $cn_pid, '_yoast_wpseo_metadesc', true ), get_post( $cn_pid ) ) ), 14, '…' ) : '';
 				?>
-			<a class="svc" href="<?php echo esc_url( $cn_link ); ?>">
-				<span class="svc__img"><?php if ( $cn_img ) : ?><img src="<?php echo esc_url( $cn_img ); ?>" alt="" loading="lazy" decoding="async" width="400" height="260"><?php endif; ?></span>
+			<a class="svc<?php echo $cn_img ? '' : ' svc--noimg'; ?>" href="<?php echo esc_url( $cn_link ); ?>">
+				<?php if ( $cn_img ) : ?><span class="svc__img"><img src="<?php echo esc_url( $cn_img ); ?>" alt="" loading="lazy" decoding="async" width="400" height="260"></span><?php endif; ?>
 				<span class="svc__ic"><img src="<?php echo esc_url( $cn_icon ); ?>" alt="" loading="lazy" width="40" height="40"></span>
 				<span class="svc__t"><?php echo wp_kses_post( $cn_title ); ?></span>
 				<?php if ( $cn_desc ) : ?><span class="svc__d"><?php echo esc_html( $cn_desc ); ?></span><?php endif; ?>
