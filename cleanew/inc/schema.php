@@ -240,6 +240,7 @@ function cn_schema_service( $post, $url, $title ) {
 		);
 		if ( preg_match( '/(למ"ר|למ״ר|למטר|לרבוע)/u', $seo_title . ' ' . $title ) ) {
 			$s['offers']['priceSpecification']['unitText'] = 'מ"ר';
+			$s['offers']['description'] .= ' למ"ר';
 		}
 	}
 	return $s;
