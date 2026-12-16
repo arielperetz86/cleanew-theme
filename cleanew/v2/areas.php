@@ -42,12 +42,15 @@ $cn_js = array_values( array_map( function ( $c ) use ( $cn_regions ) {
 			</form>
 		</div>
 		<div class="hero__media">
-			<svg class="map" viewBox="-10 -10 360 860" role="img" aria-label="מפת אזורי השירות">
+			<svg class="map" viewBox="-130 -10 480 640" role="img" aria-label="מפת אזורי השירות">
 				<polygon class="map__land" points="<?php echo esc_attr( $cn_pts ); ?>"/>
 				<?php foreach ( $cn_cities as $cn_c ) : ?>
 				<a href="<?php echo esc_url( $cn_c['url'] ); ?>" class="map__pin" data-region="<?php echo esc_attr( $cn_c['region'] ); ?>">
 					<title><?php echo esc_html( $cn_c['title'] ); ?></title>
-					<circle cx="<?php echo esc_attr( $cn_px( $cn_c['lng'] ) ); ?>" cy="<?php echo esc_attr( $cn_py( $cn_c['lat'] ) ); ?>" r="5"/>
+					<circle cx="<?php echo esc_attr( $cn_px( $cn_c['lng'] ) ); ?>" cy="<?php echo esc_attr( $cn_py( $cn_c['lat'] ) ); ?>" r="7"/>
+					<?php if ( in_array( $cn_c['name'], array( 'תל אביב', 'חיפה', 'ירושלים', 'באר שבע', 'נתניה', 'אשדוד', 'אילת', 'טבריה' ), true ) ) : ?>
+					<text x="<?php echo esc_attr( $cn_px( $cn_c['lng'] ) - 12 ); ?>" y="<?php echo esc_attr( $cn_py( $cn_c['lat'] ) + 5 ); ?>" text-anchor="end"><?php echo esc_html( $cn_c['name'] ); ?></text>
+					<?php endif; ?>
 				</a>
 				<?php endforeach; ?>
 			</svg>

@@ -31,6 +31,18 @@ $cn_desc = wp_strip_all_tags( cn_seo_description() );
 				<?php cn_v2_ba( $cn_ba ); ?>
 			<?php elseif ( has_post_thumbnail() ) : ?>
 				<figure class="hero__pic"><?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?></figure>
+			<?php else : ?>
+				<?php
+				// No featured image: the page's own first photo (from its content, or attached to it).
+				$cn_hid = preg_match( '/wp-image-(\d+)/', $cn_raw, $cn_m ) ? (int) $cn_m[1] : 0;
+				if ( ! $cn_hid ) {
+					$cn_att = get_children( array( 'post_parent' => get_the_ID(), 'post_type' => 'attachment', 'post_mime_type' => 'image', 'numberposts' => 1, 'fields' => 'ids' ) );
+					$cn_hid = $cn_att ? (int) reset( $cn_att ) : 0;
+				}
+				if ( $cn_hid ) :
+					?>
+				<figure class="hero__pic"><?php echo wp_get_attachment_image( $cn_hid, 'large', false, array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?></figure>
+				<?php endif; ?>
 			<?php endif; ?>
 		</div>
 	</div>
