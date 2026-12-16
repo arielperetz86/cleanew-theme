@@ -27,6 +27,7 @@ Template Name: Testimonial Page
             <h3><?php echo $testimonial_sub_heading_txt; ?></h3>
             <h2><?php echo $testimonial_heading_txt; ?></h2>
         </div>
+        <?php if ( function_exists( 'cn_pv' ) && cn_pv() ) { echo cn_reviews_roller(); } // phpcs:ignore ?>
         <div class="recommends-row">
             <?php if( have_rows('testimonial') ): ?>
             <?php while ( have_rows('testimonial') ) : the_row(); ?>

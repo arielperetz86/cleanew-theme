@@ -85,6 +85,14 @@ Template Name: Home Page
         </div>
     </div>
 </section>
+<?php if ( function_exists( 'cn_pv' ) && cn_pv() ) : ?>
+<section class="cn-gr-area">
+    <div class="container">
+        <div class="cn-gr-area__title"><span><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_sub_title' ) ) ); ?></span><strong><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_title' ) ) ); ?></strong></div>
+        <?php echo cn_reviews_roller(); // phpcs:ignore ?>
+    </div>
+</section>
+<?php else : ?>
 <section class="home-testimonial-area">
     <div class="container">
         <div class="home-testimonial-box">
@@ -128,6 +136,7 @@ Template Name: Home Page
         </div>
     </div>
 </section>
+<?php endif; ?>
 <section class="bottom-content-area">
     <div class="container">
         <?php if( have_rows('bottom_content_list') ): ?>

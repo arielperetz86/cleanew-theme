@@ -51,3 +51,36 @@
 .cn-xp__side b{font-size:30px;line-height:1.1;color:#ffe600;white-space:nowrap}
 .cn-xp__btn{background:#fff;color:#004adf!important;font-weight:800;border-radius:30px;padding:8px 18px;text-decoration:none!important;font-size:17px;white-space:nowrap}
 @media (max-width:600px){.cn-xp{grid-template-columns:1fr}.cn-xp__list{columns:1}.cn-xp__side b{font-size:28px}}
+/* Google reviews roller */
+.cn-gr{margin:10px 0 24px}
+.cn-gr__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:0 0 16px;font-size:17px;color:#222}
+.cn-gr__logo{width:34px;height:34px;border-radius:50%;background:#fff;color:#4285f4;font:700 21px/34px Arial,sans-serif;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.cn-gr__score b{font-size:22px;vertical-align:middle}
+.cn-gr__stars{color:#fbbc04;display:inline-flex;gap:2px;vertical-align:middle}
+.cn-gr__stars .cn-ico{width:16px;height:16px}
+.cn-gr__all{color:#004adf;font-weight:700;text-decoration:underline}
+.cn-gr__viewport{overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.cn-gr__track{display:flex;width:max-content;animation:cn-gr-run 45s linear infinite}
+.cn-gr__viewport:hover .cn-gr__track{animation-play-state:paused}
+.cn-gr__list{display:flex;gap:16px;margin:0;padding:4px 16px 8px 0;list-style:none}
+.cn-gr__card{direction:rtl;text-align:right;width:300px;flex:0 0 300px;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.08);border:1px solid #e3edf8;margin:0}
+.cn-gr__top{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.cn-gr img.cn-gr__pic,.cn-gr__pic{width:44px!important;height:44px!important;max-width:none!important;margin:0!important;border-radius:50%;object-fit:cover;flex:0 0 44px}
+.cn-gr__pic--txt{display:flex;align-items:center;justify-content:center;background:#1976d2;color:#fff;font-weight:700}
+.cn-gr__name{display:block;font-size:15px;color:#222}
+.cn-gr__g{margin-right:auto;color:#4285f4;font:700 18px Arial,sans-serif}
+.cn-gr__text{margin:0;font-size:15px;line-height:1.55;color:#333;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes cn-gr-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.cn-gr__track{animation:none}.cn-gr__viewport{overflow-x:auto}}
+.cn-gr-area{padding:40px 0 30px}
+.cn-gr-area__title{text-align:center;color:#004adf;margin:0 0 10px}
+.cn-gr-area__title span{display:block;font-size:22px}
+.cn-gr-area__title strong{display:block;font-size:40px;line-height:1.2}
+@media (max-width:600px){.cn-gr__card{width:260px;flex-basis:260px}.cn-gr-area__title strong{font-size:28px}}
+/* Compact cookie notice */
+#cookie-notice.cn-ck{min-width:0;width:auto;left:12px;right:auto;bottom:12px;max-width:360px;background:#1f2430;color:#fff;border-radius:12px;padding:8px 10px 8px 12px;display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.45;text-align:right;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#cookie-notice.cn-ck.cookie-notice-hidden{display:none}
+.cn-ck__t{margin:0;color:#fff}
+.cn-ck__t a{color:#7cc8ff;text-decoration:underline}
+.cn-ck__ok{flex:0 0 auto;background:#00a7ef;color:#fff;border:0;border-radius:2rem;padding:6px 14px;font-size:13px;line-height:1.2;cursor:pointer;min-height:28px}
+@media (max-width:600px){#cookie-notice.cn-ck{left:8px;bottom:8px;max-width:calc(100% - 84px);font-size:12px}}

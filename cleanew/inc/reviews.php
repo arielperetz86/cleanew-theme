@@ -194,3 +194,55 @@ function cn_reviews_shortcode() {
 	return ob_get_clean();
 }
 add_shortcode( 'google_reviews', 'cn_reviews_shortcode' );
+
+/**
+ * Preview switch: new designs show only to an admin who adds ?cnpv=1 until Ariel approves.
+ */
+function cn_pv() {
+	return isset( $_GET['cnpv'] ) && current_user_can( 'manage_options' ); // phpcs:ignore WordPress.Security.NonceVerification
+}
+
+/**
+ * Running roller of 5-star Google reviews ([google_reviews_roller]).
+ * Pure CSS animation; the list is printed twice so the loop has no gap.
+ */
+function cn_reviews_roller() {
+	$d    = cn_reviews_data();
+	$list = array_values( array_filter( $d['reviews'], function ( $r ) {
+		return 5 === (int) $r['rating'];
+	} ) );
+	if ( empty( $list ) ) {
+		return '';
+	}
+	$star  = cn_icon( 'star' );
+	$stars = str_repeat( $star, 5 );
+	$rate  = rtrim( rtrim( number_format( (float) $d['rating'], 1, '.', '' ), '0' ), '.' );
+	$card  = function ( $r ) use ( $stars ) {
+		$name = (string) $r['name'];
+		$pic  = $r['photo']
+			? '<img class="cn-gr__pic" src="' . esc_url( $r['photo'] ) . '" alt="" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+			: '<span class="cn-gr__pic cn-gr__pic--txt" aria-hidden="true">' . esc_html( mb_substr( $name, 0, 1 ) ) . '</span>';
+		return '<li class="cn-gr__card"><div class="cn-gr__top">' . $pic . '<div><strong class="cn-gr__name">' . esc_html( $name ) . '</strong><span class="cn-gr__stars" aria-label="5 כוכבים">' . $stars . '</span></div><span class="cn-gr__g" aria-hidden="true">G</span></div><p class="cn-gr__text">' . esc_html( $r['text'] ) . '</p></li>';
+	};
+	$cards = implode( '', array_map( $card, $list ) );
+	$dur   = max( 30, count( $list ) * 9 );
+	ob_start();
+	?>
+<div class="cn-gr">
+	<div class="cn-gr__head">
+		<span class="cn-gr__logo" aria-hidden="true">G</span>
+		<span class="cn-gr__score"><b><?php echo esc_html( $rate ); ?></b> <span class="cn-gr__stars"><?php echo $stars; // phpcs:ignore ?></span></span>
+		<span class="cn-gr__total">לפי <?php echo (int) $d['total']; ?> ביקורות בגוגל</span>
+		<a class="cn-gr__all" href="<?php echo esc_url( home_url( '/review/' ) ); ?>" target="_blank" rel="noopener">לכל הביקורות</a>
+	</div>
+	<div class="cn-gr__viewport">
+		<div class="cn-gr__track" style="animation-duration:<?php echo (int) $dur; ?>s">
+			<ul class="cn-gr__list"><?php echo $cards; // phpcs:ignore ?></ul>
+			<ul class="cn-gr__list" aria-hidden="true"><?php echo $cards; // phpcs:ignore ?></ul>
+		</div>
+	</div>
+</div>
+	<?php
+	return ob_get_clean();
+}
+add_shortcode( 'google_reviews_roller', 'cn_reviews_roller' );
