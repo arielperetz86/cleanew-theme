@@ -3,7 +3,8 @@
  * One JSON-LD graph per page (replaces Yoast's graph, the reviews plugin's
  * LocalBusiness block, the FAQ microdata and the hand-written HowTo script).
  * Nodes link to each other by @id so search engines and AI tools read one
- * connected picture of the business.
+ * connected picture of the business. No review or rating markup on purpose:
+ * Google ignores (and can penalise) a business marking up its own reviews.
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -88,9 +89,8 @@ add_action( 'save_post_page', function () {
 	delete_transient( 'cn_schema_areas' );
 } );
 
-function cn_schema_business( $with_reviews ) {
+function cn_schema_business() {
 	$logo = cn_schema_image( 399, cn_sid( '/schema/logo/image/' ) );
-	$r    = cn_reviews_data();
 	$biz  = array(
 		'@type'                     => array( 'LocalBusiness', 'ProfessionalService' ),
 		'@id'                       => cn_sid( 'localbusiness' ),
@@ -120,28 +120,7 @@ function cn_schema_business( $with_reviews ) {
 		'founder'                   => array( '@id' => cn_sid( 'author' ) ),
 		'hasMap'                    => 'https://www.google.com/maps/place/?q=place_id:' . CN_REVIEWS_PLACE,
 		'sameAs'                    => cn_schema_social(),
-		'aggregateRating'           => array(
-			'@type'       => 'AggregateRating',
-			'ratingValue' => (string) $r['rating'],
-			'reviewCount' => (string) $r['total'],
-			'bestRating'  => '5',
-			'worstRating' => '1',
-		),
 	);
-	if ( $with_reviews && $r['reviews'] ) {
-		foreach ( array_slice( $r['reviews'], 0, 5 ) as $rv ) {
-			$item = array(
-				'@type'        => 'Review',
-				'reviewBody'   => $rv['text'],
-				'author'       => array( '@type' => 'Person', 'name' => $rv['name'] ),
-				'reviewRating' => array( '@type' => 'Rating', 'ratingValue' => (string) $rv['rating'], 'bestRating' => '5', 'worstRating' => '1' ),
-			);
-			if ( $rv['time'] ) {
-				$item['datePublished'] = gmdate( 'Y-m-d', (int) $rv['time'] );
-			}
-			$biz['review'][] = $item;
-		}
-	}
 	$nodes = array(
 		array(
 			'@type'  => 'Organization',
@@ -314,7 +293,7 @@ function cn_schema_graph() {
 		),
 	);
 	$graph[] = $site;
-	foreach ( cn_schema_business( is_front_page() ) as $n ) {
+	foreach ( cn_schema_business() as $n ) {
 		$graph[] = $n;
 	}
 	$person = cn_schema_person();
