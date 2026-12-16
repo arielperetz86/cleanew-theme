@@ -1032,3 +1032,9 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .hact{min-width:0;flex-direction:column;text-align:center;padding:14px 8px;gap:8px;border-radius:16px}
 .hact__t{align-items:center}.hact__t b{font-size:15px}.hact__t small{font-size:12px;text-align:center}
 }
+/* Round 7: eyebrows no longer green text (Ariel 16.12 23:46): navy pill with a mint dot */
+.eyebrow,.eyebrow--line,.calc--side .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#0f2c4c;background:#e9f0f7;border:1px solid #d6e2ee;border-radius:999px;padding:5px 14px 5px 12px;font-size:14px;font-weight:800;letter-spacing:.3px;margin-bottom:12px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ed3a0;box-shadow:0 0 0 3px rgba(46,211,160,.25)}
+.eyebrow--line::after{display:none}
+.sec--navy .eyebrow,.eyebrow--light,.sec--lead .lead__txt .eyebrow,.stats .eyebrow{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.calc--side .eyebrow{margin:0;font-size:12px;padding:3px 10px}
