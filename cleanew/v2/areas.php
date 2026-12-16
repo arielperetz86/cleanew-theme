@@ -79,10 +79,14 @@ $cn_js = array_values( array_map( function ( $c ) use ( $cn_regions ) {
 	</div>
 </section>
 
+<?php if ( trim( get_the_content() ) ) : ?>
 <div class="wrap layout">
 	<article class="layout__main"><div class="prose entry"><?php the_content(); ?></div></article>
 	<?php cn_v2_sidebar( false ); ?>
 </div>
+<?php else : ?>
+<div class="wrap side-grid"><?php cn_v2_sidebar( false ); ?></div>
+<?php endif; ?>
 
 <?php if ( have_rows( 'area_list' ) ) : ?>
 <section class="sec sec--soft">

@@ -388,3 +388,4 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 @media(max-width:359px){.hd__tel span{display:none}}
 @media(max-width:767px){.hero__pic img{aspect-ratio:16/9}}
 .hero__pic--fit{background:#fff}.hero__pic--fit img{object-fit:contain}
+.side-grid{padding-top:10px;padding-bottom:50px}.side-grid .layout__side{position:static;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start}
