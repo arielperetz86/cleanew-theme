@@ -522,7 +522,7 @@ function cn_v2_hero_plan() {
 			continue;
 		}
 		$base = preg_replace( '/\.(?:jpe?g|png)$/i', '', basename( $m['file'] ) );
-		if ( preg_match( '#^' . cn_v2_banner_re() . '$#i', $base ) ) {
+		if ( preg_match( '#^' . cn_v2_banner_re() . '(?:-\d+)?$#i', $base ) ) {
 			continue;
 		}
 		$src = wp_get_attachment_url( $id );
@@ -607,7 +607,7 @@ function cn_v2_photos( $pid ) {
 	}
 	$ok  = function ( $id ) {
 		$m = wp_get_attachment_metadata( $id );
-		if ( ! empty( $m['file'] ) && preg_match( '/המלצ|ביקורת|review|screen|whatsapp|צילום|%d7%94%d7%9e%d7%9c%d7%a6|%d7%91%d7%99%d7%a7%d7%95%d7%a8%d7%aa/iu', rawurldecode( $m['file'] ) . ' ' . $m['file'] ) ) {
+		if ( ! empty( $m['file'] ) && preg_match( '/המלצ|ביקורת|review|screen|whatsapp|צילום|chevron|%d7%94%d7%9e%d7%9c%d7%a6|%d7%91%d7%99%d7%a7%d7%95%d7%a8%d7%aa/iu', rawurldecode( $m['file'] ) . ' ' . $m['file'] ) ) {
 			return false;
 		}
 		if ( empty( $m['width'] ) || empty( $m['height'] ) || 600 !== (int) $m['width'] ) {
@@ -1044,7 +1044,7 @@ function cn_v2_content( $calc = true ) {
 		if ( preg_match( '#\bwidth="768"[^>]*\bheight="392"#i', $m[0] ) ) {
 			return '';
 		}
-		if ( preg_match( '#\bsrc="[^"]*/' . $cn_bn . '(?:-\d+x\d+)?\.(?:jpe?g|png)(?:\.webp)?"#i', $m[0] ) ) {
+		if ( preg_match( '#\bsrc="[^"]*/' . $cn_bn . '(?:-\d+)?(?:-\d+x\d+)?\.(?:jpe?g|png)(?:\.webp)?"#i', $m[0] ) ) {
 			return '';
 		}
 		return $m[0];
