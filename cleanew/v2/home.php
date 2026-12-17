@@ -27,7 +27,7 @@ $cn_uri = get_template_directory_uri();
 
 <section class="sec" id="services">
 	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow">השירותים שלנו</span><div class="sec__title sec__title--line"><?php echo get_field( 'service_heading' ); // phpcs:ignore ?></div></div>
+		<div class="sec__head"><div class="sec__title sec__title--line"><?php echo get_field( 'service_heading' ); // phpcs:ignore ?></div></div>
 		<div class="svc-grid svc-grid--all">
 		<?php
 		if ( have_rows( 'our_services' ) ) :
