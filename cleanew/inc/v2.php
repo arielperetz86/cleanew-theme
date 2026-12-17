@@ -405,7 +405,7 @@ function cn_v2_hero_plan() {
 	if ( null !== $plan ) {
 		return $plan;
 	}
-	$plan = get_transient( 'cn_v2_hero_plan_3' );
+	$plan = get_transient( 'cn_v2_hero_plan_4' );
 	if ( is_array( $plan ) ) {
 		return $plan;
 	}
@@ -436,6 +436,11 @@ function cn_v2_hero_plan() {
 			return ! isset( $plan[ $pid ] );
 		} ) );
 	};
+	// The home page hero (its own before/after) is not offered to any other page.
+	$hb = $front ? cn_v2_page_before_after( (string) get_post_field( 'post_content', $front ) ) : null;
+	if ( $hb ) {
+		$used[ $bk( $hb['src'] ) ] = 1;
+	}
 	// 1. The page's own before/after picture.
 	foreach ( $todo as $pid ) {
 		if ( in_array( $pid, $first, true ) ) {
@@ -550,11 +555,11 @@ function cn_v2_hero_plan() {
 			$used[ $bk( $bas[ $bi ][0] ) ] = 1;
 		}
 	}
-	set_transient( 'cn_v2_hero_plan_3', $plan, DAY_IN_SECONDS );
+	set_transient( 'cn_v2_hero_plan_4', $plan, DAY_IN_SECONDS );
 	return $plan;
 }
 add_action( 'save_post', function () {
-	delete_transient( 'cn_v2_hero_plan_3' );
+	delete_transient( 'cn_v2_hero_plan_4' );
 	delete_transient( 'cn_v2_photo_pool_3' );
 } );
 
