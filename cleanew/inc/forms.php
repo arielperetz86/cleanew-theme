@@ -151,6 +151,10 @@ function cn_form_shortcode( $atts ) {
 		}
 	}
 
+	// Redesign v2 (Ariel 17.12, forms design A): hand-picked inline colours in the form text are dropped so the theme colours apply.
+	if ( function_exists( 'cn_v2' ) && cn_v2() ) {
+		$body = preg_replace( '~\s*color\s*:\s*#[0-9a-f]{3,6}\s*(?:!important)?\s*;?~i', '', $body );
+	}
 	$html  = '<div class="wpcf7 no-js' . ( $atts['html_class'] ? ' ' . esc_attr( $atts['html_class'] ) : '' ) . '" id="' . esc_attr( $unit ) . '" lang="en-US" dir="ltr" data-wpcf7-id="' . (int) $post->ID . '">' . "\n";
 	$html .= '<div class="screen-reader-response"><p role="status" aria-live="polite" aria-atomic="true"></p> <ul></ul></div>' . "\n";
 	$html .= '<form action="' . $action . '" method="post" class="wpcf7-form init" aria-label="Contact form" novalidate="novalidate" data-status="init">' . "\n";
