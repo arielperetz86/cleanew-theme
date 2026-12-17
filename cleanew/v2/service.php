@@ -21,7 +21,13 @@ if ( '' === $cn_desc ) {
 }
 ?>
 <?php
-if ( ! $cn_ba ) {
+$cn_pl = cn_v2_hero_of( get_the_ID() );
+$cn_hp = (int) ( $cn_pl['photo'] ?? 0 );
+if ( ! empty( $cn_pl['ba'] ) ) {
+	$cn_ba = $cn_pl['ba'];
+} elseif ( $cn_hp ) {
+	$cn_ba = null; // Ariel 17.12 18:18: no repeated hero pictures (see cn_v2_hero_plan).
+} elseif ( ! $cn_ba ) {
 	// Ariel 16.12 23:12: the hero picture must belong to the page. Own photo, then featured image,
 	// then any image in its content, then its parent's photo. A shared before/after only as a last resort.
 	$cn_hp = cn_v2_photo( get_the_ID() );
@@ -119,8 +125,12 @@ if ( ! $cn_ba ) {
 				<?php
 				// Ariel 17.12: never the old pest-control placeholder (a beetle). A clean photo of that page,
 				// then its featured image, then the best title match from the site's own cleaning photos.
-				$cn_rp = cn_v2_photo( is_object( $cn_c ) ? $cn_c->ID : (int) $cn_c );
-				if ( ! $cn_rp ) {
+				$cn_rh = cn_v2_hero_of( is_object( $cn_c ) ? $cn_c->ID : (int) $cn_c );
+				$cn_rp = (int) ( $cn_rh['photo'] ?? 0 ); // same picture as that page's hero
+				if ( ! $cn_rp && empty( $cn_rh['ba'] ) ) {
+					$cn_rp = cn_v2_photo( is_object( $cn_c ) ? $cn_c->ID : (int) $cn_c );
+				}
+				if ( ! $cn_rp && empty( $cn_rh['ba'] ) ) {
 					$cn_rp = (int) get_post_thumbnail_id( $cn_c );
 				}
 				if ( ! $cn_rp ) {
@@ -130,6 +140,8 @@ if ( ! $cn_ba ) {
 				<a class="related__i" href="<?php echo esc_url( get_permalink( $cn_c ) ); ?>">
 					<?php if ( $cn_rp ) : ?>
 						<?php echo wp_get_attachment_image( $cn_rp, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ); ?>
+					<?php elseif ( ! empty( $cn_rh['ba'] ) ) : ?>
+						<img src="<?php echo esc_url( $cn_rh['ba']['src'] ); ?>" alt="" width="280" height="190" loading="lazy">
 					<?php else : ?>
 						<img src="<?php echo esc_url( cn_v2_hero_photo() ); ?>" alt="" width="280" height="190" loading="lazy">
 					<?php endif; ?>

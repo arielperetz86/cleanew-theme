@@ -388,8 +388,164 @@ function cn_v2_rate() {
 	return rtrim( rtrim( number_format( (float) $r['rating'], 1, '.', '' ), '0' ), '.' );
 }
 
+/** File names (no extension) of the 650px promo banners with the blue phone strip (scan 17.12). */
+function cn_v2_banner_re() {
+	return '(?:nikui-halonot-mirpeset|nikui-rova|nikaion-beit-shemesh|nikui-esodi-bait|nikui-obesh|nikui-kenion|nikaion-mirpeset|polish-siler|nikui-mifal|chevrat-nikion-ramle|nikui-lod|nikaion-kiryat-ono|nikaion-rosh-ha-ain|chevrat-nikaion-hadera|chevrat-nikaion-bat-yam|hevra-nikaion-bnei-brak|polish-keramika|nikui-givataim|hevra-nikion-rehovot|chevrat-nikaion-modiin|nikuy-halonot-gova|petah-tikva-nikayon|nikayon-holon|chevrat-nikaion-ashkelon|litush-somsom|kirzof-rizpa|litush-even-halila|litush-etz|nikyon-ashdod|nikayon-srifa|polish-shaish|litush-madregot|litush-even|polish-tzafha|polish-parket|polish-krystal|litush-beton|litush-terazo|nikui-misradim-rishon-letzion|litush-granit-porcelain|polish-madregot-etz|polishing-terazo|nikui-misradim-aharei-shiputz|polish-akrili|polish-granit-porcelain|polish-binyan-misradim|nikui-heder-madregot|nikui-misradim-ramat-gan|nikui-misradim-bnei-brak|nikui-misradim-haifa|nikui-misradim-holon|nikion-dira-reka|nikui-snapling|nikui-miklat|nikui-misradim-beer-sheva|nikui-misradim-jerusalem|nikui-misradim-hertzliya|nikui-batim|nikui-misradim-tel-aviv|nikui-misradim-kfar-saba|nikui-dira-aharei-shiputz|litush-shaish-hevron|polish-beton|polish-vaks|havraka-ritzpa|nikui-panelim|litush-shaish-keisar|nikui-dira-shura|nikui-dira-lifnei-knisa|nukui-dirot|nikui-misradim|nikui-mivnim|hatzaa-mehir-nikaion|hasara-avnit-keramika|haalamat-sritot|hasara-shtihim-mikir-lakir)';
+}
+
+/**
+ * Ariel 17.12 18:18: the hero pictures must not repeat. One plan for the whole site, made once
+ * (cached, rebuilt when a post is saved): each clean photo is used by one page only. Order:
+ * the page's own before/after, its own photo, its parent's photo, the best title match from the
+ * site's clean photos, then the best match from the site's before/after job photos (shown in the
+ * before/after slider). Only when all of those are taken does a photo repeat.
+ */
+function cn_v2_hero_plan() {
+	static $plan = null;
+	if ( null !== $plan ) {
+		return $plan;
+	}
+	$plan = get_transient( 'cn_v2_hero_plan' );
+	if ( is_array( $plan ) ) {
+		return $plan;
+	}
+	$plan   = array();
+	$used   = array();
+	$cities = cn_v2_cities();
+	$front  = (int) get_option( 'page_on_front' );
+	$first  = array( 23, 30, 21, 34, 32, 817, 1542, 1953, 2243 ); // text pages: a plain photo only
+	$todo   = $first;
+	foreach ( get_posts( array( 'post_type' => array( 'page', 'post' ), 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'orderby' => 'menu_order ID', 'order' => 'ASC' ) ) as $pid ) {
+		$pid = (int) $pid;
+		if ( $pid !== $front && ! isset( $cities[ $pid ] ) && ! in_array( $pid, $todo, true ) ) {
+			$todo[] = $pid;
+		}
+	}
+	$words = function ( $t ) {
+		return array_unique( array_filter( preg_split( '/[^\p{L}]+/u', (string) $t ), function ( $w ) {
+			return mb_strlen( $w ) >= 3 && ! in_array( $w, array( 'חברת', 'ניקיון', 'מחיר', 'מחירון', 'שירותי', 'במחיר', 'לכל', 'jpg', 'webp' ), true );
+		} ) );
+	};
+	$open = function () use ( &$plan, $todo ) {
+		return array_values( array_filter( $todo, function ( $pid ) use ( &$plan ) {
+			return ! isset( $plan[ $pid ] );
+		} ) );
+	};
+	// 1. The page's own before/after picture.
+	foreach ( $todo as $pid ) {
+		if ( in_array( $pid, $first, true ) ) {
+			continue;
+		}
+		$ba = cn_v2_page_before_after( (string) get_post_field( 'post_content', $pid ) );
+		if ( $ba && empty( $used[ 'ba:' . $ba['src'] ] ) ) {
+			$plan[ $pid ]              = array( 'ba' => $ba );
+			$used[ 'ba:' . $ba['src'] ] = 1;
+		}
+	}
+	// 2. Own photo (pages with fewer photos choose first), then 3. the parent's photo.
+	$own = array();
+	foreach ( $open() as $pid ) {
+		$own[ $pid ] = cn_v2_photos( $pid );
+	}
+	uasort( $own, function ( $a, $b ) {
+		return count( $a ) - count( $b );
+	} );
+	foreach ( $own as $pid => $ids ) {
+		foreach ( $ids as $id ) {
+			if ( empty( $used[ $id ] ) ) {
+				$plan[ $pid ] = array( 'photo' => $id );
+				$used[ $id ]  = 1;
+				break;
+			}
+		}
+	}
+	foreach ( $open() as $pid ) {
+		$par = (int) wp_get_post_parent_id( $pid );
+		foreach ( $par ? cn_v2_photos( $par ) : array() as $id ) {
+			if ( empty( $used[ $id ] ) ) {
+				$plan[ $pid ] = array( 'photo' => $id );
+				$used[ $id ]  = 1;
+				break;
+			}
+		}
+	}
+	// 4. Best title match among the clean photos nobody uses yet.
+	$pool = cn_v2_photo_pool();
+	foreach ( $open() as $pid ) {
+		$mine = $words( get_the_title( $pid ) );
+		$best = 0;
+		$top  = -1;
+		foreach ( $pool as $row ) {
+			if ( ! empty( $used[ $row[0] ] ) ) {
+				continue;
+			}
+			$sc = count( array_intersect( $mine, $words( $row[1] ) ) );
+			if ( $sc > $top ) {
+				$top  = $sc;
+				$best = (int) $row[0];
+			}
+		}
+		if ( $best && ( $top > 0 || in_array( $pid, $first, true ) ) ) {
+			$plan[ $pid ] = array( 'photo' => $best );
+			$used[ $best ] = 1;
+		}
+	}
+	// 5. Best match among the site's before/after job photos (650px, not a promo banner).
+	$bas = array();
+	foreach ( get_posts( array( 'post_type' => 'attachment', 'post_mime_type' => 'image', 'post_status' => 'inherit', 'numberposts' => -1, 'fields' => 'ids' ) ) as $id ) {
+		$m = wp_get_attachment_metadata( $id );
+		if ( empty( $m['file'] ) || 650 !== (int) ( $m['width'] ?? 0 ) || (int) ( $m['height'] ?? 0 ) < 410 || (int) $m['height'] > 425 ) {
+			continue;
+		}
+		$base = preg_replace( '/\.(?:jpe?g|png)$/i', '', basename( $m['file'] ) );
+		if ( preg_match( '#^' . cn_v2_banner_re() . '$#i', $base ) ) {
+			continue;
+		}
+		$src = wp_get_attachment_url( $id );
+		if ( $src && empty( $used[ 'ba:' . $src ] ) ) {
+			$alt   = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+			$bas[] = array( $src, $alt ? $alt : get_the_title( $id ), $alt . ' ' . get_the_title( $id ) . ' ' . str_replace( '-', ' ', rawurldecode( $base ) ) );
+		}
+	}
+	foreach ( $open() as $pid ) {
+		$mine = $words( get_the_title( $pid ) );
+		$bi   = -1;
+		$top  = -1;
+		foreach ( $bas as $k => $row ) {
+			if ( ! empty( $used[ 'ba:' . $row[0] ] ) ) {
+				continue;
+			}
+			$sc = count( array_intersect( $mine, $words( $row[2] ) ) );
+			if ( $sc > $top ) {
+				$top = $sc;
+				$bi  = $k;
+			}
+		}
+		if ( $bi >= 0 ) {
+			$plan[ $pid ]                  = array( 'ba' => array( 'src' => $bas[ $bi ][0], 'alt' => $bas[ $bi ][1] ) );
+			$used[ 'ba:' . $bas[ $bi ][0] ] = 1;
+		}
+	}
+	set_transient( 'cn_v2_hero_plan', $plan, DAY_IN_SECONDS );
+	return $plan;
+}
+add_action( 'save_post', function () {
+	delete_transient( 'cn_v2_hero_plan' );
+	delete_transient( 'cn_v2_photo_pool' );
+} );
+
+/** The planned hero of a page: array( 'photo' => id ) or array( 'ba' => array( src, alt ) ), or empty. */
+function cn_v2_hero_of( $pid ) {
+	$plan = cn_v2_hero_plan();
+	return $plan[ (int) $pid ] ?? array();
+}
+
 /** Home and areas hero photo: a real photo already on the site. */
-function cn_v2_hero_photo() {
+function cn_v2_hero_photo( $pid = 0 ) {
+	$h = $pid ? cn_v2_hero_of( $pid ) : array();
+	if ( ! empty( $h['photo'] ) && wp_get_attachment_image_url( $h['photo'], 'medium_large' ) ) {
+		return wp_get_attachment_image_url( $h['photo'], 'medium_large' );
+	}
 	$u = wp_upload_dir();
 	return $u['baseurl'] . '/2022/05/lifnei-knisa.jpg';
 }
@@ -859,7 +1015,7 @@ function cn_v2_content( $calc = true ) {
 	// Ariel 17.12 16:02: no banner of any kind inside the text. The old 768x392 banners and the 650px
 	// promo banners (blue strip with the phone number; found by a scan of all pages, listed by file name).
 	// Render only: the content in the DB is not touched. Infographics, before/after and reviews stay.
-	$cn_bn = '(?:nikui-halonot-mirpeset|nikui-rova|nikaion-beit-shemesh|nikui-esodi-bait|nikui-obesh|nikui-kenion|nikaion-mirpeset|polish-siler|nikui-mifal|chevrat-nikion-ramle|nikui-lod|nikaion-kiryat-ono|nikaion-rosh-ha-ain|chevrat-nikaion-hadera|chevrat-nikaion-bat-yam|hevra-nikaion-bnei-brak|polish-keramika|nikui-givataim|hevra-nikion-rehovot|chevrat-nikaion-modiin|nikuy-halonot-gova|petah-tikva-nikayon|nikayon-holon|chevrat-nikaion-ashkelon|litush-somsom|kirzof-rizpa|litush-even-halila|litush-etz|nikyon-ashdod|nikayon-srifa|polish-shaish|litush-madregot|litush-even|polish-tzafha|polish-parket|polish-krystal|litush-beton|litush-terazo|nikui-misradim-rishon-letzion|litush-granit-porcelain|polish-madregot-etz|polishing-terazo|nikui-misradim-aharei-shiputz|polish-akrili|polish-granit-porcelain|polish-binyan-misradim|nikui-heder-madregot|nikui-misradim-ramat-gan|nikui-misradim-bnei-brak|nikui-misradim-haifa|nikui-misradim-holon|nikion-dira-reka|nikui-snapling|nikui-miklat|nikui-misradim-beer-sheva|nikui-misradim-jerusalem|nikui-misradim-hertzliya|nikui-batim|nikui-misradim-tel-aviv|nikui-misradim-kfar-saba|nikui-dira-aharei-shiputz|litush-shaish-hevron|polish-beton|polish-vaks|havraka-ritzpa|nikui-panelim|litush-shaish-keisar|nikui-dira-shura|nikui-dira-lifnei-knisa|nukui-dirot|nikui-misradim|nikui-mivnim|hatzaa-mehir-nikaion|hasara-avnit-keramika|haalamat-sritot|hasara-shtihim-mikir-lakir)';
+	$cn_bn = cn_v2_banner_re();
 	$html  = preg_replace_callback( '#(?:<a[^>]*>\s*)?<img[^>]*>(?:\s*</a>)?#i', function ( $m ) use ( $cn_bn ) {
 		if ( preg_match( '#\bwidth="768"[^>]*\bheight="392"#i', $m[0] ) ) {
 			return '';
