@@ -36,7 +36,12 @@ $cn_kind = cn_v2_kind();
 	<article class="layout__main"><div class="prose entry"><?php cn_v2_content( false ); ?></div><?php cn_v2_author(); ?></article>
 	<?php cn_v2_sidebar( false ); ?>
 </div>
-<?php cn_v2_side_extra(); ?>
+<?php
+// Ariel 17.12: the about page has no testimonials / reviews block under the text.
+if ( 'אודות' !== rawurldecode( (string) get_post_field( 'post_name', get_the_ID() ) ) ) {
+	cn_v2_side_extra();
+}
+?>
 <?php endif; ?>
 <?php
 cn_v2_cta_band();
