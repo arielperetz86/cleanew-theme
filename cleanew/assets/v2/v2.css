@@ -1158,3 +1158,5 @@ html body{overflow-x:clip!important;overflow-y:visible!important}
 .side-rev .rvc{box-shadow:none;padding:0;max-width:none;background:none}
 /* promo tiles: old inline highlight backgrounds from the content made one tile unreadable */
 .v2 .entry .promo span[style*="background"]:not(.cn-xp *),.v2 .entry .promo mark:not(.cn-xp *){background:none!important;color:inherit!important;padding:0!important;font-weight:inherit}
+/* Ariel 17.12: every inner hero picture the same size; the picture fills its box and never sets the height */
+@media(min-width:1101px){.phero{min-height:460px}.phero__media .phero__img{position:absolute;inset:22px 130px 22px 22px;width:auto;height:auto;max-width:none;object-fit:cover}}

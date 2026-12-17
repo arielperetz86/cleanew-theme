@@ -450,6 +450,44 @@ function cn_v2_photos( $pid ) {
 }
 
 /**
+ * Ariel 17.12: no text banners as the hero picture. A page with no clean photo of its own (and none
+ * from its parent) gets the clean site photo whose page title shares the most words with its title.
+ */
+function cn_v2_photo_pool() {
+	$pool = get_transient( 'cn_v2_photo_pool' );
+	if ( is_array( $pool ) ) {
+		return $pool;
+	}
+	$pool = array();
+	foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids' ) ) as $pid ) {
+		foreach ( cn_v2_photos( $pid ) as $id ) {
+			$pool[] = array( $id, get_the_title( $pid ) . ' ' . get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+		}
+	}
+	set_transient( 'cn_v2_photo_pool', $pool, 12 * HOUR_IN_SECONDS );
+	return $pool;
+}
+
+function cn_v2_photo_for( $pid ) {
+	$words = function ( $t ) {
+		return array_unique( array_filter( preg_split( '/[^\p{L}]+/u', (string) $t ), function ( $w ) {
+			return mb_strlen( $w ) >= 3 && ! in_array( $w, array( 'חברת', 'ניקיון', 'מחיר', 'מחירון', 'שירותי', 'במחיר', 'לכל' ), true );
+		} ) );
+	};
+	$mine = $words( get_the_title( $pid ) );
+	$best = 0;
+	$top  = -1;
+	foreach ( cn_v2_photo_pool() as $i => $row ) {
+		$sc = count( array_intersect( $mine, $words( $row[1] ) ) );
+		if ( $sc > $top || ( $sc === $top && ( ( $i + $pid ) % 7 ) === 0 ) ) {
+			$top  = $sc;
+			$best = (int) $row[0];
+		}
+	}
+	return $best;
+}
+
+/**
  * Top menu in the sketch's shape: the same items and links, grouped under
  * "שירותי ניקיון" and "פוליש וליטוש" so the menu fits one row.
  */

@@ -25,14 +25,18 @@ if ( ! $cn_ba ) {
 	// Ariel 16.12 23:12: the hero picture must belong to the page. Own photo, then featured image,
 	// then any image in its content, then its parent's photo. A shared before/after only as a last resort.
 	$cn_hp = cn_v2_photo( get_the_ID() );
-	if ( ! $cn_hp ) {
-		$cn_hp = (int) get_post_thumbnail_id();
+	// The old picture (featured image or first content image) is kept only when it is a clean
+	// photo; a text banner is replaced, and its alt text moves to the new picture.
+	$cn_old = (int) get_post_thumbnail_id();
+	if ( ! $cn_old && preg_match( '/wp-image-(\d+)/', (string) get_post_field( 'post_content', get_the_ID() ), $cn_m ) ) {
+		$cn_old = (int) $cn_m[1];
 	}
-	if ( ! $cn_hp && preg_match( '/wp-image-(\d+)/', (string) get_post_field( 'post_content', get_the_ID() ), $cn_m ) ) {
-		$cn_hp = (int) $cn_m[1];
-	}
+	$cn_alt = $cn_old ? (string) get_post_meta( $cn_old, '_wp_attachment_image_alt', true ) : '';
 	if ( ! $cn_hp && wp_get_post_parent_id( get_the_ID() ) ) {
 		$cn_hp = cn_v2_photo( wp_get_post_parent_id( get_the_ID() ) );
+	}
+	if ( ! $cn_hp ) {
+		$cn_hp = cn_v2_photo_for( get_the_ID() );
 	}
 	if ( ! $cn_hp ) {
 		$cn_all = cn_v2_before_after();
@@ -47,7 +51,7 @@ if ( ! $cn_ba ) {
 		<?php elseif ( $cn_ba ) : ?>
 			<?php cn_v2_ba( $cn_ba, 'ba--hero' ); ?>
 		<?php elseif ( ! empty( $cn_hp ) ) : ?>
-			<?php echo wp_get_attachment_image( $cn_hp, 'medium_large', false, array( 'class' => 'phero__img', 'fetchpriority' => 'high', 'loading' => 'eager', 'alt' => '' ) ); ?>
+			<?php echo wp_get_attachment_image( $cn_hp, 'medium_large', false, array( 'class' => 'phero__img', 'fetchpriority' => 'high', 'loading' => 'eager', 'alt' => $cn_alt ) ); ?>
 		<?php endif; ?>
 	</div>
 	<div class="phero__panel">
