@@ -66,7 +66,6 @@ if ( ! $cn_ba ) {
 				<li><?php echo cn_v2_svg( 'shield' ); // phpcs:ignore ?>20 שנות<br>ניסיון</li>
 				<li><?php echo cn_v2_svg( 'calendar' ); // phpcs:ignore ?>תיאום מהיר<br>בכל הארץ</li>
 			</ul>
-			<?php cn_v2_ctas( 'ctas--hero', 'הזמנת ניקיון' ); ?>
 		</div>
 	</div>
 </section>
