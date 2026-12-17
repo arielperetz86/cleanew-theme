@@ -860,6 +860,8 @@ function cn_v2_content( $calc = true ) {
 		unset( $alt );
 		return ''; // Ariel 17.12: no banner in the text at all (old 768x392 banner images and the HTML banner).
 	}, $html );
+	// Empty spacer paragraphs (and the ones the removed banners leave) only make white gaps.
+	$html = preg_replace( '~<p[^>]*>(?:\s|&nbsp;|&#160;|\x{a0}|<br\s*/?>)*</p>~iu', '', $html );
 	$html = preg_replace_callback( '#(?:<p[^>]*text-align:\s*center[^>]*>(?:(?!</p>).)*</p>\s*){3,}#is', function ( $m ) {
 		return '<div class="promo">' . $m[0] . '</div>';
 	}, $html );

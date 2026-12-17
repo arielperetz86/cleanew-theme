@@ -292,6 +292,56 @@ function cn_schema_howto( $post_id, $url ) {
 	return $h;
 }
 
+/** ItemList of posts/pages (blog, archives, parent pages, areas). Ariel 17.12: schema for all that can have it. */
+function cn_schema_itemlist( $url, $posts, $name = '' ) {
+	$items = array();
+	$i     = 0;
+	foreach ( $posts as $p ) {
+		$p = get_post( $p );
+		if ( ! $p || 'publish' !== $p->post_status ) {
+			continue;
+		}
+		$items[] = array( '@type' => 'ListItem', 'position' => ++$i, 'url' => get_permalink( $p ), 'name' => cn_schema_text( get_the_title( $p ) ) );
+	}
+	if ( ! $items ) {
+		return null;
+	}
+	$o = array( '@type' => 'ItemList', '@id' => $url . '#list', 'numberOfItems' => count( $items ), 'itemListElement' => $items );
+	if ( $name ) {
+		$o['name'] = $name;
+	}
+	return $o;
+}
+
+/** Price list from the real price table (same data as the calculator). */
+function cn_schema_catalog( $url ) {
+	if ( ! function_exists( 'cn_v2_prices' ) ) {
+		return null;
+	}
+	$cats = array();
+	foreach ( cn_v2_prices() as $k => $s ) {
+		$offers = array();
+		foreach ( $s['rows'] as $label => $r ) {
+			$n = 'rooms' === $s['by'] ? ( 1 === (int) $label ? 'חדר אחד' : $label . ' חדרים' ) : $label;
+			$offers[] = array(
+				'@type'              => 'Offer',
+				'name'               => $s['label'] . ' - ' . $n,
+				'priceCurrency'      => 'ILS',
+				'priceSpecification' => array(
+					'@type'         => 'PriceSpecification',
+					'minPrice'      => $r[0],
+					'maxPrice'      => $r[1],
+					'priceCurrency' => 'ILS',
+					'unitText'      => 'm2' === $s['by'] ? 'למ"ר' : 'לעבודה',
+				),
+				'seller'             => array( '@id' => cn_sid( 'localbusiness' ) ),
+			);
+		}
+		$cats[] = array( '@type' => 'OfferCatalog', 'name' => $s['label'], 'itemListElement' => $offers );
+	}
+	return array( '@type' => 'OfferCatalog', '@id' => $url . '#prices', 'name' => 'מחירון נקי כמו חדש', 'itemListElement' => $cats );
+}
+
 function cn_schema_graph() {
 	if ( is_404() || is_search() ) {
 		return array();
@@ -391,12 +441,27 @@ function cn_schema_graph() {
 			if ( isset( $page['image'] ) ) {
 				$art['image'] = $page['image'];
 			}
+			if ( $desc ) {
+				$art['description'] = $desc;
+			}
+			$cats = get_the_category( $post->ID );
+			if ( $cats ) {
+				$art['articleSection'] = wp_list_pluck( $cats, 'name' );
+			}
+			$tags = get_the_tags( $post->ID );
+			if ( $tags ) {
+				$art['keywords'] = implode( ', ', wp_list_pluck( $tags, 'name' ) );
+			}
+			$art['about']     = array( '@id' => cn_sid( 'localbusiness' ) );
+			$art['speakable'] = array( '@type' => 'SpeakableSpecification', 'cssSelector' => array( 'h1', '.entry > p:first-of-type' ) );
+			$page['@type']    = 'WebPage';
+			$page['mainEntity'] = array( '@id' => $url . '#article' );
 			$graph[] = $art;
 		}
 		$service = cn_schema_service( $post, $url, $title );
 		if ( $service ) {
 			$graph[]       = $service;
-			$page['mainEntity'] = array( '@id' => $url . '#service' );
+			if ( empty( $page['mainEntity'] ) ) { $page['mainEntity'] = array( '@id' => $url . '#service' ); }
 		}
 		$faq = cn_schema_faq( $post->ID, $url );
 		if ( $faq ) {
@@ -408,9 +473,56 @@ function cn_schema_graph() {
 			$graph[] = $howto;
 			$page['hasPart'][] = array( '@id' => $url . '#howto' );
 		}
+		// Lists: the blog page, the areas page and every parent page with sub pages.
+		$kids = array();
+		if ( (int) get_option( 'page_for_posts' ) === $post->ID || preg_match( '/^(בלוג|מאמרים)$/u', $slug ) ) {
+			$kids = get_posts( array( 'post_type' => 'post', 'numberposts' => 50, 'fields' => 'ids' ) );
+		} elseif ( 'page' === $post->post_type && ! is_front_page() ) {
+			$kids = get_children( array( 'post_parent' => $post->ID, 'post_type' => 'page', 'post_status' => 'publish', 'fields' => 'ids', 'orderby' => 'menu_order', 'order' => 'ASC' ) );
+			if ( ! $kids && 'אזורים' === $slug && function_exists( 'cn_v2_cities' ) ) {
+				$kids = array_keys( (array) cn_v2_cities() );
+			}
+		}
+		$list = $kids ? cn_schema_itemlist( $url, $kids, $title ) : null;
+		if ( $list ) {
+			$graph[]           = $list;
+			$page['hasPart'][] = array( '@id' => $url . '#list' );
+			if ( 'WebPage' === $page['@type'] ) {
+				$page['@type'] = array( 'WebPage', 'CollectionPage' );
+			}
+		}
+		// Price list page: the real prices as an offer catalog.
+		if ( preg_match( '/מחירון/u', $slug ) && ( $cat = cn_schema_catalog( $url ) ) ) {
+			$graph[]            = $cat;
+			$page['mainEntity'] = array( '@id' => $url . '#prices' );
+		}
+		// City pages: the city and its neighbourhoods we serve.
+		if ( function_exists( 'cn_v2_city_intro' ) ) {
+			$hoods = cn_v2_city_intro( 'hoods:' . $post->ID );
+			if ( $hoods ) {
+				$city = array(
+					'@type'         => 'City',
+					'@id'           => $url . '#city',
+					'name'          => preg_replace( '/^חברת ניקיון ב/u', '', $title ),
+					'containedInPlace' => array( '@type' => 'Country', 'name' => 'ישראל' ),
+					'containsPlace' => array_map( function ( $h ) {
+						return array( '@type' => 'Place', 'name' => $h );
+					}, $hoods ),
+				);
+				$graph[]                 = $city;
+				$page['contentLocation'] = array( '@id' => $url . '#city' );
+				$page['spatialCoverage'] = array( '@id' => $url . '#city' );
+			}
+		}
 		$page['potentialAction'] = array( array( '@type' => 'ReadAction', 'target' => array( $url ) ) );
 	} elseif ( is_home() || is_archive() ) {
 		$page['@type'] = 'CollectionPage';
+		global $wp_query;
+		$list = cn_schema_itemlist( $url, wp_list_pluck( (array) $wp_query->posts, 'ID' ), $name );
+		if ( $list ) {
+			$graph[]         = $list;
+			$page['hasPart'] = array( array( '@id' => $url . '#list' ) );
+		}
 	}
 	$graph[] = $page;
 	$graph[] = cn_schema_breadcrumbs( $url );
