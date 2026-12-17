@@ -1709,3 +1709,38 @@ function cn_v2_videos() {
 	echo '<section class="sec sec--vid"><div class="wrap"><div class="sec__head"><h2 class="h2 h2--line">סרטונים מהעבודה</h2><p>ככה זה נראה אצל הלקוחות שלנו, לפני ואחרי.</p></div><ul class="vids">' . $o . '</ul>' // phpcs:ignore
 		. '<p class="vids__more"><a class="btn btn--line" href="https://www.tiktok.com/@cleanew_israel" target="_blank" rel="noopener"><span>לעוד סרטונים בטיקטוק</span>' . cn_v2_svg( 'go' ) . '</a></p></div></section>'; // phpcs:ignore
 }
+
+/**
+ * Share picture (og:image / twitter:image) = the picture shown at the top of the page
+ * (Ariel 17.12 20:34): city map, planned hero photo or before/after, home before/after.
+ */
+function cn_v2_og_image( $pid ) {
+	$pid = (int) $pid;
+	$id  = 0;
+	$url = '';
+	if ( (int) get_option( 'page_on_front' ) === $pid ) {
+		$id = wp_get_attachment_url( 2704 ) ? 2704 : 0; // the home hero before/after.
+	} else {
+		$map = get_posts( array( 'post_type' => 'attachment', 'name' => 'cn-map-' . $pid, 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids' ) );
+		if ( $map ) {
+			$id = (int) $map[0];
+		} else {
+			$h = cn_v2_hero_of( $pid );
+			if ( ! empty( $h['photo'] ) ) {
+				$id = (int) $h['photo'];
+			} elseif ( ! empty( $h['ba']['src'] ) ) {
+				$url = $h['ba']['src'];
+			}
+		}
+	}
+	if ( ! $id && $url ) {
+		$id = (int) attachment_url_to_postid( preg_replace( '/-\d+x\d+(?=\.\w+$)/', '', $url ) );
+	}
+	if ( $id && ( $src = wp_get_attachment_image_src( $id, 'full' ) ) ) {
+		return array( 'id' => $id, 'url' => $src[0], 'w' => (int) $src[1], 'h' => (int) $src[2], 'mime' => get_post_mime_type( $id ), 'alt' => cn_v2_h1_alt() );
+	}
+	if ( ! $url ) {
+		$url = cn_v2_hero_photo( $pid );
+	}
+	return $url ? array( 'id' => 0, 'url' => $url, 'w' => 0, 'h' => 0, 'mime' => '', 'alt' => cn_v2_h1_alt() ) : null;
+}

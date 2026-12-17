@@ -126,6 +126,12 @@ function cn_seo_image( $post ) {
 	if ( ! $post ) {
 		return null;
 	}
+	if ( function_exists( 'cn_v2' ) && cn_v2() && function_exists( 'cn_v2_og_image' ) && 'page' === $post->post_type ) {
+		$v2 = cn_v2_og_image( $post->ID ); // v2: the picture shown at the top of the page.
+		if ( $v2 ) {
+			return $v2;
+		}
+	}
 	$id = (int) get_post_meta( $post->ID, '_yoast_wpseo_opengraph-image-id', true );
 	if ( ! $id ) {
 		$id = (int) get_post_thumbnail_id( $post );
@@ -218,9 +224,17 @@ add_action(
 			$img = cn_seo_image( $post );
 			if ( $img ) {
 				$out[] = '<meta property="og:image" content="' . esc_url( $img['url'] ) . '">';
-				$out[] = '<meta property="og:image:width" content="' . (int) $img['w'] . '">';
-				$out[] = '<meta property="og:image:height" content="' . (int) $img['h'] . '">';
-				$out[] = '<meta property="og:image:type" content="' . esc_attr( $img['mime'] ) . '">';
+				if ( $img['w'] ) {
+					$out[] = '<meta property="og:image:width" content="' . (int) $img['w'] . '">';
+					$out[] = '<meta property="og:image:height" content="' . (int) $img['h'] . '">';
+				}
+				if ( $img['mime'] ) {
+					$out[] = '<meta property="og:image:type" content="' . esc_attr( $img['mime'] ) . '">';
+				}
+				if ( ! empty( $img['alt'] ) ) {
+					$out[] = '<meta property="og:image:alt" content="' . esc_attr( $img['alt'] ) . '">';
+				}
+				$out[] = '<meta name="twitter:image" content="' . esc_url( $img['url'] ) . '">';
 			}
 		}
 		$out[] = '<meta name="twitter:card" content="summary_large_image">';
