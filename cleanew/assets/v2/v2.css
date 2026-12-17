@@ -1319,3 +1319,8 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 .ft__copy{font-size:15.5px}
 @media(max-width:1100px){.ft__end{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.ft__end{grid-template-columns:1fr}.ft__col li{font-size:16px!important}}
+/* Ariel 17.12 20:33: bigger home hero fact chips. */
+.hero__facts{gap:10px}
+.hero__facts span{font-size:17px;padding:9px 16px;gap:8px}
+.hero__facts svg{width:19px;height:19px}.hc-star{font-size:19px}
+@media(max-width:640px){.hero__facts span{font-size:15.5px;padding:8px 13px}}
