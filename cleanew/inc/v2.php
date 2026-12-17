@@ -1251,8 +1251,19 @@ function cn_v2_city_map( $id, $name ) {
 	$o .= '<div class="cmap__card"><b class="cmap__h">' . cn_v2_svg( 'pin' ) . 'מנקים בכל ' . esc_html( $name ) . '</b>';
 	if ( $hoods ) {
 		$o .= '<ul class="cmap__hoods">';
+		// Ariel 17.12: a neighbourhood / town that has its own page on the site is a link to it.
+		$cn_link = array();
+		foreach ( cn_v2_cities() as $c ) {
+			if ( (int) $c['id'] !== (int) $id ) {
+				$cn_link[ $c['name'] ] = $c['url'];
+			}
+		}
 		foreach ( $hoods as $h ) {
-			$o .= '<li>' . esc_html( $h ) . '</li>';
+			$u = $cn_link[ $h ] ?? '';
+			if ( ! $u && 2429 !== (int) $id && preg_match( '/^קרי(?:י)?ת (?:ביאליק|מוצקין|אתא|ים|חיים|שמואל)$/u', $h ) && isset( cn_v2_cities()[2429] ) ) {
+				$u = cn_v2_cities()[2429]['url'];
+			}
+			$o .= $u ? '<li><a href="' . esc_url( $u ) . '">' . esc_html( $h ) . '</a></li>' : '<li>' . esc_html( $h ) . '</li>';
 		}
 		$o .= '</ul>';
 	}

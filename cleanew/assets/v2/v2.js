@@ -207,7 +207,7 @@
 		Array.prototype.forEach.call(head.cells, function (c) { labels.push(c.textContent.replace(/\s+/g, ' ').trim()); });
 		for (var i = 1; i < rows.length; i++) {
 			if (rows[i].className === 't-group') { continue; }
-			Array.prototype.forEach.call(rows[i].cells, function (c, j) { if (labels[j]) { c.setAttribute('data-label', labels[j]); } });
+			Array.prototype.forEach.call(rows[i].cells, function (c, j) { if (labels[j]) { c.setAttribute('data-label', labels[j]); if (/מחיר/.test(labels[j]) && c.textContent.length < 40) { c.classList.add('t-price'); t.classList.add('t-has-price'); } } });
 		}
 		t.classList.add('t-ok');
 		if (!t.parentNode.classList.contains('t-wrap')) { var w = d.createElement('div'); w.className = 't-wrap'; t.parentNode.insertBefore(w, t); w.appendChild(t); }
