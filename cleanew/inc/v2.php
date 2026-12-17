@@ -959,6 +959,9 @@ function cn_v2_children( $pid ) {
  * of cards under the page so the calculator and form can stay in view while scrolling.
  */
 function cn_v2_side_extra( $form = false ) {
+	if ( ! $form ) {
+		return;
+	}
 	echo '<div class="wrap side-grid"><div class="layout__side">';
 	if ( $form ) {
 		$cn_sf = get_field( 'sidebar_contact_form', 'option' );
@@ -967,24 +970,7 @@ function cn_v2_side_extra( $form = false ) {
 		}
 	}
 	?>
-		<?php if ( have_rows( 'testimonial', 34 ) ) : ?>
-		<div class="card side-tst">
-			<h2 class="card__t">לקוחות ממליצים</h2>
-			<div class="tst" tabindex="0" aria-label="המלצות לקוחות, גללו לצדדים">
-			<?php
-			while ( have_rows( 'testimonial', 34 ) ) :
-				the_row();
-				$cn_pic = get_sub_field( 'author_picture' );
-				?>
-				<figure class="tst__i">
-					<blockquote><?php echo wp_kses_post( get_sub_field( 'author_feedback' ) ); ?></blockquote>
-					<figcaption><?php if ( $cn_pic ) : ?><img src="<?php echo esc_url( bfi_thumb( $cn_pic, array( 'width' => 115, 'height' => 115 ) ) ); ?>" alt="" width="44" height="44" loading="lazy"><?php endif; ?><b><?php echo esc_html( wp_strip_all_tags( (string) get_sub_field( 'author_name' ) ) ); ?></b></figcaption>
-				</figure>
-			<?php endwhile; ?>
-			</div>
-		</div>
-		<?php endif; ?>
-		<div class="card side-rev"><h2 class="card__t">חוות דעת</h2><?php echo cn_v2_reviews_card(); // phpcs:ignore -- styled card instead of the raw old shortcode list (bug 17.12) ?></div>
+		<?php // Ariel 17.12: testimonials + reviews cards removed everywhere; the Google reviews roller section replaces them. ?>
 		<?php
 		$cn_new = get_posts( array( 'post_type' => 'page', 'posts_per_page' => 5, 'orderby' => 'modified', 'order' => 'DESC' ) );
 		// "חדש באתר" now sits in the side column under the form; show it here only where there is no side column.

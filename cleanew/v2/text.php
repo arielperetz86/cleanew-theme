@@ -37,11 +37,16 @@ $cn_kind = cn_v2_kind();
 	<?php cn_v2_sidebar( false ); ?>
 </div>
 <?php
-// Ariel 17.12: the about page has no testimonials / reviews block under the text.
-if ( 'אודות' !== rawurldecode( (string) get_post_field( 'post_name', get_the_ID() ) ) ) {
-	cn_v2_side_extra();
-}
-?>
+// Ariel 17.12: Google reviews roller in the middle of the page (not on the about page).
+if ( 'אודות' !== rawurldecode( (string) get_post_field( 'post_name', get_the_ID() ) ) ) :
+	?>
+<section class="sec sec--tst">
+	<div class="wrap">
+		<div class="sec__head"><span class="eyebrow">לקוחות ממליצים</span><h2 class="h2 h2--line">מה הלקוחות שלנו אומרים?</h2></div>
+		<?php echo cn_reviews_roller(); // phpcs:ignore ?>
+	</div>
+</section>
+<?php endif; ?>
 <?php endif; ?>
 <?php
 cn_v2_cta_band();
