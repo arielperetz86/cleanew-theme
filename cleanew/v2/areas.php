@@ -25,7 +25,7 @@ $cn_js = array_values( array_map( function ( $c ) use ( $cn_regions ) {
 }, $cn_cities ) );
 ?>
 <section class="phero phero--areas">
-	<div class="phero__media"><img class="phero__img" src="<?php echo esc_url( cn_v2_hero_photo() ); ?>" alt="" width="650" height="424" fetchpriority="high"></div>
+	<div class="phero__media"><img class="phero__img" src="<?php echo esc_url( cn_v2_hero_photo() ); ?>" alt="<?php echo esc_attr( cn_v2_h1_alt() ); ?>" width="650" height="424" fetchpriority="high"></div>
 	<div class="phero__panel">
 		<div class="phero__in">
 			<?php cn_v2_breadcrumb(); ?>

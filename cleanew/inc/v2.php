@@ -1234,13 +1234,18 @@ function cn_v2_hero_acts() {
  * with the neighbourhoods we serve as live text. The map iframe is injected after page load
  * (data-src) so it does not hurt speed; the text is in the HTML for Google.
  */
+/** Ariel 17.12 14:54: every page has a picture whose alt is the page H1 (the title). */
+function cn_v2_h1_alt() {
+	return trim( html_entity_decode( wp_strip_all_tags( get_the_title() ), ENT_QUOTES, 'UTF-8' ) );
+}
+
 function cn_v2_city_map( $id, $name ) {
 	$hoods = cn_v2_city_intro( 'hoods:' . $id );
 	// Ariel 17.12: a picture of the city map (made from OpenStreetMap with our pin), no live map.
 	$att = get_posts( array( 'post_type' => 'attachment', 'name' => 'cn-map-' . (int) $id, 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids' ) );
 	$o   = '<div class="cmap cmap--img">';
 	if ( $att ) {
-		$o .= wp_get_attachment_image( $att[0], 'full', false, array( 'class' => 'cmap__img', 'fetchpriority' => 'high', 'loading' => 'eager', 'alt' => 'מפת ' . $name . ' - אזור השירות של נקי כמו חדש' ) );
+		$o .= wp_get_attachment_image( $att[0], 'full', false, array( 'class' => 'cmap__img', 'fetchpriority' => 'high', 'loading' => 'eager', 'alt' => cn_v2_h1_alt() ) /* Ariel 17.12: alt = H1 */ );
 	}
 	$o .= '<div class="cmap__card"><b class="cmap__h">' . cn_v2_svg( 'pin' ) . 'מנקים בכל ' . esc_html( $name ) . '</b>';
 	if ( $hoods ) {

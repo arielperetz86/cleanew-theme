@@ -51,7 +51,7 @@ if ( ! $cn_ba ) {
 		<?php elseif ( $cn_ba ) : ?>
 			<?php cn_v2_ba( $cn_ba, 'ba--hero' ); ?>
 		<?php elseif ( ! empty( $cn_hp ) ) : ?>
-			<?php echo wp_get_attachment_image( $cn_hp, 'medium_large', false, array( 'class' => 'phero__img', 'fetchpriority' => 'high', 'loading' => 'eager', 'alt' => $cn_alt ) ); ?>
+			<?php echo wp_get_attachment_image( $cn_hp, 'medium_large', false, array( 'class' => 'phero__img', 'fetchpriority' => 'high', 'loading' => 'eager', 'alt' => cn_v2_h1_alt() ) ); // Ariel 17.12 14:54: hero picture alt = the H1. ?>
 		<?php endif; ?>
 	</div>
 	<div class="phero__panel">
