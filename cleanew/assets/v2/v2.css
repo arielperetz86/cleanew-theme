@@ -1212,3 +1212,5 @@ html body.v2 .side-form .cf7tc-label a,html body.v2 .entry .wpcf7 .cf7tc-label a
 html body.v2 .side-form .wpcf7-response-output,html body.v2 .entry .wpcf7 .wpcf7-response-output,html body.v2 .contact>.card .wpcf7-response-output,html body.v2 .lead__form .wpcf7-response-output{color:#fff!important;border-color:var(--mint)!important}
 html body.v2 .side-form .wpcf7-not-valid-tip,html body.v2 .entry .wpcf7 .wpcf7-not-valid-tip,html body.v2 .contact>.card .wpcf7-not-valid-tip,html body.v2 .lead__form .wpcf7-not-valid-tip{color:#ffb4b4!important}
 html body.v2 .contact>.card{align-self:start;height:auto!important}
+.hero__tldr b{color:var(--mint);font-weight:900;margin-left:4px}
+@media(min-width:1101px){.phero .hero__tldr{-webkit-line-clamp:4;line-clamp:4}}

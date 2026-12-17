@@ -59,7 +59,7 @@ if ( ! $cn_ba ) {
 			<?php cn_v2_breadcrumb(); ?>
 			<?php if ( $cn_city ) : ?><span class="badge badge--live"><i></i>יש צוות פעיל ב<?php echo esc_html( $cn_city['name'] ); ?></span><?php endif; ?>
 			<h1 class="hero__h1"><?php the_title(); ?></h1>
-			<?php if ( $cn_desc ) : ?><p class="hero__sub"><?php echo esc_html( $cn_desc ); ?></p><?php endif; ?>
+			<?php if ( cn_v2_tldr( get_the_ID() ) ) : ?><p class="hero__sub hero__tldr"><b>בקצרה:</b> <?php echo esc_html( cn_v2_tldr( get_the_ID() ) ); ?></p><?php elseif ( $cn_desc ) : ?><p class="hero__sub"><?php echo esc_html( $cn_desc ); ?></p><?php endif; ?>
 			<ul class="phero__feats">
 				<li><?php echo cn_v2_svg( 'spark' ); // phpcs:ignore ?>תוצאה<br>מושלמת</li>
 				<li><?php echo cn_v2_svg( 'spray' ); // phpcs:ignore ?>ציוד וחומרים<br>מקצועיים</li>
