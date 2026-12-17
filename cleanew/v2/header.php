@@ -20,7 +20,6 @@
 		<div class="ub__act">
 			<a class="ub__wa" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?><span>ייעוץ והצעת מחיר בוואטסאפ</span></a>
 			<a class="ub__tel" href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?><b><?php echo esc_html( CN_PHONE_TXT ); ?></b></a>
-			<a class="ub__order" href="<?php echo esc_url( get_permalink( 21 ) ); ?>"><?php echo cn_v2_svg( 'calendar' ); // phpcs:ignore ?>הזמנת ניקיון</a>
 		</div>
 	</div>
 </div>
@@ -40,7 +39,6 @@
 			<a class="hd__wa" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?><span>וואטסאפ מהיר</span></a>
 			<a class="hd__ph" href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>"><b><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?><?php echo esc_html( CN_PHONE_TXT ); ?></b><small>שירות ייעוץ והצעת מחיר</small></a>
 			<?php else : ?>
-			<a class="btn btn--mint hd__quote" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><span>קבלו הצעת מחיר</span><?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></a>
 			<?php endif; ?>
 			<a class="hd__tel" href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>" aria-label="חיוג <?php echo esc_attr( CN_PHONE_TXT ); ?>"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?></a>
 			<button class="hd__burger" type="button" aria-controls="v2nav" aria-expanded="false" aria-label="פתיחת התפריט"><?php echo cn_v2_svg( 'menu' ); // phpcs:ignore ?></button>
