@@ -412,6 +412,9 @@ function cn_schema_graph() {
 		if ( ! $img && preg_match( '/<img[^>]+(?:data-lazy-src|src)="([^"]+\/uploads\/[^"]+)"/', $post->post_content, $im ) ) {
 			$img = $im[1];
 		}
+		if ( ! $img && function_exists( 'cn_v2' ) && cn_v2() && function_exists( 'cn_v2_hero_photo' ) ) {
+			$img = cn_v2_hero_photo( $post->ID ); // v2: the hero picture shown on the page (alt = H1).
+		}
 		if ( $img && ( $io = cn_schema_image( $img, $url . '#primaryimage' ) ) ) {
 			$graph[]                     = $io;
 			$page['primaryImageOfPage'] = array( '@id' => $url . '#primaryimage' );
