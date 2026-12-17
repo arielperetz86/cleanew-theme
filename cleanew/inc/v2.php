@@ -752,9 +752,24 @@ function cn_v2_calc( $variant = '' ) {
 	$data = cn_v2_prices();
 	$lf   = cn_v2_calc_form();
 	$uid  = 'calc' . wp_rand( 100, 999999 );
+	// Ariel 17.12: on polish / floor pages the calculator is a floor-polish calculator
+	// (price per m2 by floor type first, then polish for businesses and apartment + polish).
+	$cn_pol = false;
+	if ( is_page() && ! is_front_page() ) {
+		foreach ( array_merge( array( get_the_ID() ), get_post_ancestors( get_the_ID() ) ) as $cn_a ) {
+			if ( preg_match( '/פוליש|ליטוש|הברקת|רצפ/u', get_the_title( $cn_a ) ) ) {
+				$cn_pol = true;
+				break;
+			}
+		}
+	}
+	if ( $cn_pol ) {
+		$data = array( 'floor' => $data['floor'], 'biz' => $data['biz'], 'polish' => $data['polish'] );
+		$data['floor']['label'] = 'פוליש לרצפה (מחיר למ"ר)';
+	}
 	?>
 <form class="calc <?php echo esc_attr( $variant ); ?>" data-prices="<?php echo esc_attr( wp_json_encode( $data ) ); ?>"<?php if ( $lf ) : ?> data-lead="<?php echo esc_attr( wp_json_encode( $lf ) ); ?>"<?php endif; ?> novalidate>
-	<div class="calc__head"><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?><div><span class="eyebrow">מחשבון מחיר</span><b>כמה זה יעלה?</b></div></div>
+	<div class="calc__head"><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?><div><span class="eyebrow"><?php echo $cn_pol ? 'מחשבון פוליש לרצפה' : 'מחשבון מחיר'; ?></span><b><?php echo $cn_pol ? 'כמה יעלה הפוליש?' : 'כמה זה יעלה?'; ?></b></div></div>
 	<div class="calc__grid">
 		<label>סוג השירות<select name="svc"><?php foreach ( $data as $k => $s ) : ?><option value="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $s['label'] ); ?></option><?php endforeach; ?></select></label>
 		<label class="calc__rooms">מספר חדרים<select name="rooms"><?php for ( $i = 1; $i <= 6; $i++ ) : ?><option value="<?php echo (int) $i; ?>"<?php selected( 3, $i ); ?>><?php echo 1 === $i ? 'חדר אחד' : (int) $i . ' חדרים'; ?></option><?php endfor; ?></select></label>
