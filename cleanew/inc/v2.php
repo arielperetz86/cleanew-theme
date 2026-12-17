@@ -1241,7 +1241,7 @@ function cn_v2_city_map( $id, $name ) {
 	$att = get_posts( array( 'post_type' => 'attachment', 'name' => 'cn-map-' . (int) $id, 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids' ) );
 	$o   = '<div class="cmap cmap--img">';
 	if ( $att ) {
-		$o .= wp_get_attachment_image( $att[0], 'large', false, array( 'class' => 'cmap__img', 'fetchpriority' => 'high', 'loading' => 'eager', 'alt' => 'מפת ' . $name . ' - אזור השירות של נקי כמו חדש' ) );
+		$o .= wp_get_attachment_image( $att[0], 'full', false, array( 'class' => 'cmap__img', 'fetchpriority' => 'high', 'loading' => 'eager', 'alt' => 'מפת ' . $name . ' - אזור השירות של נקי כמו חדש' ) );
 	}
 	$o .= '<div class="cmap__card"><b class="cmap__h">' . cn_v2_svg( 'pin' ) . 'מנקים בכל ' . esc_html( $name ) . '</b>';
 	if ( $hoods ) {

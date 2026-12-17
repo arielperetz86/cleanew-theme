@@ -1165,3 +1165,5 @@ html body .layout__side,html body .layout__side .sbox,html body .layout__side .s
 /* Ariel 17.12: city hero = map picture (no live map) with the neighbourhoods as live text */
 .cmap--img{background:#e9eef2}
 .cmap__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.cmap .cmap__img{height:100%!important;max-width:none}
+@media(min-width:1101px){.phero{min-height:490px}.phero__media .cmap{position:absolute;top:22px;left:22px;width:calc(100% - 152px);height:calc(100% - 44px);min-height:0}}
