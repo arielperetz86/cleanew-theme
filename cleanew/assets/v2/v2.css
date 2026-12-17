@@ -1332,3 +1332,6 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 .trust--sk .ti{width:60px;height:60px;padding:13px;border-radius:50%;color:#fff;background:linear-gradient(145deg,#173a63,#0f2a4a);box-shadow:0 0 0 4px #e6f7ef,0 8px 18px rgba(15,42,74,.22);stroke-width:2}
 .trust--sk b{font-size:19px}.trust--sk span{font-size:15.5px}
 @media(max-width:900px){.trust--sk .ti{width:50px;height:50px;padding:11px}.trust--sk b{font-size:16.5px}.trust--sk span{font-size:14px}}
+/* Ariel 17.12 20:37: home service cards - bigger titles, no description. */
+.svc-grid--all .svc__t{font-size:22px;line-height:1.3;padding-top:4px}
+@media(max-width:700px){.svc-grid--all .svc__t{font-size:17.5px}}

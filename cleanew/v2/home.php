@@ -70,7 +70,7 @@ $cn_uri = get_template_directory_uri();
 				<span class="svc__img"><?php echo $cn_ph ? wp_get_attachment_image( $cn_ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></span>
 				<span class="svc__ic"><img src="<?php echo esc_url( $cn_icon ); ?>" alt="" loading="lazy" width="40" height="40"></span>
 				<span class="svc__t"><?php echo wp_kses_post( $cn_title ); ?></span>
-				<?php if ( $cn_desc ) : ?><span class="svc__d"><?php echo esc_html( $cn_desc ); ?></span><?php endif; ?>
+				<?php // Ariel 17.12 20:37: no description under the card title. ?>
 				<span class="svc__more">לפרטים נוספים <?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></span>
 			</a>
 				<?php
@@ -97,7 +97,7 @@ $cn_uri = get_template_directory_uri();
 				<span class="svc__img"><?php echo $cn_ph ? wp_get_attachment_image( $cn_ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></span>
 				<span class="svc__ic"><?php if ( ! empty( $cn_icon ) ) : ?><img src="<?php echo esc_url( $cn_icon ); ?>" alt="" loading="lazy" width="40" height="40"><?php endif; ?></span>
 				<span class="svc__t">ניקיון דירה אחרי שיפוץ</span>
-				<?php if ( $cn_desc ) : ?><span class="svc__d"><?php echo esc_html( $cn_desc ); ?></span><?php endif; ?>
+				<?php // Ariel 17.12 20:37: no description under the card title. ?>
 				<span class="svc__more">לפרטים נוספים <?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></span>
 			</a>
 		<?php endif; ?>
