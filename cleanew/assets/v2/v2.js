@@ -77,42 +77,70 @@
 		});
 	});
 
-	/* Price calculator (real price list) */
+	/* Price calculator (real price list), 3 steps. The price shows only after a name and phone are sent. */
 	$$('.calc').forEach(function (f) {
 		var P; try { P = JSON.parse(f.getAttribute('data-prices')); } catch (e) { return; }
-		var out = f.querySelector('.calc__price'), wa = f.querySelector('.calc__wa');
+		var lead; try { lead = JSON.parse(f.getAttribute('data-lead') || 'null'); } catch (e) { lead = null; }
+		var out = f.querySelector('.calc__price'), wa = f.querySelector('.calc__wa'), step = 1, t0 = Date.now();
+		var msg = f.querySelector('.calc__msg'), go = f.querySelector('.calc__go'), next = f.querySelector('.calc__next'), back = f.querySelector('.calc__back');
+		var steps = $$('.calc__step', f), dots = $$('.calc__steps li', f), m2o = f.querySelector('.calc__m2 output');
+		function val(n) { var el = f.querySelector('[name="' + n + '"]:checked') || f.querySelector('select[name="' + n + '"],input[name="' + n + '"]:not([type=radio]):not([type=checkbox])'); return el ? el.value : ''; }
 		function show(sel, on) { var el = f.querySelector(sel); if (el) { el.hidden = !on; } }
+		function r50(n) { return Math.round(n / 50) * 50; }
+		var price = { lo: 0, hi: 0, desc: '' };
 		function calc() {
-			var s = P[f.svc.value], lo = 0, hi = 0, desc = s.label;
+			var s = P[val('svc')] || P[Object.keys(P)[0]], lo = 0, hi = 0, desc = s.label.replace(/\s*\(.*\)$/, '');
 			show('.calc__rooms', s.by === 'rooms'); show('.calc__floor', s.by === 'm2'); show('.calc__m2', s.by === 'm2'); show('.calc__biz', s.by === 'size');
 			if (s.by === 'rooms') {
-				var n = f.rooms.value, row = s.rows[n];
-				desc += ', ' + (n === '1' ? 'חדר אחד' : n + ' חדרים');
+				var n = val('rooms'), row = s.rows[n] || s.rows[Object.keys(s.rows).pop()];
+				desc += ', ' + (n === '1' ? 'חדר אחד' : n + (n === '6' ? '+' : '') + ' חדרים');
 				if (row) { lo = row[0]; hi = row[1]; }
 			} else if (s.by === 'm2') {
-				var m = Math.max(5, Math.min(2000, parseFloat(f.m2.value) || 0)), r = s.rows[f.floor.value];
-				desc += ', ' + f.floor.value + ', ' + m + ' מ"ר';
+				var m = Math.max(10, Math.min(2000, parseFloat(val('m2')) || 0)), r = s.rows[val('floor')];
+				if (m2o) { m2o.textContent = m; }
+				desc += ', ' + val('floor') + ', ' + m + ' מ"ר';
 				if (r) { lo = r[0] * m; hi = r[1] * m; }
 			} else {
-				var b = s.rows[f.biz.value]; desc += ', ' + f.biz.value;
+				var b = s.rows[val('biz')]; desc += ', ' + val('biz');
 				if (b) { lo = b[0]; hi = b[1]; }
 			}
+			/* The condition narrows the real range: kept = lower half, regular = middle, heavy = upper half. */
+			var c = parseInt(val('cond'), 10), w = hi - lo;
+			if (hi && w > 0) { var a = [[0, .5], [.25, .75], [.5, 1]][isNaN(c) ? 1 : c]; var b0 = lo; lo = r50(b0 + w * a[0]); hi = r50(b0 + w * a[1]); }
+			var cl = ['שמור', 'רגיל', 'מוזנח'][isNaN(c) ? 1 : c]; desc += ', מצב ' + cl;
+			var ex = $$('[name="extra"]:checked', f).map(function (x) { return x.value; });
+			if (ex.length) { desc += ', תוספות: ' + ex.join(', '); }
+			if (val('when')) { desc += ', מועד: ' + val('when'); }
+			price = { lo: lo, hi: hi, desc: desc };
 			out.textContent = hi ? fmt(lo) + ' - ' + fmt(hi) + ' ₪' : 'לפי הצעת מחיר';
+			var dd = f.querySelector('.calc__desc'); if (dd) { dd.textContent = desc; }
+			var sum = f.querySelector('.calc__sum');
+			if (sum) { sum.innerHTML = ''; desc.split(', ').forEach(function (t) { var li = d.createElement('li'); li.textContent = t; sum.appendChild(li); }); }
 			if (wa && C.wa) { wa.href = C.wa + '?text=' + encodeURIComponent('שלום, אשמח להצעת מחיר: ' + desc + (hi ? ' (במחשבון: ' + fmt(lo) + '-' + fmt(hi) + ' ₪)' : '')); }
 		}
-		f.addEventListener('change', calc); f.addEventListener('input', calc); calc();
-
-		/* Price is shown only after a name and phone are sent (lead first). */
-		var lead; try { lead = JSON.parse(f.getAttribute('data-lead') || 'null'); } catch (e) { lead = null; }
-		var t0 = Date.now(), msg = f.querySelector('.calc__msg'), go = f.querySelector('.calc__go');
+		function go2(n) {
+			step = n;
+			steps.forEach(function (el) { el.hidden = parseInt(el.getAttribute('data-step'), 10) !== n; });
+			dots.forEach(function (el, i) { el.classList.toggle('is-on', i < n); });
+			if (back) { back.hidden = n === 1; }
+			if (next) { next.hidden = n === 3; }
+			if (go) { go.hidden = n !== 3; }
+			if (n === 3 && !lead) { reveal(); }
+			msg.textContent = '';
+		}
 		function reveal() {
 			var o = f.querySelector('.calc__out'); if (o) { o.hidden = false; }
 			if (wa) { wa.hidden = false; }
-			$$('.calc__grid,.calc__terms,.calc__go', f).forEach(function (el) { el.hidden = true; });
+			$$('.calc__step,.calc__nav,.calc__steps', f).forEach(function (el) { el.hidden = true; });
 		}
+		if (next) { next.addEventListener('click', function () { if (step < 3) { go2(step + 1); } }); }
+		if (back) { back.addEventListener('click', function () { if (step > 1) { go2(step - 1); } }); }
+		$$('.calc__tile input', f).forEach(function (el) { el.addEventListener('click', function () { if (step === 1) { calc(); setTimeout(function () { go2(2); }, 180); } }); });
+		f.addEventListener('change', calc); f.addEventListener('input', calc); calc();
+
 		f.addEventListener('submit', function (e) {
 			e.preventDefault();
-			if (!lead) { return; }
+			if (!lead || step !== 3) { return; }
 			var nm = f.cname.value.trim(), tl = f.ctel.value.trim(), ok = true;
 			[f.cname, f.ctel].forEach(function (el) { var bad = !el.value.trim(); el.classList.toggle('is-bad', bad); if (bad) { ok = false; } });
 			if (tl && !/^[+]?[0-9() -]{9,}$/.test(tl)) { f.ctel.classList.add('is-bad'); ok = false; }
@@ -120,15 +148,13 @@
 			if (!ok || !f.cterms.checked) { msg.textContent = 'נא למלא שם, טלפון תקין ולאשר את התנאים'; return; }
 			if (f.getAttribute('data-busy')) { return; }
 			f.setAttribute('data-busy', '1'); go.disabled = true; msg.textContent = 'שולח...';
-			var desc = f.svc.options[f.svc.selectedIndex].text;
-			var s = P[f.svc.value];
-			if (s.by === 'rooms') { desc += ', ' + f.rooms.options[f.rooms.selectedIndex].text; } else if (s.by === 'm2') { desc += ', ' + f.floor.value + ', ' + f.m2.value + ' מ"ר'; } else { desc += ', ' + f.biz.value; }
-			var fd = new FormData();
-			fd.append('action', 'cn_form'); fd.append('_wpcf7', lead.id); fd.append('_wpcf7_unit_tag', 'calc'); fd.append('_wpcf7_container_post', '0');
-			fd.append('cn_t', String(t0)); fd.append('cn_website', '');
-			fd.append(lead.name, nm); fd.append(lead.tel, tl); fd.append(lead.note, 'מחשבון מחיר: ' + desc + ' | ' + out.textContent);
-			fd.append('cf7tc_terms_accepted', '1');
-			fetch(C.ajax, { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (res) {
+			calc();
+			var fdt = new FormData();
+			fdt.append('action', 'cn_form'); fdt.append('_wpcf7', lead.id); fdt.append('_wpcf7_unit_tag', 'calc'); fdt.append('_wpcf7_container_post', '0');
+			fdt.append('cn_t', String(t0)); fdt.append('cn_website', '');
+			fdt.append(lead.name, nm); fdt.append(lead.tel, tl); fdt.append(lead.note, 'מחשבון מחיר: ' + price.desc + ' | ' + out.textContent);
+			fdt.append('cf7tc_terms_accepted', '1');
+			fetch(C.ajax, { method: 'POST', body: fdt, credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (res) {
 				if (res.status === 'mail_sent') {
 					msg.textContent = 'תודה ' + nm + '! קיבלנו את הפרטים ונחזור אליכם בהקדם.';
 					if (window.dataLayer) { window.dataLayer.push({ event: 'lead_form_sent', form_id: String(lead.id), form_place: 'calculator' }); }

@@ -953,27 +953,50 @@ function cn_v2_calc( $variant = '' ) {
 		$data = array( 'floor' => $data['floor'], 'biz' => $data['biz'], 'polish' => $data['polish'] );
 		$data['floor']['label'] = 'פוליש לרצפה (מחיר למ"ר)';
 	}
+	$cn_ic = array( 'reno' => 'spray', 'polish' => 'spark', 'floor' => 'award', 'biz' => 'team' );
+	$cn_sub = array( 'reno' => 'דירה או בית אחרי עבודות', 'polish' => 'ניקיון מלא + פוליש לרצפה', 'floor' => 'מחיר לפי מ"ר וסוג רצפה', 'biz' => 'חנות, משרד, מסעדה או אולם' );
+	$cn_first = array_key_first( $data );
 	?>
-<form class="calc <?php echo esc_attr( $variant ); ?>" data-prices="<?php echo esc_attr( wp_json_encode( $data ) ); ?>"<?php if ( $lf ) : ?> data-lead="<?php echo esc_attr( wp_json_encode( $lf ) ); ?>"<?php endif; ?> novalidate>
-	<div class="calc__head"><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?><div><span class="eyebrow"><?php echo $cn_pol ? 'מחשבון פוליש לרצפה' : 'מחשבון מחיר'; ?></span><b><?php echo $cn_pol ? 'כמה יעלה הפוליש?' : 'כמה זה יעלה?'; ?></b></div></div>
-	<div class="calc__grid">
-		<label>סוג השירות<select name="svc"><?php foreach ( $data as $k => $s ) : ?><option value="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $s['label'] ); ?></option><?php endforeach; ?></select></label>
-		<label class="calc__rooms">מספר חדרים<select name="rooms"><?php for ( $i = 1; $i <= 6; $i++ ) : ?><option value="<?php echo (int) $i; ?>"<?php selected( 3, $i ); ?>><?php echo 1 === $i ? 'חדר אחד' : (int) $i . ' חדרים'; ?></option><?php endfor; ?></select></label>
-		<label class="calc__floor" hidden>סוג הרצפה<select name="floor"><?php foreach ( $data['floor']['rows'] as $k => $r ) : ?><option><?php echo esc_html( $k ); ?></option><?php endforeach; ?></select></label>
-		<label class="calc__m2" hidden>שטח במ"ר<input name="m2" type="number" inputmode="numeric" min="5" max="2000" value="80"></label>
-		<label class="calc__biz" hidden>גודל העסק<select name="biz"><?php foreach ( $data['biz']['rows'] as $k => $r ) : ?><option><?php echo esc_html( $k ); ?></option><?php endforeach; ?></select></label>
+<form class="calc calc--pro <?php echo esc_attr( $variant ); ?>" data-prices="<?php echo esc_attr( wp_json_encode( $data ) ); ?>"<?php if ( $lf ) : ?> data-lead="<?php echo esc_attr( wp_json_encode( $lf ) ); ?>"<?php endif; ?> novalidate>
+	<div class="calc__head"><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?><div><b><?php echo $cn_pol ? 'כמה יעלה הפוליש?' : 'כמה זה יעלה?'; ?></b><small>3 צעדים קצרים, הערכה לפי המחירון שלנו</small></div></div>
+	<ol class="calc__steps" aria-hidden="true"><li class="is-on"><i>1</i>השירות</li><li><i>2</i>הפרטים</li><li><i>3</i>המחיר</li></ol>
+	<fieldset class="calc__step" data-step="1">
+		<legend>מה צריך לעשות?</legend>
+		<div class="calc__tiles">
+		<?php foreach ( $data as $k => $sv ) : ?>
+			<label class="calc__tile"><input type="radio" name="svc" value="<?php echo esc_attr( $k ); ?>"<?php checked( $k, $cn_first ); ?>><span><?php echo cn_v2_svg( $cn_ic[ $k ] ?? 'spark' ); // phpcs:ignore ?><b><?php echo esc_html( preg_replace( '/\s*\(.*\)$/u', '', $sv['label'] ) ); ?></b><small><?php echo esc_html( $cn_sub[ $k ] ?? '' ); ?></small></span></label>
+		<?php endforeach; ?>
+		</div>
+	</fieldset>
+	<fieldset class="calc__step" data-step="2" hidden>
+		<legend>ספרו לנו קצת על העבודה</legend>
+		<div class="calc__row calc__rooms"><span class="calc__lbl">כמה חדרים?</span><div class="calc__pills"><?php for ( $i = 1; $i <= 6; $i++ ) : ?><label><input type="radio" name="rooms" value="<?php echo (int) $i; ?>"<?php checked( 3, $i ); ?>><span><?php echo 6 === $i ? '6+' : (int) $i; ?></span></label><?php endfor; ?></div></div>
+		<div class="calc__row calc__floor" hidden><span class="calc__lbl">סוג הרצפה</span><div class="calc__pills calc__pills--wrap"><?php $cn_j = 0; foreach ( $data['floor']['rows'] as $k => $r ) : ?><label><input type="radio" name="floor" value="<?php echo esc_attr( $k ); ?>"<?php checked( 0, $cn_j++ ); ?>><span><?php echo esc_html( $k ); ?></span></label><?php endforeach; ?></div></div>
+		<div class="calc__row calc__m2" hidden><span class="calc__lbl">שטח: <output>80</output> מ"ר</span><input name="m2" type="range" min="10" max="500" step="5" value="80" aria-label="שטח במ&quot;ר"></div>
+		<label class="calc__row calc__biz" hidden><span class="calc__lbl">גודל העסק</span><select name="biz"><?php foreach ( $data['biz']['rows'] as $k => $r ) : ?><option><?php echo esc_html( $k ); ?></option><?php endforeach; ?></select></label>
+		<div class="calc__row"><span class="calc__lbl">מה המצב היום?</span><div class="calc__pills"><label><input type="radio" name="cond" value="0"><span>שמור</span></label><label><input type="radio" name="cond" value="1" checked><span>רגיל</span></label><label><input type="radio" name="cond" value="2"><span>מוזנח / עבודה כבדה</span></label></div></div>
+		<div class="calc__row"><span class="calc__lbl">תוספות <small>(נתמחר בשיחה)</small></span><div class="calc__checks"><?php foreach ( array( 'חלונות ותריסים', 'ארונות מבפנים', 'מרפסת', 'מקרר ותנור' ) as $cn_x ) : ?><label><input type="checkbox" name="extra" value="<?php echo esc_attr( $cn_x ); ?>"><span><?php echo esc_html( $cn_x ); ?></span></label><?php endforeach; ?></div></div>
+		<div class="calc__row"><span class="calc__lbl">מתי?</span><div class="calc__pills"><?php foreach ( array( 'בהקדם', 'השבוע', 'גמיש' ) as $cn_i => $cn_w ) : ?><label><input type="radio" name="when" value="<?php echo esc_attr( $cn_w ); ?>"<?php checked( 2, $cn_i ); ?>><span><?php echo esc_html( $cn_w ); ?></span></label><?php endforeach; ?></div></div>
+	</fieldset>
+	<fieldset class="calc__step" data-step="3" hidden>
+		<legend>לאן לשלוח את ההערכה?</legend>
+		<ul class="calc__sum"></ul>
 		<?php if ( $lf ) : ?>
-		<label class="calc__name">שם מלא<input name="cname" type="text" autocomplete="name" required placeholder="השם שלכם"></label>
-		<label class="calc__tel">טלפון<input name="ctel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="050-0000000"></label>
+		<div class="calc__grid">
+			<label class="calc__name">שם מלא<input name="cname" type="text" autocomplete="name" required placeholder="השם שלכם"></label>
+			<label class="calc__tel">טלפון<input name="ctel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="050-0000000"></label>
+		</div>
+		<label class="calc__terms"><input type="checkbox" name="cterms" required> <span>אני מאשר/ת את <a href="<?php echo esc_url( home_url( '/' . rawurlencode( 'תנאי-שימוש' ) . '/' ) ); ?>" target="_blank">תנאי השימוש</a> ו<a href="<?php echo esc_url( home_url( '/' . rawurlencode( 'מדיניות-פרטיות' ) . '/' ) ); ?>" target="_blank">מדיניות הפרטיות</a></span></label>
 		<?php endif; ?>
+	</fieldset>
+	<div class="calc__nav">
+		<button class="btn btn--ghost calc__back" type="button" hidden><?php echo cn_v2_svg( 'arrow', 'flip' ); // phpcs:ignore ?><span>חזרה</span></button>
+		<button class="btn btn--mint calc__next" type="button"><span>המשך</span><?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></button>
+		<?php if ( $lf ) : ?><button class="btn btn--mint calc__go" type="submit" hidden><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?><span>הציגו לי את המחיר</span></button><?php endif; ?>
 	</div>
-	<?php if ( $lf ) : ?>
-	<label class="calc__terms"><input type="checkbox" name="cterms" required> <span>אני מאשר/ת את <a href="<?php echo esc_url( home_url( '/' . rawurlencode( 'תנאי-שימוש' ) . '/' ) ); ?>" target="_blank">תנאי השימוש</a> ו<a href="<?php echo esc_url( home_url( '/' . rawurlencode( 'מדיניות-פרטיות' ) . '/' ) ); ?>" target="_blank">מדיניות הפרטיות</a></span></label>
-	<button class="btn btn--mint btn--block calc__go" type="submit"><?php echo cn_v2_svg( 'calc' ); // phpcs:ignore ?><span>קבלו הערכת מחיר</span></button>
 	<p class="calc__msg" role="status" aria-live="polite"></p>
-	<?php endif; ?>
-	<div class="calc__out" aria-live="polite"<?php echo $lf ? ' hidden' : ''; ?>><span>הערכת מחיר</span><b class="calc__price">—</b><small>לפי המחירון באתר. המחיר הסופי נקבע אחרי שיחה קצרה.</small></div>
-	<a class="btn btn--wa btn--block calc__wa" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"<?php echo $lf ? ' hidden' : ''; ?>><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?><span>לתיאום מהיר בוואטסאפ</span></a>
+	<div class="calc__out" aria-live="polite" hidden><span>הערכת מחיר</span><b class="calc__price">—</b><small class="calc__desc"></small><small>לפי המחירון באתר. המחיר הסופי נקבע אחרי שיחה קצרה.</small></div>
+	<a class="btn btn--wa btn--block calc__wa" href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener" hidden><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?><span>לתיאום מהיר בוואטסאפ</span></a>
 </form>
 	<?php
 }
