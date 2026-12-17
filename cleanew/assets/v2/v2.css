@@ -1279,3 +1279,8 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 .vid__t{display:block;margin-top:10px;text-align:center;font-weight:700;color:#0f2a4a}
 .vids__more{text-align:center;margin:26px 0 0}
 @media (max-width:900px){.vids{grid-template-columns:repeat(2,1fr);gap:12px}.vid__play{width:48px;height:48px}}
+/* Home band: the 3-step calculator is one column (old band grid split tiles and nav apart). */
+.calc--pro.calc--band{display:flex;flex-direction:column;gap:16px}
+.calc--pro.calc--band>*{grid-column:auto;width:100%}
+.calc--pro.calc--band .calc__tiles{grid-template-columns:repeat(2,1fr)}
+@media(max-width:600px){.calc--pro.calc--band .calc__tiles{grid-template-columns:1fr}}
