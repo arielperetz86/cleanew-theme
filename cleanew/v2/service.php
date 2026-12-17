@@ -45,7 +45,7 @@ if ( ! $cn_ba ) {
 }
 ?>
 <section class="phero">
-	<div class="phero__media">
+	<div class="phero__media<?php echo $cn_city ? ' phero__media--map' : ''; ?>">
 		<?php if ( $cn_city ) : ?>
 			<?php echo cn_v2_city_map( get_the_ID(), $cn_city['name'] ); // phpcs:ignore ?>
 		<?php elseif ( $cn_ba ) : ?>
