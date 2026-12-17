@@ -114,11 +114,11 @@ function cn_schema_business() {
 			'postalCode'      => '6492601',
 			'addressCountry'  => 'IL',
 		),
+		// Same hours as the Google Business profile (checked 17.12.2026).
 		'openingHoursSpecification' => array(
-			'@type'     => 'OpeningHoursSpecification',
-			'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday' ),
-			'opens'     => '00:00',
-			'closes'    => '23:59',
+			array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => array( 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday' ), 'opens' => '00:00', 'closes' => '23:59' ),
+			array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => 'Friday', 'opens' => '06:30', 'closes' => '16:00' ),
+			array( '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => 'Saturday', 'opens' => '18:00', 'closes' => '23:00' ),
 		),
 		'areaServed'                => cn_schema_areas(),
 		'parentOrganization'        => array( '@id' => cn_sid( 'organization' ) ),

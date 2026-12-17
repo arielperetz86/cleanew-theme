@@ -10,6 +10,13 @@
 					<a href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?><?php echo esc_html( CN_PHONE_TXT ); ?></a>
 					<a href="<?php echo esc_url( CN_WA_URL ); ?>" target="_blank" rel="noopener"><?php echo cn_v2_svg( 'wa' ); // phpcs:ignore ?>וואטסאפ</a>
 				</div>
+				<?php $cn_rv = cn_reviews_data(); // Ariel 17.12 18:23: same details as the Google Business profile. ?>
+				<address class="ft__info">
+					<span><?php echo cn_v2_svg( 'pin' ); // phpcs:ignore ?>דפנה 5, תל אביב-יפו</span>
+					<a href="<?php echo esc_url( get_permalink( CN_AREAS_PAGE ) ); ?>"><?php echo cn_v2_svg( 'van' ); // phpcs:ignore ?>שירות בפריסה ארצית</a>
+					<span><?php echo cn_v2_svg( 'clock' ); // phpcs:ignore ?>א'-ה' 24 שעות, ו' 6:30-16:00, מוצ"ש 18:00-23:00</span>
+					<a href="<?php echo esc_url( home_url( '/review/' ) ); ?>" target="_blank" rel="noopener"><?php echo cn_v2_svg( 'star' ); // phpcs:ignore ?>20 שנות ניסיון, דירוג <?php echo esc_html( cn_v2_rate() ); ?> בגוגל (<?php echo esc_html( (string) (int) $cn_rv['total'] ); ?> ביקורות)</a>
+				</address>
 				<div class="ft__social">
 					<?php
 					foreach ( array( 'youtube_link' => 'YouTube', 'facebook_link' => 'Facebook', 'instagram_link' => 'Instagram', 'tiktok_link' => 'TikTok' ) as $cn_f => $cn_n ) {

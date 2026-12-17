@@ -1214,3 +1214,9 @@ html body.v2 .side-form .wpcf7-not-valid-tip,html body.v2 .entry .wpcf7 .wpcf7-n
 html body.v2 .contact>.card{align-self:start;height:auto!important}
 .hero__tldr b{color:var(--mint);font-weight:900;margin-left:4px}
 @media(min-width:1101px){.phero .hero__tldr{-webkit-line-clamp:4;line-clamp:4}}
+
+/* Footer business details (Ariel 17.12 18:23) */
+.ft__info{font-style:normal;display:grid;gap:8px;margin:4px 0 14px;font-size:14px;line-height:1.5}
+.ft__info span,.ft__info a{display:flex;gap:8px;align-items:flex-start;color:rgba(255,255,255,.85)!important;text-decoration:none}
+.ft__info a:hover{color:#fff!important;text-decoration:underline}
+.ft__info .ic{flex:0 0 18px;width:18px;height:18px;margin-top:2px;color:var(--mint);fill:currentColor}
