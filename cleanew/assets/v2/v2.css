@@ -1283,4 +1283,3 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 .calc--pro.calc--band{display:flex;flex-direction:column;gap:16px}
 .calc--pro.calc--band>*{grid-column:auto;width:100%}
 .calc--pro.calc--band .calc__tiles{grid-template-columns:repeat(2,1fr)}
-@media(max-width:600px){.calc--pro.calc--band .calc__tiles{grid-template-columns:1fr}}
