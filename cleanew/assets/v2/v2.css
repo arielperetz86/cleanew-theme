@@ -1168,4 +1168,4 @@ html body .layout__side,html body .layout__side .sbox,html body .layout__side .s
 .cmap .cmap__img{height:100%!important;max-width:none}
 @media(min-width:1101px){.phero{min-height:490px}.phero__media .cmap{position:absolute;top:22px;left:22px;width:calc(100% - 152px);height:calc(100% - 44px);min-height:0}}
 /* Ariel 17.12: every inner hero the same height on desktop */
-@media(min-width:1101px){.phero:not(.phero--slim){min-height:0;height:530px}.phero .hero__sub{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+@media(min-width:1101px){.phero:not(.phero--slim){min-height:0;height:560px}.phero .hero__sub{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
