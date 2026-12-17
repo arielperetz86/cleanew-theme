@@ -862,6 +862,17 @@ function cn_v2_content( $calc = true ) {
 	}, $html );
 	// Empty spacer paragraphs (and the ones the removed banners leave) only make white gaps.
 	$html = preg_replace( '~<p[^>]*>(?:\s|&nbsp;|&#160;|\x{a0}|<br\s*/?>)*</p>~iu', '', $html );
+	// Centered "call us" lines (a label with חייגו / לטלפון and the phone number) become one call button row,
+	// so they are not shown as feature tiles (Ariel 17.12).
+	$cn_tel = '(?:0\d{1,2}-?\d{3,4}-?\d{3,4})';
+	$html   = preg_replace_callback( '#<p[^>]*text-align:\s*center[^>]*>((?:(?!</p>).)*(?:חייג|לטלפון|התקשרו)(?:(?!</p>).)*)</p>\s*(?:<p[^>]*text-align:\s*center[^>]*>((?:(?!</p>).)*' . $cn_tel . '(?:(?!</p>).)*)</p>)?#isu', function ( $m ) use ( $cn_tel ) {
+		$all = wp_strip_all_tags( $m[1] . ' ' . ( isset( $m[2] ) ? $m[2] : '' ) );
+		if ( ! preg_match( '#' . $cn_tel . '#', $all, $num ) ) {
+			return $m[0];
+		}
+		$label = trim( preg_replace( '#' . $cn_tel . '#', '', wp_strip_all_tags( $m[1] ) ) );
+		return '<div class="tel-cta"><span class="tel-cta__t">' . esc_html( $label ) . '</span><a class="btn btn--mint tel-cta__b" href="tel:' . esc_attr( str_replace( '-', '', $num[0] ) ) . '">' . cn_v2_svg( 'phone' ) . '<span>' . esc_html( $num[0] ) . '</span></a></div>';
+	}, $html );
 	$html = preg_replace_callback( '#(?:<p[^>]*text-align:\s*center[^>]*>(?:(?!</p>).)*</p>\s*){3,}#is', function ( $m ) {
 		return '<div class="promo">' . $m[0] . '</div>';
 	}, $html );
