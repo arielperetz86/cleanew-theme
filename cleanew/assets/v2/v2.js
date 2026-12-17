@@ -307,3 +307,5 @@ document.querySelectorAll('[data-chk]').forEach(function(c){
 /* City map: load the iframe after the page has loaded (keeps the page fast) */
 (function(){var m=document.querySelectorAll('[data-map-src]');if(!m.length)return;function go(){m.forEach(function(e){var f=document.createElement('iframe');f.src=e.getAttribute('data-map-src');f.loading='lazy';f.title=e.getAttribute('aria-label')||'מפה';f.referrerPolicy='no-referrer-when-downgrade';e.appendChild(f);e.classList.add('is-on')})}
 if(document.readyState==='complete')setTimeout(go,1500);else addEventListener('load',function(){setTimeout(go,1500)})})();
+/* Home videos: load the TikTok player only on click (Ariel 17.12). */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vid__btn');if(!b)return;var f=document.createElement('iframe');f.className='vid__frame';f.src='https://www.tiktok.com/player/v1/'+b.dataset.tt+'?autoplay=1&rel=0&description=0&music_info=0';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label')||'TikTok';b.replaceWith(f);});

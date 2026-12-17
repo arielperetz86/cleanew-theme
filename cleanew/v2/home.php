@@ -121,6 +121,8 @@ $cn_uri = get_template_directory_uri();
 </section>
 <?php endif; ?>
 
+<?php cn_v2_videos(); // Ariel 17.12: TikTok videos, click to load. ?>
+
 <section class="sec sec--calc">
 	<div class="wrap"><div class="calc-band">
 		<div class="calc-band__txt">

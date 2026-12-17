@@ -1679,3 +1679,33 @@ function cn_v2_tldr_hoods( $city ) {
 	$last = array_pop( $h );
 	return ' מגיעים לכל השכונות, כמו ' . ( $h ? implode( ', ', $h ) . ' ו' : '' ) . $last . '.';
 }
+
+/**
+ * Ariel 17.12 18:26: videos from his TikTok (@cleanew_israel) on the home page.
+ * Click-to-load: only a cover picture (media slug cn-tt-<id>) and a play button load with the page;
+ * the TikTok player is loaded only after a click (speed stays as is).
+ */
+function cn_v2_videos() {
+	$vids = array(
+		'7598503430650531090' => 'ניקוי בית אחרי שריפה',
+		'7587429627371605268' => 'ניקיון דירה בבאר שבע',
+		'7587015283718491399' => 'ניקיון דירה לפני מעבר',
+		'7586670498407714068' => 'ניקיון יחידת דיור: לפני ואחרי',
+	);
+	$o = '';
+	foreach ( $vids as $id => $t ) {
+		$att = get_posts( array( 'post_type' => 'attachment', 'name' => 'cn-tt-' . $id, 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids' ) );
+		if ( ! $att ) {
+			continue;
+		}
+		$o .= '<li class="vid"><button type="button" class="vid__btn" data-tt="' . esc_attr( $id ) . '" aria-label="' . esc_attr( 'הפעלת הסרטון: ' . $t ) . '">'
+			. wp_get_attachment_image( $att[0], 'full', false, array( 'class' => 'vid__img', 'loading' => 'lazy', 'alt' => $t ) )
+			. '<span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>'
+			. '<b class="vid__t">' . esc_html( $t ) . '</b></li>';
+	}
+	if ( ! $o ) {
+		return;
+	}
+	echo '<section class="sec sec--vid"><div class="wrap"><div class="sec__head"><h2 class="h2 h2--line">סרטונים מהעבודה</h2><p>ככה זה נראה אצל הלקוחות שלנו, לפני ואחרי.</p></div><ul class="vids">' . $o . '</ul>' // phpcs:ignore
+		. '<p class="vids__more"><a class="btn btn--line" href="https://www.tiktok.com/@cleanew_israel" target="_blank" rel="noopener"><span>לעוד סרטונים בטיקטוק</span>' . cn_v2_svg( 'go' ) . '</a></p></div></section>'; // phpcs:ignore
+}
