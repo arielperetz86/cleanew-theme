@@ -1211,3 +1211,4 @@ html body.v2 .side-form .cf7tc-label,html body.v2 .entry .wpcf7 .cf7tc-label,htm
 html body.v2 .side-form .cf7tc-label a,html body.v2 .entry .wpcf7 .cf7tc-label a,html body.v2 .contact>.card .cf7tc-label a,html body.v2 .lead__form .cf7tc-label a{color:#fff!important;text-decoration:underline!important}
 html body.v2 .side-form .wpcf7-response-output,html body.v2 .entry .wpcf7 .wpcf7-response-output,html body.v2 .contact>.card .wpcf7-response-output,html body.v2 .lead__form .wpcf7-response-output{color:#fff!important;border-color:var(--mint)!important}
 html body.v2 .side-form .wpcf7-not-valid-tip,html body.v2 .entry .wpcf7 .wpcf7-not-valid-tip,html body.v2 .contact>.card .wpcf7-not-valid-tip,html body.v2 .lead__form .wpcf7-not-valid-tip{color:#ffb4b4!important}
+html body.v2 .contact>.card{align-self:start;height:auto!important}
