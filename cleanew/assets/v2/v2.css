@@ -1179,3 +1179,5 @@ html body .layout__side,html body .layout__side .sbox,html body .layout__side .s
 @media(max-width:1100px){.phero__media--map{height:auto!important;min-height:0}.phero__media--map .cmap{min-height:0;height:auto;overflow:visible;background:none;display:flex;flex-direction:column}.phero__media--map .cmap .cmap__img{position:relative;inset:auto;height:220px!important;border-radius:24px}.phero__media--map .cmap__card{position:relative;inset:auto;margin:-34px 12px 0}}
 /* Ariel 17.12: "לכל אזורי השירות" text was navy on navy */
 .chips a.chips__all{background:var(--navy)!important;color:#fff!important}
+/* Ariel 17.12 14:56: checklist tabs must stay inside the frame on mobile (no side scroll) */
+@media (max-width:700px){.chk{overflow:hidden}.chk .chk__tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:5px}.chk .chk__tab{flex-direction:column;gap:0;padding:6px 2px;border-radius:12px;font-size:12px;white-space:normal;min-width:0;line-height:1.2}.chk .chk__tab i{font-size:10px}}
