@@ -701,7 +701,7 @@ function cn_v2_trust() {
 }
 
 /** Before/after drag slider for one combined image (before = right half, after = left half). */
-function cn_v2_ba( $img, $cls = '' ) {
+function cn_v2_ba( $img, $cls = '', $alt = '' ) {
 	if ( ! $img ) {
 		return;
 	}
@@ -709,6 +709,7 @@ function cn_v2_ba( $img, $cls = '' ) {
 	?>
 <figure class="ba <?php echo esc_attr( $cls ); ?>" style="--ba-img:url('<?php echo $src; // phpcs:ignore ?>')">
 	<div class="ba__stage">
+		<?php if ( $alt ) : // Ariel 17.12: a real picture whose alt is the page H1, under the slider layers. ?><img class="ba__img" src="<?php echo $src; // phpcs:ignore ?>" alt="<?php echo esc_attr( $alt ); ?>" fetchpriority="high"><?php endif; ?>
 		<div class="ba__side ba__side--after" role="img" aria-label="<?php echo esc_attr( 'אחרי: ' . $img['alt'] ); ?>"></div>
 		<div class="ba__side ba__side--before" role="img" aria-label="<?php echo esc_attr( 'לפני: ' . $img['alt'] ); ?>"></div>
 		<span class="ba__handle" aria-hidden="true"><?php echo cn_v2_svg( 'arrow' ) . cn_v2_svg( 'arrow', 'flip' ); // phpcs:ignore ?></span>

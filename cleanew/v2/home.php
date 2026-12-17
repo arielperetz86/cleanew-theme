@@ -18,7 +18,7 @@ $cn_uri = get_template_directory_uri();
 		$cn_hba = cn_v2_before_after();
 		$cn_hba = $cn_hba ? ( $cn_hba[4] ?? $cn_hba[0] ) : null;
 		?>
-		<?php if ( $cn_hba ) : ?><div class="hero__ba"><?php cn_v2_ba( $cn_hba, 'ba--home' ); ?><span class="hero__ba-tag"><?php echo cn_v2_svg( 'spark' ); // phpcs:ignore ?>עבודה אמיתית שלנו</span></div><?php endif; ?>
+		<?php if ( $cn_hba ) : ?><div class="hero__ba"><?php cn_v2_ba( $cn_hba, 'ba--home', preg_match( '~<h1[^>]*>(.*?)</h1>~su', (string) get_field( 'top_info' ), $cn_h1m ) ? trim( html_entity_decode( wp_strip_all_tags( $cn_h1m[1] ), ENT_QUOTES, 'UTF-8' ) ) : cn_v2_h1_alt() ); ?><span class="hero__ba-tag"><?php echo cn_v2_svg( 'spark' ); // phpcs:ignore ?>עבודה אמיתית שלנו</span></div><?php endif; ?>
 	</div>
 </section>
 <div class="wrap trust-wrap"><?php cn_v2_trust_home(); ?></div>
