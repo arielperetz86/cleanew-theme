@@ -856,10 +856,18 @@ function cn_v2_content( $calc = true ) {
 		$GLOBALS['cn_faq_h'] = wp_strip_all_tags( $cn_fm[1] );
 		$html = substr( $html, 0, - strlen( $cn_fm[0] ) );
 	}
-	$html = preg_replace_callback( '#(?:<a[^>]*>\s*)?<img[^>]*\bwidth="768"[^>]*\bheight="392"[^>]*>(?:\s*</a>)?#i', function ( $m ) {
-		$alt = preg_match( '#\balt="([^"]*)"#', $m[0], $a ) ? html_entity_decode( $a[1] ) : '';
-		unset( $alt );
-		return ''; // Ariel 17.12: no banner in the text at all (old 768x392 banner images and the HTML banner).
+	// Ariel 17.12 16:02: no banner of any kind inside the text. The old 768x392 banners and the 650px
+	// promo banners (blue strip with the phone number; found by a scan of all pages, listed by file name).
+	// Render only: the content in the DB is not touched. Infographics, before/after and reviews stay.
+	$cn_bn = '(?:nikui-halonot-mirpeset|nikui-rova|nikaion-beit-shemesh|nikui-esodi-bait|nikui-obesh|nikui-kenion|nikaion-mirpeset|polish-siler|nikui-mifal|chevrat-nikion-ramle|nikui-lod|nikaion-kiryat-ono|nikaion-rosh-ha-ain|chevrat-nikaion-hadera|chevrat-nikaion-bat-yam|hevra-nikaion-bnei-brak|polish-keramika|nikui-givataim|hevra-nikion-rehovot|chevrat-nikaion-modiin|nikuy-halonot-gova|petah-tikva-nikayon|nikayon-holon|chevrat-nikaion-ashkelon|litush-somsom|kirzof-rizpa|litush-even-halila|litush-etz|nikyon-ashdod|nikayon-srifa|polish-shaish|litush-madregot|litush-even|polish-tzafha|polish-parket|polish-krystal|litush-beton|litush-terazo|nikui-misradim-rishon-letzion|litush-granit-porcelain|polish-madregot-etz|polishing-terazo|nikui-misradim-aharei-shiputz|polish-akrili|polish-granit-porcelain|polish-binyan-misradim|nikui-heder-madregot|nikui-misradim-ramat-gan|nikui-misradim-bnei-brak|nikui-misradim-haifa|nikui-misradim-holon|nikion-dira-reka|nikui-snapling|nikui-miklat|nikui-misradim-beer-sheva|nikui-misradim-jerusalem|nikui-misradim-hertzliya|nikui-batim|nikui-misradim-tel-aviv|nikui-misradim-kfar-saba|nikui-dira-aharei-shiputz|litush-shaish-hevron|polish-beton|polish-vaks|havraka-ritzpa|nikui-panelim|litush-shaish-keisar|nikui-dira-shura|nikui-dira-lifnei-knisa|nukui-dirot|nikui-misradim|nikui-mivnim|hatzaa-mehir-nikaion|hasara-avnit-keramika|haalamat-sritot|hasara-shtihim-mikir-lakir)';
+	$html  = preg_replace_callback( '#(?:<a[^>]*>\s*)?<img[^>]*>(?:\s*</a>)?#i', function ( $m ) use ( $cn_bn ) {
+		if ( preg_match( '#\bwidth="768"[^>]*\bheight="392"#i', $m[0] ) ) {
+			return '';
+		}
+		if ( preg_match( '#\bsrc="[^"]*/' . $cn_bn . '(?:-\d+x\d+)?\.(?:jpe?g|png)(?:\.webp)?"#i', $m[0] ) ) {
+			return '';
+		}
+		return $m[0];
 	}, $html );
 	// Empty spacer paragraphs (and the ones the removed banners leave) only make white gaps.
 	$html = preg_replace( '~<p[^>]*>(?:\s|&nbsp;|&#160;|\x{a0}|<br\s*/?>)*</p>~iu', '', $html );
