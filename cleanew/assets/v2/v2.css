@@ -1292,3 +1292,17 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 @media(max-width:700px){.svc-grid--all .svc__d{display:-webkit-box;font-size:12.5px;padding:2px 10px 0}}
 /* Older Safari (iOS 15) has no container queries: same one-column form on phones. */
 @supports not (container-type:inline-size){@media(max-width:560px){.v2 .wpcf7-form{grid-template-columns:1fr}}}
+/* Laptops (1101-1600px): the home header phone + WhatsApp were pushed off screen. Tighter menu, icon-only WhatsApp. */
+@media(min-width:1101px) and (max-width:1600px){
+	.hd__nav .menu>li>a{font-size:15px;padding-inline:7px}
+	.hd__nav .menu>li.current-menu-item>a::before,.hd__nav .menu>li.current-menu-ancestor>a::before,.hd__nav .menu>li.current_page_item>a::before{right:7px;left:7px}
+	.hd__wa{padding:10px;font-size:0;gap:0}.hd__wa span{display:none}
+	.hd__ph small{display:none}.hd__ph b{font-size:19px}
+	.hd__act{gap:10px}
+}
+@media(min-width:1101px) and (max-width:1260px){
+	.hd__nav .menu>li>a{font-size:14px;padding-inline:4px}
+	.hd__ph b{font-size:17px}
+}
+/* Desktop: long text in a table's last cell may wrap (nowrap only for prices). */
+.prose table.t-ok td:last-child:not(.t-price) strong{white-space:normal}
