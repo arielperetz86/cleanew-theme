@@ -49,7 +49,8 @@ function cn_v2_preview() {
 
 /** Pages approved for everyone. */
 function cn_v2_is_live( $id = 0 ) {
-	$live = get_option( 'cn_v2_live', array() );
+	// Ariel 17.12 19:50: the whole new design is live. To go back, set option cn_v2_live to an array of page ids (or array()).
+	$live = get_option( 'cn_v2_live', 'all' );
 	if ( 'all' === $live ) {
 		return true;
 	}
