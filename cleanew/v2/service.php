@@ -117,9 +117,23 @@ if ( ! $cn_ba ) {
 			<h2 class="h3">שירותים נוספים שכדאי להכיר</h2>
 			<div class="related__grid">
 			<?php foreach ( $cn_cubes as $cn_c ) : ?>
-				<?php $cn_t = get_the_post_thumbnail_url( $cn_c, 'medium' ); ?>
+				<?php
+				// Ariel 17.12: never the old pest-control placeholder (a beetle). A clean photo of that page,
+				// then its featured image, then the best title match from the site's own cleaning photos.
+				$cn_rp = cn_v2_photo( is_object( $cn_c ) ? $cn_c->ID : (int) $cn_c );
+				if ( ! $cn_rp ) {
+					$cn_rp = (int) get_post_thumbnail_id( $cn_c );
+				}
+				if ( ! $cn_rp ) {
+					$cn_rp = cn_v2_photo_for( is_object( $cn_c ) ? $cn_c->ID : (int) $cn_c );
+				}
+				?>
 				<a class="related__i" href="<?php echo esc_url( get_permalink( $cn_c ) ); ?>">
-					<img src="<?php echo esc_url( $cn_t ? bfi_thumb( get_the_post_thumbnail_url( $cn_c, 'full' ), array( 'width' => 280, 'height' => 190 ) ) : get_template_directory_uri() . '/images/pest-thumb-05.png' ); ?>" alt="" width="280" height="190" loading="lazy">
+					<?php if ( $cn_rp ) : ?>
+						<?php echo wp_get_attachment_image( $cn_rp, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ); ?>
+					<?php else : ?>
+						<img src="<?php echo esc_url( cn_v2_hero_photo() ); ?>" alt="" width="280" height="190" loading="lazy">
+					<?php endif; ?>
 					<span><?php echo esc_html( get_the_title( $cn_c ) ); ?></span>
 				</a>
 			<?php endforeach; ?>
