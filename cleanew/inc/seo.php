@@ -126,7 +126,7 @@ function cn_seo_image( $post ) {
 	if ( ! $post ) {
 		return null;
 	}
-	if ( function_exists( 'cn_v2' ) && cn_v2() && function_exists( 'cn_v2_og_image' ) && 'page' === $post->post_type ) {
+	if ( function_exists( 'cn_v2' ) && cn_v2() && function_exists( 'cn_v2_og_image' ) && ( 'page' === $post->post_type || ! has_post_thumbnail( $post ) ) ) {
 		$v2 = cn_v2_og_image( $post->ID ); // v2: the picture shown at the top of the page.
 		if ( $v2 ) {
 			return $v2;
