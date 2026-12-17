@@ -900,7 +900,6 @@ function cn_v2_ba( $img, $cls = '', $alt = '' ) {
 		<span class="ba__handle" aria-hidden="true"><?php echo cn_v2_svg( 'arrow' ) . cn_v2_svg( 'arrow', 'flip' ); // phpcs:ignore ?></span>
 		<input class="ba__range" type="range" min="0" max="100" value="50" aria-label="הזיזו כדי להשוות לפני ואחרי">
 	</div>
-	<figcaption><?php echo esc_html( $img['alt'] ); ?></figcaption>
 </figure>
 	<?php
 }
