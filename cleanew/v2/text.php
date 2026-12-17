@@ -27,7 +27,7 @@ $cn_kind = cn_v2_kind();
 <?php elseif ( 'reviews' === $cn_kind ) : ?>
 <section class="sec">
 	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow"><?php echo wp_kses_post( get_field( 'testimonial_sub_heading' ) ); ?></span><h2 class="h2"><?php echo wp_kses_post( get_field( 'testimonial_heading' ) ); ?></h2></div>
+		<div class="sec__head"><h2 class="h2"><?php echo wp_kses_post( get_field( 'testimonial_heading' ) ); ?></h2></div>
 		<?php echo cn_reviews_roller(); // phpcs:ignore ?>
 	</div>
 </section>
@@ -42,7 +42,7 @@ if ( 'אודות' !== rawurldecode( (string) get_post_field( 'post_name', get_th
 	?>
 <section class="sec sec--tst">
 	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow">לקוחות ממליצים</span><h2 class="h2 h2--line">מה הלקוחות שלנו אומרים?</h2></div>
+		<div class="sec__head"><h2 class="h2 h2--line">מה הלקוחות שלנו אומרים?</h2></div>
 		<?php echo cn_reviews_roller(); // phpcs:ignore ?>
 	</div>
 </section>

@@ -9,7 +9,7 @@ $cn_items = cn_breadcrumb_items();
 </section>
 <section class="sec">
 	<div class="wrap">
-		<?php if ( is_home() ) : ?><div class="sec__head"><span class="eyebrow">הכתבות הכי טובות שלנו</span><h2 class="h2">ועכשיו גם אתם יכולים לקרוא</h2></div><?php endif; ?>
+		<?php if ( is_home() ) : ?><div class="sec__head"><h2 class="h2">ועכשיו גם אתם יכולים לקרוא</h2></div><?php endif; ?>
 		<div class="posts">
 		<?php
 		while ( have_posts() ) :

@@ -172,7 +172,7 @@ if ( ! empty( $cn_pl['ba'] ) ) {
 <?php if ( $cn_city ) : ?>
 <section class="sec">
 	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow"><?php echo esc_html( cn_v2_regions()[ $cn_city['region'] ] ); ?></span><h2 class="h2">ערים נוספות באזור</h2></div>
+		<div class="sec__head"><h2 class="h2">ערים נוספות באזור</h2></div>
 		<ul class="chips">
 		<?php foreach ( $cn_cities as $cn_c ) : ?>
 			<?php if ( $cn_c['region'] === $cn_city['region'] && $cn_c['id'] !== $cn_city['id'] ) : ?>
@@ -187,7 +187,7 @@ if ( ! empty( $cn_pl['ba'] ) ) {
 
 <section class="sec">
 	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow">לקוחות ממליצים</span><h2 class="h2 h2--line">מה הלקוחות שלנו אומרים?</h2></div>
+		<div class="sec__head"><h2 class="h2 h2--line">מה הלקוחות שלנו אומרים?</h2></div>
 		<?php echo cn_reviews_roller(); // phpcs:ignore ?>
 	</div>
 </section>

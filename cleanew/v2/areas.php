@@ -183,7 +183,7 @@ foreach ( array_keys( $cn_regions ) as $cn_rk ) {
 
 <section class="sec sec--soft">
 	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow">לקוחות ממליצים</span><h2 class="h2 h2--line">מה אומרים עלינו באזור שלכם?</h2></div>
+		<div class="sec__head"><h2 class="h2 h2--line">מה אומרים עלינו באזור שלכם?</h2></div>
 		<?php echo cn_reviews_roller(); // phpcs:ignore ?>
 	</div>
 </section>

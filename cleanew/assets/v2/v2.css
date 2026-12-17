@@ -1220,3 +1220,5 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 .ft__info span,.ft__info a{display:flex;gap:8px;align-items:flex-start;color:rgba(255,255,255,.85)!important;text-decoration:none}
 .ft__info a:hover{color:#fff!important;text-decoration:underline}
 .ft__info .ic{flex:0 0 18px;width:18px;height:18px;margin-top:2px;color:var(--mint);fill:currentColor}
+/* Author box framed (Ariel 17.12 18:29) */
+.author--v2{border:1px solid #d3dfeb;box-shadow:0 4px 16px rgba(15,42,74,.08)}

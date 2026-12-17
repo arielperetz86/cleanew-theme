@@ -112,7 +112,6 @@ $cn_uri = get_template_directory_uri();
 <section class="sec sec--mint">
 	<div class="wrap split">
 		<div class="split__txt">
-			<span class="eyebrow">התוצאות מדברות</span>
 			<h2 class="h2">לפני ואחרי: ההבדל ניכר</h2>
 			<p>תמונות אמיתיות מעבודות שלנו. גררו את הפס כדי לראות את ההבדל לפני הניקיון ואחריו.</p>
 			<a class="btn btn--line" href="<?php echo esc_url( get_permalink( 34 ) ); ?>"><span>צפו בעוד עבודות שלנו</span><?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></a>
@@ -135,7 +134,7 @@ $cn_uri = get_template_directory_uri();
 
 <section class="sec sec--tst">
 	<div class="wrap">
-		<div class="sec__head"><span class="eyebrow"><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_sub_title' ) ) ); ?></span><h2 class="h2 h2--line"><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_title' ) ) ); ?></h2></div>
+		<div class="sec__head"><h2 class="h2 h2--line"><?php echo esc_html( wp_strip_all_tags( get_field( 'testimonial_title' ) ) ); ?></h2></div>
 		<?php echo cn_reviews_roller(); // phpcs:ignore ?>
 	</div>
 </section>
@@ -206,7 +205,7 @@ $cn_uri = get_template_directory_uri();
 <?php if ( $cn_ft ) : ?>
 <section class="sec sec--lead" id="form">
 	<div class="wrap lead">
-		<div class="lead__txt"><span class="eyebrow">רוצים שנחזור אליכם?</span><h2 class="h2"><?php echo wp_kses_post( get_field( 'top_form_title' ) ); ?></h2><p>השאירו שם וטלפון, ואסף יחזור אליכם עם הצעת מחיר.</p></div>
+		<div class="lead__txt"><h2 class="h2"><?php echo wp_kses_post( get_field( 'top_form_title' ) ); ?></h2><p>השאירו שם וטלפון, ואסף יחזור אליכם עם הצעת מחיר.</p></div>
 		<div class="card lead__form"><?php echo $cn_ft; // phpcs:ignore ?></div>
 	</div>
 </section>
