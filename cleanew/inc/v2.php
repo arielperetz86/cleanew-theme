@@ -426,6 +426,11 @@ function cn_v2_hero_plan() {
 			return mb_strlen( $w ) >= 3 && ! in_array( $w, array( 'חברת', 'ניקיון', 'מחיר', 'מחירון', 'שירותי', 'במחיר', 'לכל', 'jpg', 'webp' ), true );
 		} ) );
 	};
+	// One key per picture file, whatever its URL form (http/https, encoded, size suffix, .webp).
+	$bk   = function ( $src ) {
+		$b = strtolower( rawurldecode( basename( (string) wp_parse_url( $src, PHP_URL_PATH ) ) ) );
+		return 'ba:' . preg_replace( '/(?:-\d+x\d+)?(?:\.(?:jpe?g|png|webp))+$/', '', $b );
+	};
 	$open = function () use ( &$plan, $todo ) {
 		return array_values( array_filter( $todo, function ( $pid ) use ( &$plan ) {
 			return ! isset( $plan[ $pid ] );
@@ -437,9 +442,29 @@ function cn_v2_hero_plan() {
 			continue;
 		}
 		$ba = cn_v2_page_before_after( (string) get_post_field( 'post_content', $pid ) );
-		if ( $ba && empty( $used[ 'ba:' . $ba['src'] ] ) ) {
+		if ( $ba && empty( $used[ $bk( $ba['src'] ) ] ) ) {
 			$plan[ $pid ]              = array( 'ba' => $ba );
-			$used[ 'ba:' . $ba['src'] ] = 1;
+			$used[ $bk( $ba['src'] ) ] = 1;
+		}
+	}
+	// The text pages show a plain photo only, so they choose first from the site's clean photos.
+	$pool = cn_v2_photo_pool();
+	foreach ( $first as $pid ) {
+		$mine = $words( get_the_title( $pid ) );
+		$best = 0;
+		$top  = -1;
+		foreach ( $pool as $row ) {
+			if ( empty( $used[ $row[0] ] ) ) {
+				$sc = count( array_intersect( $mine, $words( $row[1] ) ) );
+				if ( $sc > $top ) {
+					$top  = $sc;
+					$best = (int) $row[0];
+				}
+			}
+		}
+		if ( $best ) {
+			$plan[ $pid ]  = array( 'photo' => $best );
+			$used[ $best ] = 1;
 		}
 	}
 	// 2. Own photo (pages with fewer photos choose first), then 3. the parent's photo.
@@ -470,7 +495,6 @@ function cn_v2_hero_plan() {
 		}
 	}
 	// 4. Best title match among the clean photos nobody uses yet.
-	$pool = cn_v2_photo_pool();
 	foreach ( $open() as $pid ) {
 		$mine = $words( get_the_title( $pid ) );
 		$best = 0;
@@ -502,7 +526,7 @@ function cn_v2_hero_plan() {
 			continue;
 		}
 		$src = wp_get_attachment_url( $id );
-		if ( $src && empty( $used[ 'ba:' . $src ] ) ) {
+		if ( $src && empty( $used[ $bk( $src ) ] ) ) {
 			$alt   = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
 			$bas[] = array( $src, $alt ? $alt : get_the_title( $id ), $alt . ' ' . get_the_title( $id ) . ' ' . str_replace( '-', ' ', rawurldecode( $base ) ) );
 		}
@@ -512,7 +536,7 @@ function cn_v2_hero_plan() {
 		$bi   = -1;
 		$top  = -1;
 		foreach ( $bas as $k => $row ) {
-			if ( ! empty( $used[ 'ba:' . $row[0] ] ) ) {
+			if ( ! empty( $used[ $bk( $row[0] ) ] ) ) {
 				continue;
 			}
 			$sc = count( array_intersect( $mine, $words( $row[2] ) ) );
@@ -523,7 +547,7 @@ function cn_v2_hero_plan() {
 		}
 		if ( $bi >= 0 ) {
 			$plan[ $pid ]                  = array( 'ba' => array( 'src' => $bas[ $bi ][0], 'alt' => $bas[ $bi ][1] ) );
-			$used[ 'ba:' . $bas[ $bi ][0] ] = 1;
+			$used[ $bk( $bas[ $bi ][0] ) ] = 1;
 		}
 	}
 	set_transient( 'cn_v2_hero_plan', $plan, DAY_IN_SECONDS );
@@ -745,7 +769,7 @@ function cn_v2_stats() {
 		$items[] = array( (string) $t, '+', 'ביקורות בגוגל', 'מלקוחות אמיתיים, אפשר לקרוא' );
 	}
 	$items[] = array( (string) cn_v2_city_intro( 'count' ), '+', 'ערים ויישובים', 'מחיפה ועד באר שבע' );
-	$o = '<section class="sec stats" aria-label="נקי כמו חדש במספרים"><div class="wrap"><div class="stats__head"><span class="eyebrow eyebrow--light">במספרים</span><h2 class="h2">נקי כמו חדש במספרים</h2></div><ul class="stats__list">';
+	$o = '<section class="sec stats" aria-label="נקי כמו חדש במספרים"><div class="wrap"><div class="stats__head"><h2 class="h2">נקי כמו חדש במספרים</h2></div><ul class="stats__list">';
 	foreach ( $items as $it ) {
 		$o .= '<li><b class="stats__n"><span data-count="' . esc_attr( $it[0] ) . '">' . esc_html( $it[0] ) . '</span><i>' . esc_html( $it[1] ) . '</i></b><span class="stats__t">' . esc_html( $it[2] ) . '</span><span class="stats__d">' . esc_html( $it[3] ) . '</span></li>';
 	}
