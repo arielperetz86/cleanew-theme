@@ -1187,7 +1187,7 @@ html body .layout__side,html body .layout__side .sbox,html body .layout__side .s
 .prose table.t-ok td.t-price{white-space:nowrap;width:1%;text-align:center!important;font-weight:900;color:var(--navy);font-size:17px}
 .prose table.t-ok.t-has-price tr.t-head td{white-space:nowrap}
 .prose table.t-ok.t-has-price td:first-child{width:32%!important;font-weight:700}
-@media(max-width:700px){
+@media(max-width:900px){
 .prose table.t-ok.t-has-price td:first-child{width:100%!important;font-size:16px;font-weight:800}
 .prose table.t-ok.t-has-price td:last-child:not(.t-price){background:#fff!important;font-weight:400}
 .prose table.t-ok td.t-price{width:100%!important;display:flex!important;justify-content:space-between;align-items:center;background:var(--mintbg)!important;text-align:right!important}
