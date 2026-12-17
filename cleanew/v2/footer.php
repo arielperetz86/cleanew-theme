@@ -5,6 +5,14 @@
 		<div class="ft__grid">
 			<div class="ft__brand">
 				<?php echo cn_v2_logo( true ); // phpcs:ignore ?>
+			</div>
+			<?php for ( $cn_i = 1; $cn_i <= 5; $cn_i++ ) : ?>
+				<?php if ( is_active_sidebar( 'footer-menu-' . $cn_i ) ) : ?>
+				<div class="ft__col"><?php dynamic_sidebar( 'footer-menu-' . $cn_i ); ?></div>
+				<?php endif; ?>
+			<?php endfor; ?>
+		</div>
+		<div class="ft__end"><?php // Ariel 17.12 20:32: contact + nationwide service at the end of the footer. ?>
 				<div class="ft__small"><?php echo str_replace( 'שעות פעילות: 24/7', 'שעות פעילות: א\'-ה\' 24 שעות, ו\' 6:30-16:00, מוצ"ש 18:00-23:00', (string) get_field( 'smalltext', 'option' ) ); // phpcs:ignore -- Ariel 17.12: hours as on Google Maps (render only). ?></div>
 				<div class="ft__contact">
 					<a href="tel:<?php echo esc_attr( CN_PHONE_TEL ); ?>"><?php echo cn_v2_svg( 'phone' ); // phpcs:ignore ?><?php echo esc_html( CN_PHONE_TXT ); ?></a>
@@ -25,12 +33,6 @@
 					}
 					?>
 				</div>
-			</div>
-			<?php for ( $cn_i = 1; $cn_i <= 5; $cn_i++ ) : ?>
-				<?php if ( is_active_sidebar( 'footer-menu-' . $cn_i ) ) : ?>
-				<div class="ft__col"><?php dynamic_sidebar( 'footer-menu-' . $cn_i ); ?></div>
-				<?php endif; ?>
-			<?php endfor; ?>
 		</div>
 		<div class="ft__copy"><?php echo get_field( 'copyright_info', 'option' ); // phpcs:ignore ?></div>
 	</div>

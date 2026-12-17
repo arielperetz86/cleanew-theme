@@ -1306,3 +1306,16 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 }
 /* Desktop: long text in a table's last cell may wrap (nowrap only for prices). */
 .prose table.t-ok td:last-child:not(.t-price) strong{white-space:normal}
+/* Ariel 17.12 20:32: contact block at the end of the footer; bigger footer text. */
+.ft{font-size:17px}
+.ft__end{display:grid;grid-template-columns:1.4fr 1fr 1.4fr auto;gap:18px 34px;align-items:start;border-top:1px solid rgba(255,255,255,.1);margin-top:34px;padding-top:26px}
+.ft__end .ft__small,.ft__end .ft__contact,.ft__end .ft__info{margin:0}
+.ft__small li,.ft__small p{font-size:16.5px;line-height:1.6}
+.ft__contact a{font-size:18px}
+.ft__info{font-size:16.5px}
+.ft__social{align-self:center}.ft__social a{font-size:16px}
+.ft__col #footername,.ft__col h4,.ft__col .widget-title{font-size:19px}
+.ft__col li{font-size:16.5px!important;line-height:1.55}
+.ft__copy{font-size:15.5px}
+@media(max-width:1100px){.ft__end{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.ft__end{grid-template-columns:1fr}.ft__col li{font-size:16px!important}}
