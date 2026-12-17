@@ -1162,3 +1162,6 @@ html body{overflow-x:clip!important;overflow-y:visible!important}
 @media(min-width:1101px){.phero{min-height:460px}.phero__media .phero__img{position:absolute;top:22px;left:22px;width:calc(100% - 152px);height:calc(100% - 44px);max-width:none;object-fit:cover}}
 /* Ariel 17.12: like the live site, the side form stays in its place and scrolls away with the page (no sticky) */
 html body .layout__side,html body .layout__side .sbox,html body .layout__side .side-form{position:static!important;top:auto!important}
+/* Ariel 17.12: city hero = map picture (no live map) with the neighbourhoods as live text */
+.cmap--img{background:#e9eef2}
+.cmap__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}

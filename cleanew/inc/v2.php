@@ -857,7 +857,8 @@ function cn_v2_content( $calc = true ) {
 	}
 	$html = preg_replace_callback( '#(?:<a[^>]*>\s*)?<img[^>]*\bwidth="768"[^>]*\bheight="392"[^>]*>(?:\s*</a>)?#i', function ( $m ) {
 		$alt = preg_match( '#\balt="([^"]*)"#', $m[0], $a ) ? html_entity_decode( $a[1] ) : '';
-		return cn_v2_banner( $alt );
+		unset( $alt );
+		return ''; // Ariel 17.12: no banner in the text at all (old 768x392 banner images and the HTML banner).
 	}, $html );
 	$html = preg_replace_callback( '#(?:<p[^>]*text-align:\s*center[^>]*>(?:(?!</p>).)*</p>\s*){3,}#is', function ( $m ) {
 		return '<div class="promo">' . $m[0] . '</div>';
@@ -1210,8 +1211,12 @@ function cn_v2_hero_acts() {
  */
 function cn_v2_city_map( $id, $name ) {
 	$hoods = cn_v2_city_intro( 'hoods:' . $id );
-	$q     = rawurlencode( $name . ', ישראל' );
-	$o  = '<div class="cmap"><div class="cmap__map" data-map-src="https://maps.google.com/maps?q=' . $q . '&z=13&hl=iw&output=embed" role="img" aria-label="מפת ' . esc_attr( $name ) . '"><span class="cmap__pin">' . cn_v2_svg( 'pin' ) . '</span></div>';
+	// Ariel 17.12: a picture of the city map (made from OpenStreetMap with our pin), no live map.
+	$att = get_posts( array( 'post_type' => 'attachment', 'name' => 'cn-map-' . (int) $id, 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids' ) );
+	$o   = '<div class="cmap cmap--img">';
+	if ( $att ) {
+		$o .= wp_get_attachment_image( $att[0], 'large', false, array( 'class' => 'cmap__img', 'fetchpriority' => 'high', 'loading' => 'eager', 'alt' => 'מפת ' . $name . ' - אזור השירות של נקי כמו חדש' ) );
+	}
 	$o .= '<div class="cmap__card"><b class="cmap__h">' . cn_v2_svg( 'pin' ) . 'מנקים בכל ' . esc_html( $name ) . '</b>';
 	if ( $hoods ) {
 		$o .= '<ul class="cmap__hoods">';
