@@ -405,7 +405,7 @@ function cn_v2_hero_plan() {
 	if ( null !== $plan ) {
 		return $plan;
 	}
-	$plan = get_transient( 'cn_v2_hero_plan' );
+	$plan = get_transient( 'cn_v2_hero_plan_3' );
 	if ( is_array( $plan ) ) {
 		return $plan;
 	}
@@ -550,12 +550,12 @@ function cn_v2_hero_plan() {
 			$used[ $bk( $bas[ $bi ][0] ) ] = 1;
 		}
 	}
-	set_transient( 'cn_v2_hero_plan', $plan, DAY_IN_SECONDS );
+	set_transient( 'cn_v2_hero_plan_3', $plan, DAY_IN_SECONDS );
 	return $plan;
 }
 add_action( 'save_post', function () {
-	delete_transient( 'cn_v2_hero_plan' );
-	delete_transient( 'cn_v2_photo_pool' );
+	delete_transient( 'cn_v2_hero_plan_3' );
+	delete_transient( 'cn_v2_photo_pool_3' );
 } );
 
 /** The planned hero of a page: array( 'photo' => id ) or array( 'ba' => array( src, alt ) ), or empty. */
@@ -634,7 +634,7 @@ function cn_v2_photos( $pid ) {
  * from its parent) gets the clean site photo whose page title shares the most words with its title.
  */
 function cn_v2_photo_pool() {
-	$pool = get_transient( 'cn_v2_photo_pool' );
+	$pool = get_transient( 'cn_v2_photo_pool_3' );
 	if ( is_array( $pool ) ) {
 		return $pool;
 	}
@@ -644,7 +644,7 @@ function cn_v2_photo_pool() {
 			$pool[] = array( $id, get_the_title( $pid ) . ' ' . get_post_meta( $id, '_wp_attachment_image_alt', true ) );
 		}
 	}
-	set_transient( 'cn_v2_photo_pool', $pool, 12 * HOUR_IN_SECONDS );
+	set_transient( 'cn_v2_photo_pool_3', $pool, 12 * HOUR_IN_SECONDS );
 	return $pool;
 }
 
