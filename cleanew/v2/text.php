@@ -6,6 +6,7 @@ defined( 'ABSPATH' ) || exit;
 require CN_DIR . '/v2/header.php';
 the_post();
 $cn_kind = cn_v2_kind();
+cn_v2_set_hero_src( cn_v2_hero_photo( get_queried_object_id() ) );
 ?>
 <section class="phero phero--slim">
 	<div class="phero__media"><img class="phero__img" src="<?php echo esc_url( cn_v2_hero_photo( get_queried_object_id() ) ); ?>" alt="<?php echo esc_attr( cn_v2_h1_alt() ); ?>" width="650" height="424" fetchpriority="high"></div>

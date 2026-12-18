@@ -1055,8 +1055,26 @@ function cn_v2_sidebar( $calc = true ) {
  * design, centered promo lines become one card, the calculator goes after the second paragraph
  * and a slot in the middle receives the form on mobile.
  */
+/** One key per picture file, whatever its URL form (encoded, size suffix, .webp). */
+function cn_v2_img_key( $src ) {
+	$b = strtolower( rawurldecode( basename( (string) wp_parse_url( (string) $src, PHP_URL_PATH ) ) ) );
+	return preg_replace( '/(?:-\d+x\d+)?(?:\.(?:jpe?g|png|webp))+$/', '', $b );
+}
+
+/** The hero shows this picture; cn_v2_content() then leaves it out of the text (Ariel 18.12). */
+function cn_v2_set_hero_src( $src ) {
+	$GLOBALS['cn_hero_key'] = $src ? cn_v2_img_key( $src ) : '';
+}
+
 function cn_v2_content( $calc = true ) {
 	$html = apply_filters( 'the_content', get_the_content() );
+	// Ariel 18.12: a picture shown in the page hero is not shown again inside the text.
+	$cn_hk = (string) ( $GLOBALS['cn_hero_key'] ?? '' );
+	if ( '' !== $cn_hk ) {
+		$html = preg_replace_callback( '#(?:<a[^>]*>\s*)?<img[^>]*\bsrc="([^"]*)"[^>]*>(?:\s*</a>)?#i', function ( $m ) use ( $cn_hk ) {
+			return cn_v2_img_key( html_entity_decode( $m[1] ) ) === $cn_hk ? '' : $m[0];
+		}, $html );
+	}
 	// Ariel 17.12 00:13: a trailing FAQ heading at the end of the content belongs above the FAQ list,
 	// after the sub-page links. Move it there (same heading text, so SEO is unchanged).
 	$GLOBALS['cn_faq_h'] = '';

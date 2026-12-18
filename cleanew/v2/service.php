@@ -49,6 +49,13 @@ if ( ! empty( $cn_pl['ba'] ) ) {
 		$cn_ba  = $cn_all ? $cn_all[ get_the_ID() % count( $cn_all ) ] : null;
 	}
 }
+if ( $cn_city ) {
+	cn_v2_set_hero_src( '' );
+} elseif ( $cn_ba ) {
+	cn_v2_set_hero_src( $cn_ba['src'] );
+} elseif ( ! empty( $cn_hp ) ) {
+	cn_v2_set_hero_src( wp_get_attachment_url( $cn_hp ) );
+}
 ?>
 <section class="phero">
 	<div class="phero__media<?php echo $cn_city ? ' phero__media--map' : ''; ?>">
