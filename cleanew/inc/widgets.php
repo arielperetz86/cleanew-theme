@@ -2,7 +2,7 @@
 /**
  * Small site-wide pieces that used to come from plugins:
  * accessibility toolbar (AccessibleWP), WhatsApp button (Click to Chat),
- * cookie notice (Cookie Compliance), and the theme shortcodes.
+ * and the theme shortcodes. (Cookie notice removed 18.12 at Ariel's request.)
  * Markup is identical to the plugins' so the existing CSS and look stay the same.
  */
 defined( 'ABSPATH' ) || exit;
@@ -14,7 +14,6 @@ add_action( 'wp_footer', function () {
 	get_template_part( 'parts/acwp' );
 	get_template_part( 'parts/whatsapp' );
 	echo '<span class="ht_ctc_chat_data" data-number="' . esc_attr( CN_WHATSAPP ) . '" data-text="' . esc_attr( CN_WHATSAPP_TEXT ) . '" hidden></span>' . "\n";
-	get_template_part( 'parts/cookie' );
 }, 5 );
 
 /** [dynamic_date] — "the price was checked in <month> <year>". */
