@@ -1056,7 +1056,8 @@ function cn_v2_sidebar( $calc = true ) {
  * and a slot in the middle receives the form on mobile.
  */
 function cn_v2_content( $calc = true ) {
-	$html = apply_filters( 'the_content', get_the_content() );
+	// Ariel 18.12: no Asaf box (cn-xp) at the top of the text, as removed from pages 17 and 497. Render only.
+	$html = apply_filters( 'the_content', preg_replace( '#<div class="cn-xp">.*?<!--/cn-expert-->\s*#s', '', get_the_content() ) );
 	// Ariel 17.12 00:13: a trailing FAQ heading at the end of the content belongs above the FAQ list,
 	// after the sub-page links. Move it there (same heading text, so SEO is unchanged).
 	$GLOBALS['cn_faq_h'] = '';
