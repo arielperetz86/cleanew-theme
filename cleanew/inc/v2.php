@@ -1072,8 +1072,14 @@ function cn_v2_content( $calc = true ) {
 	$cn_hk = (string) ( $GLOBALS['cn_hero_key'] ?? '' );
 	if ( '' !== $cn_hk ) {
 		$html = preg_replace_callback( '#(?:<a[^>]*>\s*)?<img[^>]*\bsrc="([^"]*)"[^>]*>(?:\s*</a>)?#i', function ( $m ) use ( $cn_hk ) {
-			return cn_v2_img_key( html_entity_decode( $m[1] ) ) === $cn_hk ? '' : $m[0];
+			return cn_v2_img_key( html_entity_decode( $m[1] ) ) === $cn_hk ? '<!--cn-hero-->' : $m[0];
 		}, $html );
+		// A short centred title line right above that picture belongs to it and goes too.
+		$html = preg_replace_callback( '#<p[^>]*text-align:\s*center[^>]*>((?:(?!</p>).){1,300})</p>\s*(?:<p[^>]*>\s*)?<!--cn-hero-->#isu', function ( $m ) {
+			$t = trim( wp_strip_all_tags( $m[1] ) );
+			return ( false === stripos( $m[1], '<a ' ) && '' !== $t && mb_strlen( $t ) <= 70 ) ? '<!--cn-hero-->' : $m[0];
+		}, $html );
+		$html = str_replace( '<!--cn-hero-->', '', $html );
 	}
 	// Ariel 17.12 00:13: a trailing FAQ heading at the end of the content belongs above the FAQ list,
 	// after the sub-page links. Move it there (same heading text, so SEO is unchanged).
