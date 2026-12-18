@@ -1424,7 +1424,7 @@ function cn_v2_check() {
 		'חלונות'    => array( 'זכוכיות משני הצדדים', 'מסילות', 'תריסים', 'אדני חלון', 'רשתות' ),
 		'סלון וחדרים' => array( 'אבק מכל המשטחים', 'מפסקים ושקעים', 'דלתות ומשקופים', 'ארונות קיר', 'שטיפת רצפה' ),
 	);
-	$o = '<div class="chk" data-chk><div class="chk__top"><div class="chk__ring" style="--p:0"><b data-chk-n>0%</b><span>נקי</span></div><div><span class="chk__eyebrow">בדיקה של דקה</span><h3 class="chk__h">כמה הבית שלכם באמת נקי?</h3><p class="chk__sub"><span class="chk__tap" aria-hidden="true">👆</span>לחצו על מה שכבר נקי אצלכם</p></div></div><div class="chk__tabs" role="tablist">';
+	$o = '<div class="chk" data-chk><div class="chk__top"><div class="chk__ring" style="--p:0"><b data-chk-n>0%</b><span>נקי</span></div><div><span class="chk__eyebrow">בדיקה של דקה</span><div class="chk__h">כמה הבית שלכם באמת נקי?</div><p class="chk__sub"><span class="chk__tap" aria-hidden="true">👆</span>לחצו על מה שכבר נקי אצלכם</p></div></div><div class="chk__tabs" role="tablist">';
 	$i = 0;
 	foreach ( $rooms as $r => $items ) {
 		$o .= '<button type="button" role="tab" class="chk__tab' . ( 0 === $i ? ' is-on' : '' ) . '" data-chk-tab="' . $i . '">' . esc_html( $r ) . '<i data-chk-c="' . $i . '">0/' . count( $items ) . '</i></button>';
