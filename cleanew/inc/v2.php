@@ -1030,11 +1030,9 @@ function cn_v2_sidebar( $calc = true ) {
 	// Ariel 16.12 23:13: the side holds the form only, sticky at the top on desktop; the calculator
 	// sits in the content after the second paragraph, and on mobile the form moves to mid page.
 	unset( $calc );
-	$cn_sf = get_field( 'sidebar_contact_form', 'option' );
+	// Ariel 19.12: one form per page, in the middle of the text (cn_v2_content puts it there on every
+	// screen size), so the side column no longer holds a form.
 	echo '<aside class="layout__side">';
-	if ( $cn_sf ) {
-		echo '<div class="sbox"><div class="card side-form" data-move-form><h2 class="card__t">' . wp_kses_post( get_field( 'sidebar_form_heading', 'option' ) ) . '</h2><p class="card__s">' . wp_kses_post( get_field( 'sidebar_form_number', 'option' ) ) . '</p>' . $cn_sf . '</div>'; // phpcs:ignore
-	}
 	// "חדש באתר" (was in the old sidebar): the 5 most recently updated pages.
 	$cn_new = get_posts( array( 'post_type' => 'page', 'numberposts' => 5, 'orderby' => 'modified', 'order' => 'DESC', 'post__not_in' => array( get_the_ID() ) ) );
 	if ( $cn_new ) {
@@ -1044,9 +1042,6 @@ function cn_v2_sidebar( $calc = true ) {
 		}
 		echo '</ul></div>';
 	}
-	if ( $cn_sf ) {
-		echo '</div>';
-	}
 	echo '</aside>';
 }
 
@@ -1055,6 +1050,15 @@ function cn_v2_sidebar( $calc = true ) {
  * design, centered promo lines become one card, the calculator goes after the second paragraph
  * and a slot in the middle receives the form on mobile.
  */
+/** The page's one contact form (CF7 97 from the options), as the navy card. */
+function cn_v2_side_form() {
+	$cn_sf = get_field( 'sidebar_contact_form', 'option' );
+	if ( ! $cn_sf ) {
+		return '';
+	}
+	return '<div class="card side-form"><h2 class="card__t">' . wp_kses_post( get_field( 'sidebar_form_heading', 'option' ) ) . '</h2><p class="card__s">' . wp_kses_post( get_field( 'sidebar_form_number', 'option' ) ) . '</p>' . $cn_sf . '</div>';
+}
+
 /** One key per picture file, whatever its URL form (encoded, size suffix, .webp). */
 function cn_v2_img_key( $src ) {
 	$b = strtolower( rawurldecode( basename( (string) wp_parse_url( (string) $src, PHP_URL_PATH ) ) ) );
@@ -1068,7 +1072,10 @@ function cn_v2_set_hero_src( $src ) {
 
 function cn_v2_content( $calc = true ) {
 	// Ariel 18.12: no Asaf box (cn-xp) at the top of the text, as removed from pages 17 and 497. Render only.
-	$html = apply_filters( 'the_content', preg_replace( '#<div class="cn-xp">.*?<!--/cn-expert-->\s*#s', '', get_the_content() ) );
+	$html = preg_replace( '#<div class="cn-xp">.*?<!--/cn-expert-->\s*#s', '', get_the_content() );
+	// Ariel 19.12: "מספיק טופס אחד באמצע העמוד". The forms written inside the text are not shown;
+	// the one form goes in the middle (slot below). Render only: the content in the DB is not touched.
+	$html = apply_filters( 'the_content', preg_replace( '#\[contact-form(?:-7)?\b[^\]]*\]#i', '', $html ) );
 	// Ariel 18.12: a picture shown in the page hero is not shown again inside the text.
 	$cn_hk = (string) ( $GLOBALS['cn_hero_key'] ?? '' );
 	if ( '' !== $cn_hk ) {
@@ -1146,13 +1153,14 @@ function cn_v2_content( $calc = true ) {
 		cn_v2_ctas( 'ctas--band', 'קבלו הצעת מחיר עכשיו' );
 		$parts[ $ends[ (int) floor( count( $ends ) * 0.72 ) ] ] .= '<div class="band band--in" style="--band-img:url(\'' . esc_url( cn_v2_hero_photo() ) . '\')"><div class="band__in"><b class="band__t">מחפשים שירות ניקיון מקצועי, אמין וזמין?</b><p>צרו איתנו קשר עוד היום וקבלו הצעת מחיר משתלמת, ללא התחייבות.</p>' . ob_get_clean() . '</div></div>';
 	}
+	$cn_slot = '<div class="mform-slot">' . cn_v2_side_form() . '</div>';
 	if ( count( $ends ) >= 4 ) {
 		$mid = $ends[ (int) floor( count( $ends ) / 2 ) ];
-		$parts[ $mid ] .= '<div class="mform-slot"></div>';
+		$parts[ $mid ] .= $cn_slot;
 	} elseif ( $ends ) {
-		$parts[ end( $ends ) ] .= '<div class="mform-slot"></div>';
+		$parts[ end( $ends ) ] .= $cn_slot;
 	} else {
-		$parts[] = '<div class="mform-slot"></div>';
+		$parts[] = $cn_slot;
 	}
 	echo implode( '', $parts ); // phpcs:ignore
 }
