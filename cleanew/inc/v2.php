@@ -1717,20 +1717,30 @@ function cn_v2_tldr_hoods( $city ) {
  * Ariel 17.12 18:26: videos from his TikTok (@cleanew_israel) on the home page.
  * Click-to-load: only a cover picture (media slug cn-tt-<id>) and a play button load with the page;
  * the TikTok player is loaded only after a click (speed stays as is).
+ * cn_v2_video_list(): the videos (id => title + cover picture), also read by the schema.
  */
-function cn_v2_videos() {
+function cn_v2_video_list() {
 	$vids = array(
 		'7598503430650531090' => 'ניקוי בית אחרי שריפה',
 		'7587429627371605268' => 'ניקיון דירה בבאר שבע',
 		'7587015283718491399' => 'ניקיון דירה לפני מעבר',
 		'7586670498407714068' => 'ניקיון יחידת דיור: לפני ואחרי',
 	);
-	$o = '';
+	$out = array();
 	foreach ( $vids as $id => $t ) {
 		$att = get_posts( array( 'post_type' => 'attachment', 'name' => 'cn-tt-' . $id, 'post_status' => 'inherit', 'numberposts' => 1, 'fields' => 'ids' ) );
-		if ( ! $att ) {
-			continue;
+		if ( $att ) {
+			$out[ $id ] = array( 'title' => $t, 'cover' => (int) $att[0] );
 		}
+	}
+	return $out;
+}
+
+function cn_v2_videos() {
+	$o = '';
+	foreach ( cn_v2_video_list() as $id => $v ) {
+		$t   = $v['title'];
+		$att = array( $v['cover'] );
 		$o .= '<li class="vid"><button type="button" class="vid__btn" data-tt="' . esc_attr( $id ) . '" aria-label="' . esc_attr( 'הפעלת הסרטון: ' . $t ) . '">'
 			. wp_get_attachment_image( $att[0], 'full', false, array( 'class' => 'vid__img', 'loading' => 'lazy', 'alt' => $t ) )
 			. '<span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>'

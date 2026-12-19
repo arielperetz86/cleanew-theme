@@ -13,6 +13,9 @@ if ( ! defined( 'CN_HOME_FROM_PRICE' ) ) {
 }
 
 const CN_PHONE = '+972-53-352-5195';
+// דפנה 5, תל אביב (the business address), from the business's Google Maps listing.
+const CN_GEO_LAT = 32.078548;
+const CN_GEO_LNG = 34.7902065;
 
 function cn_sid( $frag ) {
 	return home_url( '/#' . $frag );
@@ -123,9 +126,14 @@ function cn_schema_business() {
 		'areaServed'                => cn_schema_areas(),
 		'parentOrganization'        => array( '@id' => cn_sid( 'organization' ) ),
 		'founder'                   => array( '@id' => cn_sid( 'author' ) ),
+		'geo'                       => array( '@type' => 'GeoCoordinates', 'latitude' => CN_GEO_LAT, 'longitude' => CN_GEO_LNG ),
 		'hasMap'                    => 'https://www.google.com/maps/place/?q=place_id:' . CN_REVIEWS_PLACE,
+		'knowsAbout'                => cn_schema_knows(),
 		'sameAs'                    => cn_schema_social(),
 	);
+	if ( is_front_page() && ( $cat = cn_schema_offer_catalog() ) ) {
+		$biz['hasOfferCatalog'] = $cat;
+	}
 	$nodes = array(
 		array(
 			'@type'  => 'Organization',
@@ -161,6 +169,7 @@ function cn_schema_person() {
 		'name'     => $name,
 		'jobTitle' => cn_schema_text( get_option( 'options_author_job_position' ) ),
 		'worksFor' => array( '@id' => cn_sid( 'organization' ) ),
+		'knowsAbout' => cn_schema_knows(),
 		'description' => mb_substr( cn_schema_text( get_option( 'options_author_description' ) ), 0, 300 ),
 	);
 	$pic = get_option( 'options_author_picture' );
@@ -183,18 +192,80 @@ function cn_schema_breadcrumbs( $url ) {
 }
 
 /** The existing Service logic (was cleanew_service_schema in functions.php). */
-function cn_schema_service( $post, $url, $title ) {
-	if ( ! is_page() || is_front_page() ) {
-		return null;
+/** True for a page that is a service we sell (the same test for the page's own Service node and the catalog). */
+function cn_schema_is_service( $post ) {
+	$post = get_post( $post );
+	if ( ! $post || 'page' !== $post->post_type || (int) get_option( 'page_on_front' ) === $post->ID ) {
+		return false;
 	}
 	$slug = urldecode( $post->post_name );
 	if ( preg_match( '/(תודה|מדיניות|תנאי|נגישות|צור-קשר|אודות|בלוג|מאמרים|אזורים|מפת|המלצה|מחירון|privacy|thank|contact|about)/u', $slug ) || 2243 === $post->ID ) {
-		return null;
+		return false;
 	}
+	$title     = cn_schema_text( get_the_title( $post ) );
 	$seo_title = (string) get_post_meta( $post->ID, '_yoast_wpseo_title', true );
-	if ( '' === $title || false !== strpos( $seo_title . $title, '?' ) ) {
+	return '' !== $title && false === strpos( $seo_title . $title, '?' );
+}
+
+/**
+ * The service pages (not city pages, not how-to guides, not the Russian page), cached for a day.
+ * Each row: id, name, url, top (true when it is not a sub page of another service).
+ */
+function cn_schema_services() {
+	$rows = get_transient( 'cn_schema_services' );
+	if ( false !== $rows ) {
+		return $rows;
+	}
+	$rows  = array();
+	$pages = get_posts( array( 'post_type' => 'page', 'posts_per_page' => -1, 'post_status' => 'publish', 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
+	foreach ( $pages as $p ) {
+		$slug = urldecode( $p->post_name );
+		if ( ! cn_schema_is_service( $p ) || preg_match( '/^חברת-ניקיון-ב/u', $slug ) || preg_match( '/\p{Cyrillic}/u', $slug ) || get_post_meta( $p->ID, 'schema_name', true ) ) {
+			continue;
+		}
+		$rows[] = array(
+			'id'   => $p->ID,
+			'name' => cn_schema_text( get_the_title( $p ) ),
+			'url'  => get_permalink( $p ),
+			'top'  => ! $p->post_parent || ! cn_schema_is_service( $p->post_parent ),
+		);
+	}
+	set_transient( 'cn_schema_services', $rows, DAY_IN_SECONDS );
+	return $rows;
+}
+add_action( 'save_post_page', function () {
+	delete_transient( 'cn_schema_services' );
+} );
+
+/** What the business and Asaf know: the names of the main services on the site. */
+function cn_schema_knows() {
+	$out = array();
+	foreach ( cn_schema_services() as $r ) {
+		if ( $r['top'] ) {
+			$out[] = $r['name'];
+		}
+	}
+	return array_values( array_unique( $out ) );
+}
+
+/** Home page: every service as an offer of the business (hasOfferCatalog). */
+function cn_schema_offer_catalog() {
+	$items = array();
+	foreach ( cn_schema_services() as $r ) {
+		$items[] = array(
+			'@type'       => 'Offer',
+			'itemOffered' => array( '@type' => 'Service', '@id' => $r['url'] . '#service', 'name' => $r['name'], 'url' => $r['url'] ),
+		);
+	}
+	return $items ? array( '@type' => 'OfferCatalog', '@id' => cn_sid( 'services' ), 'name' => 'שירותי נקי כמו חדש', 'itemListElement' => $items ) : null;
+}
+
+function cn_schema_service( $post, $url, $title ) {
+	if ( ! is_page() || is_front_page() || ! cn_schema_is_service( $post ) ) {
 		return null;
 	}
+	$slug      = urldecode( $post->post_name );
+	$seo_title = (string) get_post_meta( $post->ID, '_yoast_wpseo_title', true );
 	$area = array( '@type' => 'Country', 'name' => 'ישראל' );
 	if ( preg_match( '/^חברת-ניקיון-ב(.+)$/u', $slug, $m ) ) {
 		$area = array(
@@ -342,6 +413,68 @@ function cn_schema_catalog( $url ) {
 	return array( '@type' => 'OfferCatalog', '@id' => $url . '#prices', 'name' => 'מחירון נקי כמו חדש', 'itemListElement' => $cats );
 }
 
+/** Job photos: the before/after pictures in the page (and the home gallery), our own work. */
+function cn_schema_job_photos( $post, $skip_url ) {
+	$known = array( 2660, 1670, 1990, 2008, 2704, 1390, 2683, 2636, 2741, 2677, 2825, 2826, 2827, 2828, 2829, 2830, 2831, 2832, 2833, 2834, 2835 );
+	$ids   = array();
+	if ( preg_match_all( '/<img[^>]+>/i', (string) $post->post_content, $m ) ) {
+		foreach ( $m[0] as $tag ) {
+			if ( ! preg_match( '/wp-image-(\d+)/', $tag, $im ) ) {
+				continue;
+			}
+			$id  = (int) $im[1];
+			$hay = urldecode( $tag ) . ' ' . get_post_meta( $id, '_wp_attachment_image_alt', true );
+			if ( in_array( $id, $known, true ) || preg_match( '/(לפני|אחרי|lifnei|before-after)/u', $hay ) ) {
+				$ids[] = $id;
+			}
+		}
+	}
+	if ( is_front_page() && function_exists( 'cn_v2_before_after' ) ) {
+		$ids = array_merge( $ids, array( 2660, 1670, 1990, 2008, 2704 ) );
+	}
+	$out = array();
+	foreach ( array_slice( array_unique( $ids ), 0, 15 ) as $id ) {
+		$img = cn_schema_image( $id, home_url( '/#photo-' . $id ) );
+		if ( ! $img || $img['url'] === $skip_url ) {
+			continue;
+		}
+		$img['creator']         = array( '@id' => cn_sid( 'organization' ) );
+		$img['copyrightHolder'] = array( '@id' => cn_sid( 'organization' ) );
+		$img['creditText']      = 'נקי כמו חדש';
+		$out[] = $img;
+	}
+	return $out;
+}
+
+/** VideoObject for each TikTok video on the home page. The upload time is in the TikTok id (its top 32 bits). */
+function cn_schema_videos() {
+	if ( ! function_exists( 'cn_v2_video_list' ) ) {
+		return array();
+	}
+	$out = array();
+	foreach ( cn_v2_video_list() as $id => $v ) {
+		$thumb = wp_get_attachment_url( $v['cover'] );
+		$secs  = intdiv( (int) $id, 4294967296 );
+		if ( ! $thumb || $secs < 1400000000 ) {
+			continue;
+		}
+		$out[] = array(
+			'@type'        => 'VideoObject',
+			'@id'          => cn_sid( 'video-' . $id ),
+			'name'         => $v['title'],
+			'description'  => $v['title'] . ' - סרטון מהעבודה של נקי כמו חדש',
+			'thumbnailUrl' => $thumb,
+			'uploadDate'   => gmdate( 'c', $secs ),
+			'embedUrl'     => 'https://www.tiktok.com/embed/v2/' . $id,
+			'url'          => 'https://www.tiktok.com/@cleanew_israel/video/' . $id,
+			'inLanguage'   => 'he-IL',
+			'author'       => array( '@id' => cn_sid( 'organization' ) ),
+			'publisher'    => array( '@id' => cn_sid( 'organization' ) ),
+		);
+	}
+	return $out;
+}
+
 function cn_schema_graph() {
 	if ( is_404() || is_search() ) {
 		return array();
@@ -419,6 +552,26 @@ function cn_schema_graph() {
 			$graph[]                     = $io;
 			$page['primaryImageOfPage'] = array( '@id' => $url . '#primaryimage' );
 			$page['image']              = array( '@id' => $url . '#primaryimage' );
+		}
+		// The Russian page is in Russian.
+		if ( preg_match( '/\p{Cyrillic}/u', $slug ) ) {
+			$page['inLanguage'] = 'ru';
+		}
+		// Our own before/after job photos on this page, as pictures of the business.
+		$photos = cn_schema_job_photos( $post, isset( $io['url'] ) ? $io['url'] : '' );
+		if ( $photos ) {
+			$page['image'] = isset( $page['image'] ) ? array( $page['image'] ) : array();
+			foreach ( $photos as $ph ) {
+				$graph[]         = $ph;
+				$page['image'][] = array( '@id' => $ph['@id'] );
+			}
+		}
+		// Home page: the TikTok videos from the work.
+		if ( is_front_page() ) {
+			foreach ( cn_schema_videos() as $v ) {
+				$graph[]         = $v;
+				$page['video'][] = array( '@id' => $v['@id'] );
+			}
 		}
 		$check = get_post_meta( $post->ID, 'show_author_info', true );
 		$check = maybe_unserialize( $check );
