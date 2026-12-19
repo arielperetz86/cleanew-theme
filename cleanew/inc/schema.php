@@ -212,7 +212,7 @@ function cn_schema_is_service( $post ) {
  * Each row: id, name, url, top (true when it is not a sub page of another service).
  */
 function cn_schema_services() {
-	$rows = get_transient( 'cn_schema_services' );
+	$rows = get_transient( 'cn_schema_services_v2' );
 	if ( false !== $rows ) {
 		return $rows;
 	}
@@ -220,7 +220,7 @@ function cn_schema_services() {
 	$pages = get_posts( array( 'post_type' => 'page', 'posts_per_page' => -1, 'post_status' => 'publish', 'orderby' => 'menu_order title', 'order' => 'ASC' ) );
 	foreach ( $pages as $p ) {
 		$slug = urldecode( $p->post_name );
-		if ( ! cn_schema_is_service( $p ) || preg_match( '/^חברת-ניקיון-ב/u', $slug ) || preg_match( '/\p{Cyrillic}/u', $slug ) || get_post_meta( $p->ID, 'schema_name', true ) ) {
+		if ( ! cn_schema_is_service( $p ) || preg_match( '/^(חברת-ניקיון-ב|שירותים-נוספים$)/u', $slug ) || preg_match( '/\p{Cyrillic}/u', $slug ) || get_post_meta( $p->ID, 'schema_name', true ) ) {
 			continue;
 		}
 		$rows[] = array(
@@ -230,11 +230,11 @@ function cn_schema_services() {
 			'top'  => ! $p->post_parent || ! cn_schema_is_service( $p->post_parent ),
 		);
 	}
-	set_transient( 'cn_schema_services', $rows, DAY_IN_SECONDS );
+	set_transient( 'cn_schema_services_v2', $rows, DAY_IN_SECONDS );
 	return $rows;
 }
 add_action( 'save_post_page', function () {
-	delete_transient( 'cn_schema_services' );
+	delete_transient( 'cn_schema_services_v2' );
 } );
 
 /** What the business and Asaf know: the names of the main services on the site. */
