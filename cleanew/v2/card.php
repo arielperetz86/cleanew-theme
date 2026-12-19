@@ -8,6 +8,6 @@
 		<?php endif; ?>
 	</a>
 	<div class="post-card__b">
-		<h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+		<div class="post-card__t"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></div><?php // Ariel 18.12: no heading tag on card titles. ?>
 	</div>
 </article>
