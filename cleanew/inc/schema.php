@@ -441,6 +441,10 @@ function cn_schema_job_photos( $post, $skip_url ) {
 		$img['creator']         = array( '@id' => cn_sid( 'organization' ) );
 		$img['copyrightHolder'] = array( '@id' => cn_sid( 'organization' ) );
 		$img['creditText']      = 'נקי כמו חדש';
+		// Real terms: the copyright section of the terms page (no use without written permission), permission via the contact page.
+		$img['copyrightNotice']    = '© נקי כמו חדש. כל הזכויות שמורות.';
+		$img['license']            = home_url( '/תנאי-שימוש/#zkwywt_ywzrym_wqnyyn_rwhny' );
+		$img['acquireLicensePage'] = home_url( '/צור-קשר/' );
 		$out[] = $img;
 	}
 	return $out;
