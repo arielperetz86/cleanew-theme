@@ -107,6 +107,8 @@
 			/* The condition narrows the real range: kept = lower half, regular = middle, heavy = upper half. */
 			var c = parseInt(val('cond'), 10), w = hi - lo;
 			if (hi && w > 0) { var a = [[0, .5], [.25, .75], [.5, 1]][isNaN(c) ? 1 : c]; var b0 = lo; lo = r50(b0 + w * a[0]); hi = r50(b0 + w * a[1]); }
+			/* Ariel 24.12: every range the calculator shows is 200 ₪ higher, both ends, once per job (the price list page is unchanged). */
+			if (hi) { lo += 200; hi += 200; }
 			var cl = ['שמור', 'רגיל', 'מוזנח'][isNaN(c) ? 1 : c]; desc += ', מצב ' + cl;
 			var ex = $$('[name="extra"]:checked', f).map(function (x) { return x.value; });
 			if (ex.length) { desc += ', תוספות: ' + ex.join(', '); }
