@@ -392,7 +392,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .hd__tel b{white-space:nowrap}
 .hero__in>*{min-width:0}.finder__row input{min-width:0;flex:1}@media(max-width:767px){.map{max-height:400px}.finder__row .btn{padding-inline:14px}}
 
-/* ===== Sketch match (16.12 evening): 1:1 with Ariel's three sketches ===== */
 :root{--green:#12965c;--mint:#6be3b0;--mint2:#4fd69c;--mintbg:#ecfaf3}
 .btn{font-weight:700}
 .btn--mint{background:var(--mint);color:var(--navy)!important}
@@ -625,7 +624,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .phero__media{padding:22px 130px 22px 22px}
 @media(max-width:1100px){.phero__media{padding:16px 20px 0}}
 
-/* ===== Round 3 (Ariel 16.12 evening) ===== */
 /* One logo on every page */
 .lg{display:inline-flex;align-items:center;gap:9px;text-decoration:none!important;color:var(--navy)!important;line-height:1}
 .lg__mark{width:52px;height:47px;flex:none}
@@ -657,8 +655,7 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .prose table.t-ok tr:not(.t-head):nth-child(odd) td{background:#f6f9fc}
 .prose table.t-ok tr:last-child td{border-bottom:0}
 .prose table.t-ok td:last-child strong{white-space:nowrap}
-@media(max-width:900px){ /* Ariel 17.12: cards also on tablets in portrait, wide tables were cut there */
-	.prose .t-wrap{border:0;box-shadow:none;border-radius:0;overflow:visible}
+@media(max-width:900px){ 	.prose .t-wrap{border:0;box-shadow:none;border-radius:0;overflow:visible}
 	.prose table.t-ok,.prose table.t-ok tbody,.prose table.t-ok tr,.prose table.t-ok td{display:block;width:100%!important}
 	.prose table.t-ok tr.t-head{display:none}
 	.prose table.t-ok tr{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden;box-shadow:var(--sh2);background:#fff}
@@ -823,7 +820,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .blk--rev{grid-template-columns:.85fr 1.15fr}
 .stats a.stats__more,.stats a.stats__more:hover{color:#fff}
 @media (max-width:900px){.blk--rev{grid-template-columns:1fr}}
-/* Home lead form (Ariel 16.12 23:09: the form is hard to see) */
 .sec--lead{background:linear-gradient(135deg,#1a4a78 0%,#123659 55%,#0f2c4c 100%);position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.12)}
 .sec--lead::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(46,211,160,.2),transparent 70%);bottom:-260px;right:-180px}
 .sec--lead .lead{position:relative}
@@ -857,7 +853,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .rvc__btn{width:100%;justify-content:center}
 @media (max-width:900px){.blk--rv .blk__pic,.blk--ba .blk__pic{padding:18px;min-height:0}}
 
-/* Author box v2 (Ariel 16.12 23:11: completely different design) */
 .author.author--v2{display:grid;grid-template-columns:270px 1fr;gap:0;padding:0;background:#fff;border:0;border-radius:24px;box-shadow:0 18px 50px rgba(15,42,74,.14);overflow:hidden;align-items:stretch;margin-top:48px}
 .author--v2 .author__side{background:linear-gradient(160deg,#1a4a78,#0f2c4c);color:#fff;padding:32px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
 .author--v2 .author__pic{position:relative;display:block;margin-bottom:12px}
@@ -946,7 +941,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .entry table.t-ok tr.t-group td{background:var(--navy)!important;color:#fff!important;font-weight:800}
 .entry table.t-ok tr.t-group td *{color:#fff!important}
 @media (max-width:700px){.entry table.t-ok tr.t-group{display:block;border-radius:14px;margin:16px 0 8px}.entry table.t-ok tr.t-group td{display:block;padding:12px 14px;border-radius:14px}.entry table.t-ok tr.t-group td::before{display:none}}
-/* Home hero with a real before/after job (Ariel 16.12 23:19) */
 .hero--home{background:linear-gradient(160deg,#f3faf7 0%,#fff 45%,#eef4fb 100%)!important;min-height:0!important}
 .hero--home::after,.hero--home::before{display:none!important}
 .hero--home .hero__in{display:grid!important;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:56px!important;padding-bottom:110px!important}
@@ -962,7 +956,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .hero__ba .ba{border-width:4px;border-radius:20px}
 .brand-tag{font-size:16px;padding:7px 15px}
 }
-/* Home features band like the numbers band (Ariel 16.12 23:20) */
 .stats--feat .feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .stats--feat .feat li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:26px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:none}
 .stats--feat .feat img{width:56px;height:56px;filter:brightness(0) saturate(100%) invert(74%) sepia(43%) saturate(560%) hue-rotate(104deg) brightness(95%) contrast(90%)}
@@ -981,7 +974,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .v2 .entry .wpcf7 [type=submit]{min-height:58px;font-size:20px;font-weight:900;border-radius:14px;background:var(--navy)!important;color:#fff!important}
 .stats--feat .feat img{filter:none!important;background:#fff;border-radius:50%;padding:12px;width:68px;height:68px;box-shadow:0 0 0 6px rgba(46,211,160,.25)}
 .hero__ba-tag{top:auto;bottom:16px;right:50%;transform:translateX(50%)}
-/* Round 7: features strip line icons (Ariel 16.12) */
 .stats--feat .feat__ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#2ed3a0;background:linear-gradient(145deg,rgba(46,211,160,.22),rgba(46,211,160,.06));border:1px solid rgba(46,211,160,.35);margin-bottom:6px}
 .stats--feat .feat li:hover .feat__ico{background:#2ed3a0;color:#0f2c4c}
 .stats--feat .feat__ico svg{width:30px;height:30px}
@@ -1010,7 +1002,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .chk__foot p{margin:0 0 10px;font-weight:700;color:#0f2c4c;font-size:16.5px}
 .chk .ctas--chk{display:flex;flex-wrap:wrap;gap:8px}.chk .ctas--chk .btn{flex:1 1 auto;justify-content:center}
 @media (max-width:900px){.chk{padding:18px}.chk__ring{flex-basis:76px;height:76px}.chk__h{font-size:18px}}
-/* Round 7: home hero claim + action buttons (Ariel 16.12 23:46) */
 .hero--home .hero__claim{margin:0 0 12px}
 .hero--home .hero__claim b{font-size:clamp(22px,2.4vw,30px);font-weight:900;color:var(--navy,#0f2c4c);line-height:1.25}
 .hero--home .hero__claim em{font-style:normal;background:linear-gradient(transparent 58%,rgba(46,211,160,.45) 0);padding:0 4px}
@@ -1032,7 +1023,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .hact{min-width:0;flex-direction:column;text-align:center;padding:14px 8px;gap:8px;border-radius:16px}
 .hact__t{align-items:center}.hact__t b{font-size:16.5px}.hact__t small{font-size:14px;text-align:center}
 }
-/* Round 7: eyebrows no longer green text (Ariel 16.12 23:46): navy pill with a mint dot */
 .eyebrow,.eyebrow--line,.calc--side .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#0f2c4c;background:#e9f0f7;border:1px solid #d6e2ee;border-radius:999px;padding:5px 14px 5px 12px;font-size:16px;font-weight:800;letter-spacing:.3px;margin-bottom:12px}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ed3a0;box-shadow:0 0 0 3px rgba(46,211,160,.25)}
 .eyebrow--line::after{display:none}
@@ -1042,7 +1032,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .hact--tel,.hact--tel:hover,.hact--tel b,.hact--tel small{color:#fff!important}
 .hact--wa,.hact--wa:hover,.hact--wa b,.hact--wa small{color:#0f2c4c!important}
 @media (max-width:700px){.hero--home .hero__claim b{font-size:20px}.hact{padding:12px 8px}}
-/* checklist: fits one phone screen, clearer tap hint (Ariel 16.12 23:48) */
 .chk__eyebrow{display:inline-flex;align-items:center;gap:6px;color:#0f2c4c;background:#e9f0f7;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:800}
 .chk__sub{font-weight:700;color:#0f2c4c}.chk__tap{display:inline-block;margin-left:4px;animation:chkTap 1.4s ease-in-out infinite}
 @keyframes chkTap{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -1081,14 +1070,12 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .cmap__hoods{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .cmap__hoods li{background:#0f2c4c;color:#fff;border-radius:999px;padding:4px 11px;font-size:15px;font-weight:700}
 @media (max-width:900px){.cmap{min-height:320px}.cmap__hoods li{font-size:14px;padding:3px 9px}}
-/* eyebrows v3 (Ariel 16.12 23:51: pill+dot looked AI): plain editorial label with a short bar */
 .eyebrow,.eyebrow--line,.calc--side .eyebrow{display:inline-flex;align-items:center;gap:10px;background:none;border:0;border-radius:0;padding:0;box-shadow:none;color:#3b5573;font-size:16.5px;font-weight:700;letter-spacing:0;margin-bottom:10px}
 .eyebrow::before{content:"";width:28px;height:3px;border-radius:0;background:#0f2c4c;box-shadow:none}
 .sec--navy .eyebrow,.eyebrow--light,.sec--lead .lead__txt .eyebrow,.stats .eyebrow{background:none;border:0;color:#c9d6e3}
 .sec--navy .eyebrow::before,.eyebrow--light::before,.sec--lead .lead__txt .eyebrow::before,.stats .eyebrow::before{background:#fff}
 .calc--side .eyebrow{font-size:14px;padding:0}.calc--side .eyebrow::before{width:16px}
 .chk__eyebrow{background:none;padding:0;color:#3b5573}
-/* home services: all cards in a grid, no slider (Ariel 16.12 23:52) */
 .svc-grid--all{display:grid!important;grid-template-columns:repeat(4,1fr);gap:18px}
 @media (max-width:1100px){.svc-grid--all{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){.svc-grid--all{grid-template-columns:1fr 1fr;gap:10px}.svc-grid--all .svc__d{display:none}.svc-grid--all .svc__t{font-size:16.5px}.svc-grid--all .svc__more{font-size:15px}}
@@ -1105,11 +1092,9 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 @media (max-width:1100px){.areas-band__cols{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.areas-band__cols{grid-template-columns:1fr}.areas-band__col{padding:12px}}
 
-/* blog heading centered (Ariel 17.12 00:02) */
 .sec__head{text-align:center}.sec__head .sec__title,.sec__head .sec__title *{text-align:center;margin-inline:auto}
 .posts{max-width:1180px;margin-inline:auto;justify-content:center}
 .posts{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}@media(min-width:1000px){.posts{grid-template-columns:repeat(3,1fr)}}
-/* inline calculator in site navy, prominent fields (Ariel 17.12 00:12) */
 .calc-inline{padding:0;background:none;border-radius:24px;box-shadow:0 20px 44px rgba(15,44,76,.22)}
 .calc-inline .calc{background:linear-gradient(160deg,#1a4a78,#0f2c4c);color:#fff;padding:26px;border-radius:24px}
 .calc-inline .calc__head{color:#fff}.calc-inline .calc__head h2,.calc-inline .calc__head h3,.calc-inline .calc__head b{color:#fff}
@@ -1123,7 +1108,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 .calc-inline .calc__go{height:58px;background:#2ed3a0;color:#0f2c4c;font-size:18px;font-weight:900;border-radius:14px;box-shadow:0 10px 24px rgba(46,211,160,.35)}
 .calc-inline .calc__go:hover{background:#fff}
 .calc-inline .calc__out,.calc-inline .calc__msg{color:#fff}
-/* FAQ v2 design (Ariel 17.12 00:13) */
 .faq{margin-top:44px;background:#f3f7fb;border-radius:24px;padding:28px}
 .faq__head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .faq__head .h2{margin:0;font-size:clamp(22px,2.4vw,28px)}
@@ -1137,7 +1121,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 #faqs .faq-title.active{color:#14a37a}#faqs .faq-title.active::after{background:#2ed3a0;color:#0f2c4c}
 #faqs .faq-content,#faqs .faq__a{padding:0 20px 18px 20px;color:#3b4f66;line-height:1.75;border-top:1px dashed #e1e9f1}
 @media (max-width:700px){.faq{padding:18px;border-radius:18px}#faqs .faq-title{font-size:16.5px;padding:14px 14px 14px 50px}}
-/* only the form is sticky; "חדש באתר" scrolls under it (Ariel 17.12 00:13) */
 @media (min-width:1101px){
 .layout__side{position:static!important;align-self:stretch!important;display:block}
 .layout__side .sbox{height:100%}
@@ -1147,7 +1130,6 @@ body.v2{margin:0;font-family:Heebo,Arial,sans-serif;font-size:17px;line-height:1
 /* sticky fix: overflow hidden on body/.sbox makes them scroll containers and kills sticky; clip does not */
 html body{overflow-x:clip!important;overflow-y:visible!important}
 .layout__side .sbox{overflow:visible!important}
-/* promo lines v2 (Ariel 17.12 00:18: totally different): navy card, lines as tiles with a check */
 .entry .promo{background:#0f2c4c;border:0;border-radius:22px;padding:22px;margin:28px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;text-align:right;box-shadow:0 16px 36px rgba(15,44,76,.2)}
 .entry .promo p{display:flex;align-items:center;gap:10px;margin:0;padding:14px 16px;border:0;border-radius:14px;background:rgba(255,255,255,.07);color:#fff!important;font-size:16px!important;font-weight:800;text-align:right!important;line-height:1.35}
 .entry .promo p::before{content:"";flex:0 0 22px;height:22px;border-radius:7px;background:#2ed3a0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230f2c4c' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/16px no-repeat}
@@ -1158,32 +1140,23 @@ html body{overflow-x:clip!important;overflow-y:visible!important}
 .side-rev .rvc{box-shadow:none;padding:0;max-width:none;background:none}
 /* promo tiles: old inline highlight backgrounds from the content made one tile unreadable */
 .v2 .entry .promo span[style*="background"]:not(.cn-xp *),.v2 .entry .promo mark:not(.cn-xp *){background:none!important;color:inherit!important;padding:0!important;font-weight:inherit}
-/* Ariel 17.12: every inner hero picture the same size; the picture fills its box and never sets the height */
 @media(min-width:1101px){.phero{min-height:460px}.phero__media .phero__img{position:absolute;top:22px;left:22px;width:calc(100% - 152px);height:calc(100% - 44px);max-width:none;object-fit:cover}}
-/* Ariel 17.12: like the live site, the side form stays in its place and scrolls away with the page (no sticky) */
 html body .layout__side,html body .layout__side .sbox,html body .layout__side .side-form{position:static!important;top:auto!important}
-/* Ariel 17.12: city hero = map picture (no live map) with the neighbourhoods as live text */
 .cmap--img{background:#e9eef2}
 .cmap__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
 .cmap .cmap__img{height:100%!important;max-width:none}
 @media(min-width:1101px){.phero{min-height:490px}.phero__media .cmap{position:absolute;top:22px;left:22px;width:calc(100% - 152px);height:calc(100% - 44px);min-height:0}}
-/* Ariel 17.12: every inner hero the same height on desktop */
 @media(min-width:1101px){.phero:not(.phero--slim){min-height:0;height:560px}.phero .hero__sub{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
-/* Ariel 17.12: "call us" lines as one call row instead of plain lines / feature tiles */
 .tel-cta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 16px;margin:-8px 0 28px;padding:16px 20px;border-radius:18px;background:var(--soft,#f4f7fa);text-align:center}
 .tel-cta__t{font-size:17px;font-weight:800;color:var(--navy)}
 .tel-cta .tel-cta__b{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;font-size:18px;font-weight:900;text-decoration:none!important;direction:ltr}
 .tel-cta .tel-cta__b svg{width:18px;height:18px}
 
-/* Ariel 17.12 14:55: city hero on mobile, the neighbourhood card was cut. Card goes under the map picture. */
 @media(max-width:1100px){.phero__media--map{height:auto!important;min-height:0}.phero__media--map .cmap{min-height:0;height:auto;overflow:visible;background:none;display:flex;flex-direction:column}.phero__media--map .cmap .cmap__img{position:relative;inset:auto;height:220px!important;border-radius:24px}.phero__media--map .cmap__card{position:relative;inset:auto;margin:-34px 12px 0}}
-/* Ariel 17.12: "לכל אזורי השירות" text was navy on navy */
 .chips a.chips__all{background:var(--navy)!important;color:#fff!important}
-/* Ariel 17.12 14:56: checklist tabs must stay inside the frame on mobile (no side scroll) */
 @media (max-width:700px){.chk{overflow:hidden}.chk .chk__tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;gap:5px}.chk .chk__tab{flex-direction:column;gap:0;padding:6px 2px;border-radius:12px;font-size:14px;white-space:normal;min-width:0;line-height:1.2}.chk .chk__tab i{font-size:11px}}
 .ba__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cmap__hoods li a{color:#fff;text-decoration:underline;text-decoration-color:#2ed3a0;text-underline-offset:3px}
-/* Ariel 17.12: city price tables - price on one line, balanced columns, mobile cards */
 .prose table.t-ok td.t-price{white-space:nowrap;width:1%;text-align:center!important;font-weight:900;color:var(--navy);font-size:17px}
 .prose table.t-ok.t-has-price tr.t-head td{white-space:nowrap}
 .prose table.t-ok.t-has-price td:first-child{width:32%!important;font-weight:700}
@@ -1193,7 +1166,6 @@ html body .layout__side,html body .layout__side .sbox,html body .layout__side .s
 .prose table.t-ok td.t-price{width:100%!important;display:flex!important;justify-content:space-between;align-items:center;background:var(--mintbg)!important;text-align:right!important}
 .prose table.t-ok td.t-price::before{margin:0!important}
 }
-/* Ariel 17.12 15:02: forms = design A (navy card, mint phone, white fields, mint submit) everywhere */
 html body.v2 .side-form,html body.v2 .entry .wpcf7,html body.v2 .contact>.card,html body.v2 .lead__form{background:var(--navy)!important;border:0!important;border-radius:22px!important;box-shadow:0 18px 44px rgba(15,44,76,.18)!important;color:#fff;padding:24px 22px!important}
 html body.v2 .contact>.card .wpcf7,html body.v2 .lead__form .wpcf7,html body.v2 .side-form .wpcf7{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
 html body.v2 .side-form .card__t{color:#fff!important;text-align:right;font-size:20px;font-weight:800;margin:0 0 2px}
@@ -1215,14 +1187,11 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 .hero__tldr b{color:var(--mint);font-weight:900;margin-left:4px}
 @media(min-width:1101px){.phero .hero__tldr{-webkit-line-clamp:4;line-clamp:4}}
 
-/* Footer business details (Ariel 17.12 18:23) */
 .ft__info{font-style:normal;display:grid;gap:8px;margin:4px 0 14px;font-size:16px;line-height:1.5}
 .ft__info span,.ft__info a{display:flex;gap:8px;align-items:flex-start;color:rgba(255,255,255,.85)!important;text-decoration:none}
 .ft__info a:hover{color:#fff!important;text-decoration:underline}
 .ft__info .ic{flex:0 0 18px;width:18px;height:18px;margin-top:2px;color:var(--mint);fill:currentColor}
-/* Author box framed (Ariel 17.12 18:29) */
 .author--v2{border:1px solid #d3dfeb;box-shadow:0 4px 16px rgba(15,42,74,.08)}
-/* Calculator v3: 3 steps (Ariel 17.12 18:34 "מחשבון קצת יותר רציני") */
 .calc--pro{gap:16px}
 .calc--pro .calc__head small{display:block;font-size:15px;font-weight:500;opacity:.8;margin-top:2px}
 .calc__steps{list-style:none;margin:0;padding:0;display:flex;gap:8px;counter-reset:none}
@@ -1283,7 +1252,6 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 .calc--pro.calc--band{display:flex;flex-direction:column;gap:16px}
 .calc--pro.calc--band>*{grid-column:auto;width:100%}
 .calc--pro.calc--band .calc__tiles{grid-template-columns:repeat(2,1fr)}
-/* Ariel 17.12: no hidden text on mobile, no cut tables on tablets. */
 .prose .t-wrap{overflow-x:auto}
 @media(max-width:900px){
 	.prose table.t-ok tr.t-head{display:flex;flex-wrap:wrap;gap:2px 14px;background:var(--navy);padding:12px 14px;border-color:var(--navy)}
@@ -1306,7 +1274,6 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 }
 /* Desktop: long text in a table's last cell may wrap (nowrap only for prices). */
 .prose table.t-ok td:last-child:not(.t-price) strong{white-space:normal}
-/* Ariel 17.12 20:32: contact block at the end of the footer; bigger footer text. */
 .ft{font-size:17px}
 .ft__end{display:grid;grid-template-columns:1.4fr 1fr 1.4fr auto;gap:18px 34px;align-items:start;border-top:1px solid rgba(255,255,255,.1);margin-top:34px;padding-top:26px}
 .ft__end .ft__small,.ft__end .ft__contact,.ft__end .ft__info{margin:0}
@@ -1319,22 +1286,17 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 .ft__copy{font-size:17px}
 @media(max-width:1100px){.ft__end{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.ft__end{grid-template-columns:1fr}.ft__col li{font-size:16px!important}}
-/* Ariel 17.12 20:33: bigger home hero fact chips. */
 .hero__facts{gap:10px}
 .hero__facts span{font-size:17px;padding:9px 16px;gap:8px}
 .hero__facts svg{width:19px;height:19px}.hc-star{font-size:19px}
 @media(max-width:640px){.hero__facts span{font-size:17px;padding:8px 13px}}
-/* Ariel 17.12 20:34: mobile menu links were under the dark backdrop (header stacking context). */
 @media(max-width:1100px){body.nav-open .hd{z-index:80}body.nav-open::after{z-index:55}}
-/* Ariel 17.12 20:35: bigger, more premium trust icons on the home page. */
 .trust--sk{padding:24px 12px}
 .trust--sk li{gap:16px}
 .trust--sk .ti{width:60px;height:60px;padding:13px;border-radius:50%;color:#fff;background:linear-gradient(145deg,#173a63,#0f2a4a);box-shadow:0 0 0 4px #e6f7ef,0 8px 18px rgba(15,42,74,.22);stroke-width:2}
 .trust--sk b{font-size:19px}.trust--sk span{font-size:17px}
 @media(max-width:900px){.trust--sk .ti{width:50px;height:50px;padding:11px}.trust--sk b{font-size:16.5px}.trust--sk span{font-size:16px}}
-/* Ariel 17.12 20:37: home service cards - bigger titles, no description. */
 .svc-grid--all .svc__t{font-size:22px;line-height:1.3;padding-top:4px}
 @media(max-width:700px){.svc-grid--all .svc__t{font-size:17.5px}}
 
-/* Ariel 17.12 20:43: in-content forms, heading line above the form centred */
 html body.v2 .entry .wpcf7 .short,html body.v2 .entry .wpcf7 form>p,html body.v2 .entry .wpcf7 form>div>p,html body.v2 .entry .wpcf7 form>p:first-of-type{text-align:center!important}
