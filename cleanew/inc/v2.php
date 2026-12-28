@@ -1160,7 +1160,8 @@ function cn_v2_content( $calc = true ) {
 		$depth += preg_match_all( '#<(div|table|ul|ol|blockquote)\b#i', $pc ) - preg_match_all( '#</(div|table|ul|ol|blockquote)>#i', $pc );
 		$depth  = max( 0, $depth );
 	}
-	if ( $calc && count( $ends ) >= 2 ) {
+	// Page 2878 has its own price guide by floor type, so no calculator there.
+	if ( $calc && 2878 !== (int) get_the_ID() && count( $ends ) >= 2 ) {
 		ob_start();
 		echo '<div class="calc-inline">';
 		cn_v2_calc( 'calc--side' );
