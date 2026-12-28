@@ -50,10 +50,6 @@ $cn_uri = get_template_directory_uri();
 						$cn_pid = $cn_pg ? $cn_pg->ID : 0;
 					}
 				}
-				$cn_desc  = $cn_pid ? wp_trim_words( wp_strip_all_tags( cn_seo_vars( (string) get_post_meta( $cn_pid, '_yoast_wpseo_metadesc', true ), get_post( $cn_pid ) ) ), 14, '…' ) : '';
-				if ( ! $cn_desc && $cn_pid ) {
-					$cn_desc = wp_trim_words( wp_strip_all_tags( strip_shortcodes( (string) get_post_field( 'post_content', $cn_pid ) ) ), 14, '…' );
-				}
 				?>
 			<?php
 			$cn_ph = cn_v2_photo( $cn_pid, $cn_used ?? array() );
@@ -71,7 +67,6 @@ $cn_uri = get_template_directory_uri();
 				<span class="svc__ic"><img src="<?php echo esc_url( $cn_icon ); ?>" alt="" loading="lazy" width="40" height="40"></span>
 				<span class="svc__t"><?php echo wp_kses_post( $cn_title ); ?></span>
 				<?php // Ariel 17.12 20:37: no description under the card title. ?>
-				<span class="svc__more">לפרטים נוספים <?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></span>
 			</a>
 				<?php
 			endwhile;
@@ -91,14 +86,12 @@ $cn_uri = get_template_directory_uri();
 			if ( ! $cn_ph && preg_match( '/wp-image-(\d+)/', (string) $cn_xp->post_content, $cn_m ) ) {
 				$cn_ph = (int) $cn_m[1];
 			}
-			$cn_desc = wp_trim_words( wp_strip_all_tags( cn_seo_vars( (string) get_post_meta( $cn_xp->ID, '_yoast_wpseo_metadesc', true ), $cn_xp ) ), 14, '…' );
 			?>
 			<a class="svc" href="<?php echo esc_url( get_permalink( $cn_xp ) ); ?>">
 				<span class="svc__img"><?php echo $cn_ph ? wp_get_attachment_image( $cn_ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : ''; ?></span>
 				<span class="svc__ic"><?php if ( ! empty( $cn_icon ) ) : ?><img src="<?php echo esc_url( $cn_icon ); ?>" alt="" loading="lazy" width="40" height="40"><?php endif; ?></span>
 				<span class="svc__t">ניקיון דירה אחרי שיפוץ</span>
 				<?php // Ariel 17.12 20:37: no description under the card title. ?>
-				<span class="svc__more">לפרטים נוספים <?php echo cn_v2_svg( 'go' ); // phpcs:ignore ?></span>
 			</a>
 		<?php endif; ?>
 		</div>

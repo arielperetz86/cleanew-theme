@@ -1214,11 +1214,7 @@ function cn_v2_children( $pid ) {
 			$ph = (int) $km[1];
 		}
 		$used[] = $ph;
-		$d      = wp_trim_words( wp_strip_all_tags( cn_seo_vars( (string) get_post_meta( $k->ID, '_yoast_wpseo_metadesc', true ), $k ) ), 18, '…' );
-		if ( ! $d ) {
-			$d = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $k->post_content ) ), 18, '…' );
-		}
-		echo '<a class="kid" href="' . esc_url( get_permalink( $k ) ) . '"><span class="kid__img">' . ( $ph ? wp_get_attachment_image( $ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : '' ) . '</span><b class="kid__t">' . esc_html( get_the_title( $k ) ) . '</b>' . ( $d ? '<span class="kid__d">' . esc_html( $d ) . '</span>' : '' ) . '<span class="kid__more">לפרטים ' . cn_v2_svg( 'go' ) . '</span></a>'; // phpcs:ignore
+		echo '<a class="kid" href="' . esc_url( get_permalink( $k ) ) . '"><span class="kid__img">' . ( $ph ? wp_get_attachment_image( $ph, 'medium_large', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : '' ) . '</span><b class="kid__t">' . esc_html( get_the_title( $k ) ) . '</b></a>'; // phpcs:ignore
 	}
 	echo '</div></section>';
 	return wp_list_pluck( $kids, 'ID' );
