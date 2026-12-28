@@ -406,12 +406,19 @@ function cn_v2_hero_plan() {
 	if ( null !== $plan ) {
 		return $plan;
 	}
-	$plan = get_transient( 'cn_v2_hero_plan_5' );
+	$plan = get_transient( 'cn_v2_hero_plan_6' );
 	if ( is_array( $plan ) ) {
 		return $plan;
 	}
 	$plan   = array();
 	$used   = array();
+	// A picture made for one page stays on that page only: page ID => attachment ID.
+	foreach ( array( 2874 => 2875 ) as $pid => $aid ) {
+		if ( 'publish' === get_post_status( $pid ) && wp_attachment_is_image( $aid ) ) {
+			$plan[ $pid ] = array( 'photo' => $aid );
+			$used[ $aid ] = 1;
+		}
+	}
 	$cities = cn_v2_cities();
 	$front  = (int) get_option( 'page_on_front' );
 	$first  = array( 23, 30, 21, 34, 32, 817, 1542, 1953, 2243 ); // text pages: a plain photo only
@@ -556,11 +563,11 @@ function cn_v2_hero_plan() {
 			$used[ $bk( $bas[ $bi ][0] ) ] = 1;
 		}
 	}
-	set_transient( 'cn_v2_hero_plan_5', $plan, DAY_IN_SECONDS );
+	set_transient( 'cn_v2_hero_plan_6', $plan, DAY_IN_SECONDS );
 	return $plan;
 }
 add_action( 'save_post', function () {
-	delete_transient( 'cn_v2_hero_plan_5' );
+	delete_transient( 'cn_v2_hero_plan_6' );
 	delete_transient( 'cn_v2_photo_pool_3' );
 } );
 
