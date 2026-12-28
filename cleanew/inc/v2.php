@@ -211,7 +211,7 @@ function cn_v2_prices() {
 		'reno'   => array(
 			'label' => 'ניקיון אחרי שיפוץ',
 			'by'    => 'rooms',
-			'rows'  => array( 1 => array( 400, 600 ), 2 => array( 600, 1200 ), 3 => array( 800, 1600 ), 4 => array( 1200, 1900 ), 5 => array( 1600, 2200 ), 6 => array( 2000, 2700 ) ),
+			'rows'  => array( 1 => array( 450, 600 ), 2 => array( 600, 1200 ), 3 => array( 800, 1600 ), 4 => array( 1200, 1900 ), 5 => array( 1600, 2200 ), 6 => array( 2000, 2700 ) ),
 		),
 		'polish' => array(
 			'label' => 'ניקיון דירה כולל פוליש',
