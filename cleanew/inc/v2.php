@@ -394,6 +394,11 @@ function cn_v2_banner_re() {
 	return '(?:nikui-halonot-mirpeset|nikui-rova|nikaion-beit-shemesh|nikui-esodi-bait|nikui-obesh|nikui-kenion|nikaion-mirpeset|polish-siler|nikui-mifal|chevrat-nikion-ramle|nikui-lod|nikaion-kiryat-ono|nikaion-rosh-ha-ain|chevrat-nikaion-hadera|chevrat-nikaion-bat-yam|hevra-nikaion-bnei-brak|polish-keramika|nikui-givataim|hevra-nikion-rehovot|chevrat-nikaion-modiin|nikuy-halonot-gova|petah-tikva-nikayon|nikayon-holon|chevrat-nikaion-ashkelon|litush-somsom|kirzof-rizpa|litush-even-halila|litush-etz|nikyon-ashdod|nikayon-srifa|polish-shaish|litush-madregot|litush-even|polish-tzafha|polish-parket|polish-krystal|litush-beton|litush-terazo|nikui-misradim-rishon-letzion|litush-granit-porcelain|polish-madregot-etz|polishing-terazo|nikui-misradim-aharei-shiputz|polish-akrili|polish-granit-porcelain|polish-binyan-misradim|nikui-heder-madregot|nikui-misradim-ramat-gan|nikui-misradim-bnei-brak|nikui-misradim-haifa|nikui-misradim-holon|nikion-dira-reka|nikui-snapling|nikui-miklat|nikui-misradim-beer-sheva|nikui-misradim-jerusalem|nikui-misradim-hertzliya|nikui-batim|nikui-misradim-tel-aviv|nikui-misradim-kfar-saba|nikui-dira-aharei-shiputz|litush-shaish-hevron|polish-beton|polish-vaks|havraka-ritzpa|nikui-panelim|litush-shaish-keisar|nikui-dira-shura|nikui-dira-lifnei-knisa|nukui-dirot|nikui-misradim|nikui-mivnim|hatzaa-mehir-nikaion|hasara-avnit-keramika|haalamat-sritot|hasara-shtihim-mikir-lakir)';
 }
 
+/** Pictures made for one page only (page ID => attachment ID): its hero, and never offered to other pages. */
+function cn_v2_hero_pins() {
+	return array( 2874 => 2875 );
+}
+
 /**
  * Ariel 17.12 18:18: the hero pictures must not repeat. One plan for the whole site, made once
  * (cached, rebuilt when a post is saved): each clean photo is used by one page only. Order:
@@ -412,8 +417,7 @@ function cn_v2_hero_plan() {
 	}
 	$plan   = array();
 	$used   = array();
-	// A picture made for one page stays on that page only: page ID => attachment ID.
-	foreach ( array( 2874 => 2875 ) as $pid => $aid ) {
+	foreach ( cn_v2_hero_pins() as $pid => $aid ) {
 		if ( 'publish' === get_post_status( $pid ) && wp_attachment_is_image( $aid ) ) {
 			$plan[ $pid ] = array( 'photo' => $aid );
 			$used[ $aid ] = 1;
@@ -568,7 +572,7 @@ function cn_v2_hero_plan() {
 }
 add_action( 'save_post', function () {
 	delete_transient( 'cn_v2_hero_plan_6' );
-	delete_transient( 'cn_v2_photo_pool_3' );
+	delete_transient( 'cn_v2_photo_pool_4' );
 } );
 
 /** The planned hero of a page: array( 'photo' => id ) or array( 'ba' => array( src, alt ) ), or empty. */
@@ -647,17 +651,17 @@ function cn_v2_photos( $pid ) {
  * from its parent) gets the clean site photo whose page title shares the most words with its title.
  */
 function cn_v2_photo_pool() {
-	$pool = get_transient( 'cn_v2_photo_pool_3' );
+	$pool = get_transient( 'cn_v2_photo_pool_4' );
 	if ( is_array( $pool ) ) {
 		return $pool;
 	}
 	$pool = array();
 	foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids' ) ) as $pid ) {
-		foreach ( cn_v2_photos( $pid ) as $id ) {
+		foreach ( array_diff( cn_v2_photos( $pid ), cn_v2_hero_pins() ) as $id ) {
 			$pool[] = array( $id, get_the_title( $pid ) . ' ' . get_post_meta( $id, '_wp_attachment_image_alt', true ) );
 		}
 	}
-	set_transient( 'cn_v2_photo_pool_3', $pool, 12 * HOUR_IN_SECONDS );
+	set_transient( 'cn_v2_photo_pool_4', $pool, 12 * HOUR_IN_SECONDS );
 	return $pool;
 }
 
