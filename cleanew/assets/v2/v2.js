@@ -309,3 +309,23 @@ document.querySelectorAll('[data-chk]').forEach(function(c){
 if(document.readyState==='complete')setTimeout(go,1500);else addEventListener('load',function(){setTimeout(go,1500)})})();
 /* Home videos: load the TikTok player only on click (Ariel 17.12). */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vid__btn');if(!b)return;var f=document.createElement('iframe');f.className='vid__frame';f.src='https://www.tiktok.com/player/v1/'+b.dataset.tt+'?autoplay=1&rel=0&description=0&music_info=0';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label')||'TikTok';b.replaceWith(f);});
+
+/* Floor guide: all text is in the page; the script only adds the picture tabs and the size slider. */
+(function(){
+document.querySelectorAll('.fl').forEach(function(box,n){
+var ps=[].slice.call(box.querySelectorAll('.fl__p')),bar=document.createElement('div'),tabs=[],fmt=function(x){return x.toLocaleString('en-US')};
+if(ps.length<2)return;
+bar.className='fl__tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','בחירת סוג רצפה');
+function show(i,focus){ps.forEach(function(p,k){p.hidden=k!==i;tabs[k].setAttribute('aria-selected',k===i);tabs[k].tabIndex=k===i?0:-1});if(focus)tabs[i].focus()}
+ps.forEach(function(p,i){
+var b=document.createElement('button');b.type='button';b.className='fl__tab '+p.dataset.s;b.setAttribute('role','tab');b.id='fl'+n+'t'+i;p.id='fl'+n+'p'+i;
+b.setAttribute('aria-controls',p.id);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);b.textContent=p.dataset.t;
+b.addEventListener('click',function(){show(i)});
+b.addEventListener('keydown',function(e){var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(d){e.preventDefault();show((i+d+ps.length)%ps.length,true)}});
+tabs.push(b);bar.appendChild(b)});
+var s=document.createElement('label');s.className='fl__size';s.innerHTML='<span>גודל הרצפה: <b>80 מ"ר</b></span><input type="range" min="40" max="250" step="5" value="80">';
+var r=s.querySelector('input');
+r.addEventListener('input',function(){var m=+r.value;s.querySelector('b').textContent=m+' מ"ר';ps.forEach(function(p){p.querySelector('.fl__m2').textContent=m;p.querySelector('.fl__sum').textContent=fmt(m*p.dataset.lo)+' – '+fmt(m*p.dataset.hi)+' ₪'})});
+document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href^="#"]'),t=l&&document.getElementById(decodeURIComponent(l.getAttribute('href').slice(1))),k=t?ps.indexOf(t.closest('.fl__p')):-1;if(k>-1&&ps[k].hidden)show(k)},true);
+box.insertBefore(bar,ps[0]);box.appendChild(s);box.classList.add('fl--on');show(0)
+})})();
