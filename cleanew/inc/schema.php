@@ -291,6 +291,8 @@ function cn_schema_service( $post, $url, $title ) {
 	$from = 0;
 	if ( preg_match( '/(\d[\d,]*)\s*₪/u', $seo_title . ' ' . $title, $m ) ) {
 		$from = (float) str_replace( ',', '', $m[1] );
+	} elseif ( 'ניקיון-דירות-airbnb' === $slug ) {
+		$from = 250.0; // turnover cleaning between guests (Ariel 28.12), below the site-wide "from" price.
 	} elseif ( preg_match( '/^(חברת-ניקיון-ב|ניקיון-דיר|ניקיון-בתים|ניקיון-בית)/u', $slug ) ) {
 		$from = (float) CN_HOME_FROM_PRICE; // the site-wide "from" price for home / apartment cleaning.
 	}
