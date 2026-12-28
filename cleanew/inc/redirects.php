@@ -27,6 +27,12 @@ add_action(
 			wp_redirect( 'https://www.google.com/search?q=' . rawurlencode( 'נקי כמו חדש' ), 302, 'cleanew' ); // phpcs:ignore WordPress.Security.SafeRedirect
 			exit;
 		}
+		// This page's real address has no trailing slash. Exact match only, so the real address never redirects to itself.
+		if ( '/ניקיון-אחרי-בניה/' === $path ) {
+			$query = (string) wp_parse_url( $uri, PHP_URL_QUERY );
+			wp_safe_redirect( home_url( rtrim( $path, '/' ) ) . ( '' !== $query ? '?' . $query : '' ), 301, 'cleanew' );
+			exit;
+		}
 		foreach ( cn_redirect_list() as $from => $to ) {
 			if ( $path === $from || rtrim( $path, '/' ) === rtrim( $from, '/' ) ) {
 				wp_safe_redirect( home_url( $to ), 301, 'cleanew' );

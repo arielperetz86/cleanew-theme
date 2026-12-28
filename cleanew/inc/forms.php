@@ -257,6 +257,10 @@ function cn_form_submit() {
 		}
 		$to      = cn_form_mail_replace( (string) $mail['recipient'], $fields, true );
 		$subject = cn_form_mail_replace( (string) $mail['subject'], $fields, true );
+		// A subject that points to a field the form does not have (old CF7 default "[your-subject]").
+		if ( preg_match( '/\[your-[a-z-]+\]/', $subject ) ) {
+			$subject = 'פנייה מהאתר';
+		}
 		$body    = cn_form_mail_replace( (string) $mail['body'], $fields );
 		$headers = array();
 		$sender  = cn_form_mail_replace( (string) $mail['sender'], $fields );
