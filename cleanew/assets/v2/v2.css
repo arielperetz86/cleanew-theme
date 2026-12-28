@@ -1338,3 +1338,55 @@ html body.v2 .contact>.card{align-self:start;height:auto!important}
 
 /* Ariel 17.12 20:43: in-content forms, heading line above the form centred */
 html body.v2 .entry .wpcf7 .short,html body.v2 .entry .wpcf7 form>p,html body.v2 .entry .wpcf7 form>div>p,html body.v2 .entry .wpcf7 form>p:first-of-type{text-align:center!important}
+/* Content tables: class "nt" plus nt-l (price list with floor drawings), nt-t (text) or nt-m (price by size) */
+.prose .t-wrap:has(>table.nt){border:2px solid #0f2747;border-radius:16px;background:#fff;overflow:hidden;margin:6px 0 1.6em}
+.prose table.nt.nt.nt.nt{display:table;width:100%!important;margin:0;border:0;border-collapse:separate;border-spacing:0;background:#fff;font-size:17.5px;line-height:1.45}
+.prose table.nt.nt.nt.nt thead{display:table-header-group}
+.prose table.nt.nt.nt.nt tbody{display:table-row-group;width:auto!important}
+.prose table.nt.nt.nt.nt tr,.prose table.nt.nt.nt.nt tr.t-head{display:table-row;width:auto!important;background:none;border:0;border-radius:0;box-shadow:none;margin:0;padding:0}
+.prose table.nt.nt.nt.nt th{display:table-cell;background:#0f2747;color:#fff;border:0;border-right:1px solid #35507a;padding:14px 20px;font-size:17px;font-weight:700;text-align:right!important;line-height:1.35}
+.prose table.nt.nt.nt.nt th:first-child{border-right:0}
+.prose table.nt.nt.nt.nt tbody tr td{display:table-cell;width:auto!important;background:#fff!important;border:0!important;border-top:1px solid #c9d5e1!important;border-right:1px solid #c9d5e1!important;padding:14px 20px;font-weight:400;color:#1d3553;line-height:1.45;text-align:right!important;vertical-align:middle}
+.prose table.nt.nt.nt.nt tbody tr:first-child td{border-top:0!important}
+.prose table.nt.nt.nt.nt tbody tr td:first-child{border-right:0!important;font-weight:700;color:#0f2747}
+.prose table.nt.nt.nt.nt tbody tr td::before{display:none}
+.prose table.nt.nt.nt.nt b{white-space:nowrap;font-weight:800;color:#0f2747}
+.prose table.nt-m.nt.nt.nt th:not(:first-child),.prose table.nt-m.nt.nt.nt tbody tr td:not(:first-child){text-align:center!important}
+.prose table.nt-m.nt.nt.nt tbody tr td b{font-size:19px}
+.prose table.nt-hl.nt.nt.nt tbody tr td:last-child{background:#f1f6fb!important}
+.prose table.nt-l.nt.nt.nt caption{caption-side:top;background:#0f2747;color:#fff;font-size:19px;font-weight:800;line-height:1.35;text-align:right;padding:14px 20px}
+.prose table.nt-l.nt.nt.nt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.prose table.nt-l.nt.nt.nt tbody tr td{border-right:0!important;padding:14px 20px}
+.prose table.nt-l.nt.nt.nt tbody tr td:first-child{position:relative;height:84px!important;padding-right:116px;font-size:19px;font-weight:800}
+.prose table.nt-l.nt.nt.nt tbody tr td:first-child::before{content:"";display:block;position:absolute;right:20px;top:50%;width:76px;height:58px;margin:-29px 0 0;border-radius:10px;box-shadow:0 0 0 1px #c3cfdb;background:center/cover no-repeat}
+.prose table.nt-l.nt.nt.nt span{display:block;font-size:17px;font-weight:400;color:#41566e}
+.prose table.nt-l.nt.nt.nt tbody tr td:last-child{width:190px!important;text-align:left!important}
+.prose table.nt-l.nt.nt.nt b{display:block;font-size:24px;line-height:1.25}
+.prose table.nt-l.nt.nt.nt td:last-child span{font-size:15px;color:#55687e}
+.prose table.nt-l.nt.nt.nt tbody tr td.sw-mat::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 56%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Crect width=%2272%22 height=%2256%22 fill=%22%23cfd6dc%22/%3E%3Cpath d=%22M0 28H72M36 0V56%22 stroke=%22%23eef2f5%22 stroke-width=%223%22/%3E%3C/svg%3E")}
+.prose table.nt-l.nt.nt.nt tbody tr td.sw-shine::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 56%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Crect width=%2272%22 height=%2256%22 fill=%22%23dbe4ec%22/%3E%3Cpath d=%22M0 28H72M36 0V56%22 stroke=%22%23aebbc7%22 stroke-width=%222%22/%3E%3Cpath d=%22M8 56L40 0H56L24 56Z%22 fill=%22%23fff%22 opacity=%22.75%22/%3E%3C/svg%3E")}
+.prose table.nt-l.nt.nt.nt tbody tr td.sw-stone::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 56%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Crect width=%2272%22 height=%2256%22 fill=%22%23f3efe8%22/%3E%3Cpath d=%22M-4 40Q14 22 28 30T52 14T78 6M10 60Q26 40 44 44T78 28M0 14Q12 10 20 -2%22 fill=%22none%22 stroke=%22%23a89d8c%22 stroke-width=%222%22/%3E%3C/svg%3E")}
+.prose table.nt-l.nt.nt.nt tbody tr td.sw-wood::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 56%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Crect width=%2272%22 height=%2256%22 fill=%22%23c98f55%22/%3E%3Cpath d=%22M0 14H72M0 28H72M0 42H72M24 0V14M52 14V28M18 28V42M46 42V56%22 stroke=%22%2393602f%22 stroke-width=%222%22/%3E%3C/svg%3E")}
+.prose table.nt-l.nt.nt.nt tbody tr td.sw-scrub::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 56%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Crect width=%2272%22 height=%2256%22 fill=%22%23dfe7ee%22/%3E%3Cpath d=%22M0 28H72M36 0V56%22 stroke=%22%23aebbc7%22 stroke-width=%222%22/%3E%3Cpath d=%22M36 0H72V56H36Q46 42 36 28T36 0Z%22 fill=%22%23a79f92%22 opacity=%22.85%22/%3E%3Cpath d=%22M50 12h4M60 22h5M52 36h5M63 44h4M47 48h3%22 stroke=%22%236f675b%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E")}
+.prose table.nt-l.nt.nt.nt tbody tr td.sw-hone::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 56%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Crect width=%2272%22 height=%2256%22 fill=%22%23e6e1d8%22/%3E%3Cpath d=%22M0 28H72M36 0V56%22 stroke=%22%23c3bbad%22 stroke-width=%222%22/%3E%3Cpath d=%22M8 44L30 34M20 14L46 6M42 48L64 38M50 24L66 16%22 stroke=%22%238b8172%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E")}
+.prose table.nt-l.nt.nt.nt tbody tr td.sw-seal::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 56%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Crect width=%2272%22 height=%2256%22 fill=%22%23d9ded9%22/%3E%3Cpath d=%22M0 28H72M36 0V56%22 stroke=%22%23a9b3ab%22 stroke-width=%222%22/%3E%3Cpath d=%22M0 0H72V56H0Z%22 fill=%22%2369e6b0%22 opacity=%22.28%22/%3E%3Cpath d=%22M14 40Q36 26 58 40%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3C/svg%3E")}
+@media(max-width:700px){
+.prose table.nt.nt.nt.nt th{padding:12px 10px;font-size:15px}
+.prose table.nt.nt.nt.nt tbody tr td{padding:13px 10px;font-size:16px}
+.prose table.nt-m.nt.nt.nt tbody tr td b{white-space:normal;font-size:16.5px;line-height:1.35}
+.prose table.nt-l.nt.nt.nt caption{padding:12px 14px;font-size:18px}
+.prose table.nt-l.nt.nt.nt tbody tr td{padding:12px 14px 12px 12px}
+.prose table.nt-l.nt.nt.nt tbody tr td:first-child{padding-right:78px;padding-left:4px;font-size:17px;line-height:1.35}
+.prose table.nt-l.nt.nt.nt tbody tr td:first-child::before{right:12px;width:54px;height:54px;margin-top:-27px}
+.prose table.nt-l.nt.nt.nt span{font-size:16px}
+.prose table.nt-l.nt.nt.nt tbody tr td:last-child{width:106px!important;padding-right:0}
+.prose table.nt-l.nt.nt.nt b{font-size:19px}
+.prose .t-wrap:has(>table.nt-t){border:0;border-radius:0;background:none;overflow:visible}
+.prose table.nt-t.nt.nt.nt,.prose table.nt-t.nt.nt.nt tbody{display:block;background:none}
+.prose table.nt-t.nt.nt.nt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.prose table.nt-t.nt.nt.nt tbody tr{display:block;border:2px solid #0f2747;border-radius:14px;overflow:hidden;background:#fff;margin:0 0 14px}
+.prose table.nt-t.nt.nt.nt tbody tr td{display:block;border:0!important;padding:10px 16px 12px}
+.prose table.nt-t.nt.nt.nt tbody tr td:first-child{background:#0f2747!important;color:#fff;padding:11px 16px;font-size:17px}
+.prose table.nt-t.nt.nt.nt tbody tr td:last-child{border-top:1px solid #c9d5e1!important}
+.prose table.nt-t.nt.nt.nt tbody tr td:not(:first-child)::before{content:attr(data-label);display:block;font-size:15px;font-weight:700;color:#0d7a4a;margin:0}
+}
