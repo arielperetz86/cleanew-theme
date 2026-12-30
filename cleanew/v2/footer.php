@@ -34,6 +34,7 @@
 					?>
 				</div>
 		</div>
+		<?php cn_ru_button(); // Ariel 31.12: Russian button at the bottom of the footer. ?>
 		<div class="ft__copy"><?php echo get_field( 'copyright_info', 'option' ); // phpcs:ignore ?></div>
 	</div>
 </footer>
