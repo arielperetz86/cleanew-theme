@@ -149,3 +149,126 @@ add_action( 'init', function () {
 	add_post_type_support( 'page', 'custom-fields' );
 	add_post_type_support( 'post', 'custom-fields' );
 } );
+
+/**
+ * Lead counter (Ariel 31.12): which page brings calls, WhatsApp clicks and forms.
+ * No plugin, cookie or outside service. A row holds only the time, the kind and the page path.
+ */
+const CN_LEAD_KINDS = array( 'call' => 'שיחות', 'wa' => 'וואטסאפ', 'form' => 'טפסים', 'calc' => 'מחשבון' );
+
+function cn_lead_table() {
+	global $wpdb;
+	return $wpdb->prefix . 'cn_leads';
+}
+
+function cn_lead_install() {
+	if ( '1' === get_option( 'cn_leads_db' ) ) {
+		return;
+	}
+	global $wpdb;
+	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+	dbDelta( 'CREATE TABLE ' . cn_lead_table() . " (
+id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+ts datetime NOT NULL,
+kind varchar(8) NOT NULL,
+path varchar(190) NOT NULL,
+PRIMARY KEY  (id),
+KEY ts (ts)
+) " . $wpdb->get_charset_collate() . ';' );
+	update_option( 'cn_leads_db', '1' );
+	add_option( 'cn_leads_since', current_time( 'Y-m-d' ), '', false );
+}
+add_action( 'admin_init', 'cn_lead_install' );
+
+/** The page comes from the referer, which WordPress accepts only from this site. Our own logged-in clicks are not counted. */
+function cn_lead_add( $kind ) {
+	$ref = wp_get_referer();
+	if ( ! isset( CN_LEAD_KINDS[ $kind ] ) || ! $ref || is_user_logged_in() ) {
+		return;
+	}
+	global $wpdb;
+	cn_lead_install();
+	$path = trim( rawurldecode( (string) wp_parse_url( $ref, PHP_URL_PATH ) ), '/' );
+	$path = mb_substr( sanitize_text_field( wp_check_invalid_utf8( $path ) ), 0, 190 );
+	$wpdb->insert( cn_lead_table(), array( 'ts' => current_time( 'mysql' ), 'kind' => $kind, 'path' => $path ) );
+}
+
+function cn_lead_hit() {
+	$kind = isset( $_POST['t'] ) ? sanitize_key( $_POST['t'] ) : '';
+	if ( 'call' === $kind || 'wa' === $kind ) {
+		cn_lead_add( $kind );
+	}
+	status_header( 204 );
+	exit;
+}
+add_action( 'wp_ajax_cn_lead', 'cn_lead_hit' );
+add_action( 'wp_ajax_nopriv_cn_lead', 'cn_lead_hit' );
+
+/** Forms are counted on the server, only after the mail was sent. */
+add_action( 'cn_lead_sent', function () {
+	cn_lead_add( isset( $_POST['_wpcf7_unit_tag'] ) && 'calc' === $_POST['_wpcf7_unit_tag'] ? 'calc' : 'form' );
+} );
+
+/** Calls and WhatsApp: once per kind per page view. Some WhatsApp buttons use window.open, not a link. */
+add_action( 'wp_footer', function () {
+	?>
+<script>(function(w,d){var s={},o=w.open;function h(t){if(s[t]||!navigator.sendBeacon){return}s[t]=1;var f=new FormData();f.append('action','cn_lead');f.append('t',t);navigator.sendBeacon(<?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>,f)}
+function k(u){return /^tel:/i.test(u)?'call':/^(whatsapp:|https?:\/\/(wa\.me|(api|web)\.whatsapp\.com)\/)/i.test(u)?'wa':''}
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]'),t=a&&k(a.getAttribute('href'));if(t){h(t)}},true);
+w.open=function(u){if(k(String(u))){h(k(String(u)))}return o.apply(w,arguments)}})(window,document);</script>
+	<?php
+}, 99 );
+
+add_action( 'admin_menu', function () {
+	add_menu_page( 'פניות מהאתר', 'פניות מהאתר', 'edit_posts', 'cn-leads', 'cn_lead_page', 'dashicons-chart-bar', 3 );
+} );
+
+function cn_lead_page() {
+	global $wpdb;
+	$table  = cn_lead_table();
+	$ranges = array( 1 => 'היום', 7 => '7 ימים', 30 => '30 ימים', 90 => '90 ימים', 365 => 'שנה' );
+	$days   = isset( $_GET['days'] ) ? absint( $_GET['days'] ) : 30;
+	$days   = isset( $ranges[ $days ] ) ? $days : 30;
+	$from   = current_datetime()->modify( '-' . ( $days - 1 ) . ' days' )->format( 'Y-m-d 00:00:00' );
+	$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT path, kind, COUNT(*) AS n FROM $table WHERE ts >= %s GROUP BY path, kind", $from ) ); // phpcs:ignore
+	$zero   = array_fill_keys( array_keys( CN_LEAD_KINDS ), 0 );
+	$total  = $zero;
+	$pages  = array();
+	foreach ( $rows as $r ) {
+		if ( ! isset( $zero[ $r->kind ] ) ) {
+			continue;
+		}
+		$pages[ $r->path ]              = isset( $pages[ $r->path ] ) ? $pages[ $r->path ] : $zero;
+		$pages[ $r->path ][ $r->kind ] += (int) $r->n;
+		$total[ $r->kind ]             += (int) $r->n;
+	}
+	uasort( $pages, function ( $a, $b ) {
+		return array_sum( $b ) - array_sum( $a );
+	} );
+	echo '<div class="wrap"><h1>פניות מהאתר</h1><p style="font-size:15px">נספר מאז ' . esc_html( wp_date( 'd.m.Y', strtotime( get_option( 'cn_leads_since', 'now' ) ) ) ) . '. שיחות ווואטסאפ הם לחיצות על הכפתור, טפסים ומחשבון הם פניות שנשלחו. לחיצות שלך כשאתה מחובר לא נספרות.</p><p>';
+	foreach ( $ranges as $d => $label ) {
+		echo '<a class="button' . ( $d === $days ? ' button-primary' : '' ) . '" href="' . esc_url( admin_url( 'admin.php?page=cn-leads&days=' . $d ) ) . '">' . esc_html( $label ) . '</a> ';
+	}
+	echo '</p><table class="widefat striped" style="max-width:900px;font-size:15px"><thead><tr><th>עמוד</th>';
+	foreach ( CN_LEAD_KINDS as $label ) {
+		echo '<th>' . esc_html( $label ) . '</th>';
+	}
+	echo '<th>סה"כ</th></tr></thead><tbody>';
+	$line = function ( $name, $c ) {
+		echo '<tr><td>' . $name . '</td>'; // phpcs:ignore -- escaped by the caller.
+		foreach ( $c as $n ) {
+			echo '<td>' . (int) $n . '</td>';
+		}
+		echo '<td><strong>' . (int) array_sum( $c ) . '</strong></td></tr>';
+	};
+	$line( '<strong>כל האתר</strong>', $total );
+	foreach ( $pages as $path => $c ) {
+		$path = (string) $path;
+		$name = '' === $path ? 'דף הבית' : str_replace( '-', ' ', $path );
+		$line( '<a href="' . esc_url( home_url( '/' . ( '' === $path ? '' : implode( '/', array_map( 'rawurlencode', explode( '/', $path ) ) ) . '/' ) ) ) . '" target="_blank">' . esc_html( $name ) . '</a>', $c );
+	}
+	if ( ! $pages ) {
+		echo '<tr><td colspan="6">עוד אין פניות בתקופה הזאת.</td></tr>';
+	}
+	echo '</tbody></table></div>';
+}

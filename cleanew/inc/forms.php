@@ -284,6 +284,7 @@ function cn_form_submit() {
 	if ( ! $sent ) {
 		wp_send_json( array( 'status' => 'mail_failed', 'message' => $msg['mail_sent_ng'] ) );
 	}
+	do_action( 'cn_lead_sent' );
 	wp_send_json( array( 'status' => 'mail_sent', 'message' => $msg['mail_sent_ok'], 'redirect' => home_url( CN_FORM_TY ) ) );
 }
 add_action( 'wp_ajax_cn_form', 'cn_form_submit' );
