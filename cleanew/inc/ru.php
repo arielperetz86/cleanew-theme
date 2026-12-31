@@ -172,6 +172,17 @@ function cn_ru_filter( $html ) {
 	$rep( '~<div class="mform-slot"~', fn( $m ) => $m[0] . ' id="kontakt"' );
 	// Hero points and one line whose colon was typed for right to left.
 	$x = preg_replace( array( '~תוצאה<br\s*/?>מושלמת~u', '~ציוד וחומרים<br\s*/?>מקצועיים~u', '~20 שנות<br\s*/?>ניסיון~u', '~תיאום מהיר<br\s*/?>בכל הארץ~u', '~>:Для заказа услуг звоните прямо сейчас<~u' ), array( 'Блестящий<br>результат', 'Своя техника<br>и средства', '20 лет<br>опыта', 'Приезжаем<br>по всей стране', '>Для заказа услуг звоните прямо сейчас:<' ), $x ) ?? $x;
+	// Ariel 31.12: a clean photo instead of the before/after picture with Hebrew words on it.
+	$up = function_exists( 'wp_get_upload_dir' ) ? wp_get_upload_dir()['baseurl'] : '';
+	$rep( '~(<div class="phero__media">).*?(</div>\s*<div class="phero__panel">)~s', fn( $m ) => $m[1] . '<img class="phero__img" src="' . esc_url( $up . '/2022/05/dira-chadasha-768x510.jpg' ) . '" width="768" height="510" alt="Чистая пустая квартира после уборки" fetchpriority="high">' . $m[2] );
+	// The hero line comes from the meta description; opening hours are not 24/7 (see the footer).
+	$rep( '~(<p class="hero__sub[^"]*">[^<]*?), на связи 24/7~u', fn( $m ) => $m[1] );
+	// Ariel 31.12: hours as in the footer, rating as in Google (the stored text says 24/7, 4.8 and 100 reviews).
+	$x = str_replace( 'Наша компания на связи с клиентами 24/7, мы работаем в шаббат и праздники, и никогда не отказываемся', 'Мы на связи с воскресенья по четверг круглосуточно, в пятницу с 6:30 до 16:00, в субботу с 18:00 до 23:00, и никогда не отказываемся', $x );
+	$g = function_exists( 'cn_reviews_data' ) ? cn_reviews_data() : array();
+	if ( ! empty( $g['rating'] ) && ! empty( $g['total'] ) ) {
+		$x = str_replace( 'Более 100 реальных отзывов в Google с высокой оценкой 4,8 из 5', 'Отзывов в Google уже ' . (int) $g['total'] . ', средняя оценка ' . number_format( (float) $g['rating'], 1, ',', '' ) . ' из 5. Они', $x );
+	}
 	// Reviews stay in the language they were written in.
 	$x = preg_replace( '~<p class="cn-gr__text">~', '<p class="cn-gr__text" lang="he" dir="auto">', $x ) ?? $x;
 	// Calculator options keep the Hebrew value, which is also the price key and what the office reads.
@@ -228,7 +239,7 @@ html body.v2.ru{direction:ltr;text-align:left;font-family:RubikRu,Heebo,Arial,sa
 .ru .tband .trust li+li{border-right:0;padding-right:0;border-left:1px solid var(--line);padding-left:16px}
 .ru .prose ul,.ru .prose ol{padding-right:0;padding-left:1.3em}.ru .prose table{direction:rtl}.ru .prose th,.ru .prose td,.ru .prose table.t-ok td,.ru .prose table.t-ok th{direction:ltr;text-align:left!important}
 .ru .entry .promo,.ru .entry .promo p,.ru .entry .promo span{text-align:left!important;color:#fff!important;background-color:transparent!important;font-size:16px!important}.ru .entry .promo{background-color:#0f2c4c!important}.ru .entry .promo p{background-color:rgba(255,255,255,.07)!important}
-.ru .wpcf7{direction:ltr;text-align:left}.v2.ru .wpcf7 input[type=text],.v2.ru .wpcf7 input[type=tel],.v2.ru .wpcf7 input[type=email]{background-position:left 14px center;padding:10px 14px 10px 44px;text-align:left}html body.v2.ru .side-form .card__t,html body.v2.ru .side-form .card__s{text-align:left}
+.ru .wpcf7{direction:ltr;text-align:left}.v2.ru .wpcf7 input[placeholder="Имя"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2312965c'%3E%3Cpath d='M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-9 2.2-9 5v3h18v-3c0-2.8-4.6-5-9-5z'/%3E%3C/svg%3E")}.v2.ru .wpcf7 input[placeholder="Телефон"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2312965c'%3E%3Cpath d='M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E")}.v2.ru .wpcf7 input[placeholder="Город"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2312965c'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E")}.v2.ru .wpcf7 input[type=text],.v2.ru .wpcf7 input[type=tel],.v2.ru .wpcf7 input[type=email]{background-position:left 14px center;padding:10px 14px 10px 44px;text-align:left}html body.v2.ru .side-form .card__t,html body.v2.ru .side-form .card__s{text-align:left}
 .ru .cf7tc-wrapper,.ru .cf7tc-label,.ru .cf7tc-text{direction:ltr!important;text-align:left!important}.ru .layout{grid-template-columns:minmax(0,1fr);max-width:960px}.ru .layout__side{display:none}.ru .prose table td:first-child{white-space:nowrap}.ru .calc,.ru .calc legend{text-align:left}.ru .calc__price{direction:ltr}.ru .calc__tile b{line-height:1.25}
 .ru .btn--mint .ic:last-child:not(:first-child),.ru .calc__back .ic{transform:scaleX(-1)}
 .ru .sec__head--start{text-align:left}.ru .steps li+li::after{content:"›";right:auto;left:-26px}
